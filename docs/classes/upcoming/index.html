@@ -1670,7 +1670,7 @@ function renderA5() {
     else a5Seq.push(q.start - i * q.skip);
   }
 
-  a5BlankIdx = 0;
+  a5BlankIdx = 1;
 
   document.getElementById('a5-skip-label').textContent =
     'Skip by ' + q.skip + (q.dir === 'up' ? ' — counting up' : ' — counting down');
@@ -1694,6 +1694,9 @@ function renderA5() {
     rung.id = 'a5-rung-' + n;
 
     if (n === a5Seq[0]) {
+      rung.classList.add('given');
+      rung.textContent = n;
+    } else if (n === a5Seq[1]) {
       rung.classList.add('lit', 'current');
       rung.innerHTML = '?&nbsp;🧒';
     } else {

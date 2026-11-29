@@ -784,7 +784,7 @@ function renderSkip() {
     else skipSeq.push(q.start - i * q.skip);
   }
 
-  skipBlankIdx = 0;
+  skipBlankIdx = 1;
 
   document.getElementById('skip-label').textContent =
     'Skip by ' + q.skip + (q.dir === 'up' ? ' — counting up' : ' — counting down');
@@ -808,6 +808,9 @@ function renderSkip() {
     rung.id = 'rung-' + n;
 
     if (n === skipSeq[0]) {
+      rung.classList.add('given');
+      rung.textContent = n;
+    } else if (n === skipSeq[1]) {
       rung.classList.add('lit', 'current');
       rung.innerHTML = '?&nbsp;🧒';
     } else {
