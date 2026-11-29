@@ -365,6 +365,15 @@ body {
       </span>
       <span class="book-best" id="best-short-o"></span>
     </button>
+
+    <button class="book-card" onclick="startBook('blends-ip')">
+      <span class="book-emoji">🚢</span>
+      <span class="book-info">
+        <span class="book-name">The Trip</span>
+        <span class="book-desc">A blends book (sh, ch, tr, dr) · 6 pages</span>
+      </span>
+      <span class="book-best" id="best-blends-ip"></span>
+    </button>
   </div>
 </div>
 
@@ -412,7 +421,7 @@ body {
 // ── Book data ─────────────────────────────────────────────
 // Words marked sight:true are memorized whole, not sounded out.
 
-const SIGHT_WORDS = new Set(['a', 'has', 'is', 'and', 'the', 'on', 'too']);
+const SIGHT_WORDS = new Set(['a', 'has', 'is', 'and', 'the', 'on', 'too', 'go']);
 
 function w(text) {
   return { text: text, sight: SIGHT_WORDS.has(text.toLowerCase().replace(/[.,!?]/g, '')) };
@@ -472,6 +481,17 @@ const BOOKS = {
       sentence('The dog hops.', '🐶🐇'),
       sentence('Sam hops.', '🧒🐇'),
       sentence('Sam and the dog hop.', '🧒🐶🐇'),
+    ],
+  },
+  'blends-ip': {
+    title: 'The Trip',
+    pages: [
+      sentence('Sam has a ship.', '🚢'),
+      sentence('The ship has a drip.', '🚢💧'),
+      sentence('Sam has a chip.', '🍟'),
+      sentence('The dog has a chip too.', '🐶🍟'),
+      sentence('Sam and the dog go on a trip.', '🧒🐶🧳'),
+      sentence('Sam has fun on the trip.', '🧒🎉'),
     ],
   },
 };

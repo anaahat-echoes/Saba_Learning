@@ -158,6 +158,7 @@ body {
 .act-btn.level-ae { border-left: 5px solid var(--purple); }
 .act-btn.level-ei { border-left: 5px solid #0ca678; }
 .act-btn.level-ou { border-left: 5px solid #e8590c; }
+.act-btn.level-blends { border-left: 5px solid #0ca678; }
 
 /* ── Game Screen ──────────────────────────── */
 #screen-game { padding-bottom: 24px; }
@@ -470,6 +471,17 @@ body {
       </span>
       <span class="act-best" id="best-o-vs-u"></span>
     </button>
+
+    <div class="section-label">Blends &amp; Digraphs</div>
+
+    <button class="act-btn level-blends" onclick="startGame('blends')">
+      <span class="act-emoji">🚢</span>
+      <span class="act-info">
+        <span class="act-name">Blends</span>
+        <span class="act-words">ship · chip · trip ...</span>
+      </span>
+      <span class="act-best" id="best-blends"></span>
+    </button>
   </div>
 </div>
 
@@ -583,6 +595,12 @@ const WORDS = {
     { word: 'pop', pic: '🎈' },
     { word: 'hop', pic: '🐇' },
   ],
+  'blends': [
+    { word: 'ship', pic: '🚢' },
+    { word: 'chip', pic: '🍟' },
+    { word: 'trip', pic: '🧳' },
+    { word: 'drip', pic: '💧' },
+  ],
 };
 
 const AE_PAIRS = [
@@ -633,6 +651,7 @@ const SET_LABELS = {
   'a-vs-e':  'A VS E — HEAR THE DIFFERENCE',
   'e-vs-i':  'E VS I — HEAR THE DIFFERENCE',
   'o-vs-u':  'O VS U — HEAR THE DIFFERENCE',
+  'blends':  'BLENDS & DIGRAPHS',
 };
 
 const ROUNDS_PER_GAME = 10;
@@ -715,7 +734,7 @@ function goToPicker() {
 }
 
 function loadBestScores() {
-  ['short-a', 'short-e', 'short-i', 'short-u', 'short-o', 'a-vs-e', 'e-vs-i', 'o-vs-u'].forEach(k => {
+  ['short-a', 'short-e', 'short-i', 'short-u', 'short-o', 'a-vs-e', 'e-vs-i', 'o-vs-u', 'blends'].forEach(k => {
     const d  = JSON.parse(localStorage.getItem('saba_phonics_' + k) || '{}');
     const el = document.getElementById('best-' + k);
     if (el) el.textContent = d.bestScore > 0 ? `Best: ${d.bestScore}/${ROUNDS_PER_GAME}` : '';
