@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>UKG Word List</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #1a1a2e;
+  min-height: 100vh;
+  color: #fff;
+  -webkit-tap-highlight-color: transparent;
+  padding-bottom: 40px;
+}
+
+.page-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px 12px;
+}
+
+.back-btn {
+  background: rgba(255,255,255,0.1);
+  border: none;
+  border-radius: 50%;
+  width: 40px; height: 40px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  color: rgba(255,255,255,0.7);
+  text-decoration: none;
+}
+
+.page-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: rgba(255,255,255,0.9);
+}
+
+.summary {
+  padding: 0 20px 20px;
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.45);
+  line-height: 1.5;
+}
+
+.summary strong { color: rgba(255,255,255,0.7); }
+
+.group-heading {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: rgba(255,255,255,0.5);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 16px 20px 8px;
+}
+
+.letter-block {
+  background: rgba(255,255,255,0.04);
+  margin: 0 12px 6px;
+  border-radius: 14px;
+  padding: 10px 14px;
+}
+
+.letter-label {
+  font-size: 0.9rem;
+  font-weight: 900;
+  font-family: 'Courier New', monospace;
+  color: var(--purple, #a78bfa);
+  margin-bottom: 6px;
+}
+
+.word-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+  gap: 6px;
+}
+
+.word-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.06);
+  font-size: 0.88rem;
+}
+
+.word-chip.covered {
+  background: rgba(47,158,68,0.15);
+  border: 1px solid rgba(47,158,68,0.3);
+}
+
+.word-pic { font-size: 1.1rem; line-height: 1; flex-shrink: 0; }
+
+.word-text {
+  font-family: 'Courier New', monospace;
+  font-weight: 700;
+  color: rgba(255,255,255,0.7);
+  letter-spacing: 0.02em;
+  font-size: 0.78rem;
+}
+
+.word-check { margin-left: auto; font-size: 0.75rem; color: #2f9e44; flex-shrink: 0; }
+
+.legend {
+  display: flex;
+  gap: 20px;
+  padding: 4px 20px 16px;
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.45);
+}
+
+.legend-item { display: flex; align-items: center; gap: 6px; }
+.legend-dot { width: 12px; height: 12px; border-radius: 4px; }
+.legend-dot.done { background: rgba(47,158,68,0.3); border: 1px solid rgba(47,158,68,0.5); }
+.legend-dot.todo { background: rgba(255,255,255,0.06); }
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <a href="../" class="back-btn" aria-label="Back">←</a>
+  <span class="page-title">📋 UKG Word List</span>
+</div>
+
+<div class="summary">
+  Letter Sounds vocabulary, by letter (Jolly Phonics Group 1: s, a, t, p, i, n).
+  <br><strong id="count-done">0</strong> of <strong id="count-total">0</strong> taught in class.
+</div>
+
+<div class="legend">
+  <span class="legend-item"><span class="legend-dot done"></span> Taught</span>
+  <span class="legend-item"><span class="legend-dot todo"></span> Coming up</span>
+</div>
+
+<div id="word-list"></div>
+
+<script>
+// After each class, add the words actually taught that day here.
+var COVERED = new Set([
+  'sun', 'sock',
+  'ant', 'apple', 'aeroplane', 'arm', 'ambulance',
+]);
+
+var GROUP1 = [
+  { letter: 's', words: [
+    { w: 'sun', p: '☀️' }, { w: 'sock', p: '🧦' }, { w: 'snake', p: '🐍' }, { w: 'star', p: '⭐' }, { w: 'spoon', p: '🥄' },
+  ]},
+  { letter: 'a', words: [
+    { w: 'ant', p: '🐜' }, { w: 'apple', p: '🍎' }, { w: 'aeroplane', p: '✈️' }, { w: 'arm', p: '💪' }, { w: 'ambulance', p: '🚑' },
+  ]},
+  { letter: 't', words: [
+    { w: 'ten', p: '🔟' }, { w: 'tap', p: '🚰' },
+  ]},
+  { letter: 'p', words: [
+    { w: 'pig', p: '🐷' }, { w: 'pot', p: '🍲' },
+  ]},
+  { letter: 'i', words: [
+    { w: 'ink', p: '🖋️' }, { w: 'igloo', p: '🧊' },
+  ]},
+  { letter: 'n', words: [
+    { w: 'net', p: '🕸️' }, { w: 'nose', p: '👃' },
+  ]},
+];
+
+function render() {
+  var container = document.getElementById('word-list');
+  var total = 0, done = 0;
+
+  var heading = document.createElement('div');
+  heading.className = 'group-heading';
+  heading.textContent = 'Group 1';
+  container.appendChild(heading);
+
+  GROUP1.forEach(function(entry) {
+    var block = document.createElement('div');
+    block.className = 'letter-block';
+
+    var label = document.createElement('div');
+    label.className = 'letter-label';
+    label.textContent = entry.letter.toUpperCase();
+    block.appendChild(label);
+
+    var grid = document.createElement('div');
+    grid.className = 'word-grid';
+
+    entry.words.forEach(function(item) {
+      total++;
+      var isCovered = COVERED.has(item.w);
+      if (isCovered) done++;
+
+      var chip = document.createElement('div');
+      chip.className = 'word-chip' + (isCovered ? ' covered' : '');
+      chip.innerHTML =
+        '<span class="word-pic">' + item.p + '</span>' +
+        '<span class="word-text">' + item.w + '</span>' +
+        (isCovered ? '<span class="word-check">✓</span>' : '');
+
+      grid.appendChild(chip);
+    });
+
+    block.appendChild(grid);
+    container.appendChild(block);
+  });
+
+  document.getElementById('count-total').textContent = total;
+  document.getElementById('count-done').textContent = done;
+}
+
+render();
+</script>
+
+</body>
+</html>

@@ -437,8 +437,14 @@ const LETTER_GROUPS = {
     newLetters: ['t'],
     reviewLetters: ['s', 'a'],
     letters: {
-      s: [{ word: 'sun',   pic: '☀️' }, { word: 'sock',  pic: '🧦' }],
-      a: [{ word: 'ant',   pic: '🐜' }, { word: 'apple', pic: '🍎' }],
+      s: [
+        { word: 'sun',   pic: '☀️' }, { word: 'sock',  pic: '🧦' },
+        { word: 'snake', pic: '🐍' }, { word: 'star',  pic: '⭐' }, { word: 'spoon', pic: '🥄' },
+      ],
+      a: [
+        { word: 'ant',       pic: '🐜' }, { word: 'apple',     pic: '🍎' },
+        { word: 'aeroplane', pic: '✈️' }, { word: 'arm',       pic: '💪' }, { word: 'ambulance', pic: '🚑' },
+      ],
       t: [{ word: 'ten',   pic: '🔟' }, { word: 'tap',   pic: '🚰' }],
       p: [{ word: 'pig',   pic: '🐷' }, { word: 'pot',   pic: '🍲' }],
       i: [{ word: 'ink',   pic: '🖋️' }, { word: 'igloo', pic: '🧊' }],
@@ -509,6 +515,7 @@ function buildRounds(groupKey) {
   });
 
   (group.reviewLetters || []).forEach(letter => {
+    built.push({ type: 'ispy', letter });
     built.push({ type: 'ispy', letter });
   });
   return built;
@@ -615,7 +622,8 @@ function renderISpy(round) {
 
   document.getElementById('ispy-letter').textContent = round.letter;
 
-  const matching = LETTER_GROUPS[currentGroup].letters[round.letter];
+  const allWords = LETTER_GROUPS[currentGroup].letters[round.letter];
+  const matching = shuffle(allWords).slice(0, Math.min(3, allWords.length));
   const otherLetters = allLetters(currentGroup).filter(l => l !== round.letter);
   const distractorLetter = shuffle(otherLetters)[0];
   const distractor = randomWord(currentGroup, distractorLetter);
