@@ -501,6 +501,26 @@ body {
   color: rgba(255,255,255,0.3);
 }
 
+.bond-display {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 32px 16px 24px;
+  flex-wrap: wrap;
+}
+
+.bond-op {
+  font-size: 2rem;
+  font-weight: 700;
+  color: rgba(255,255,255,0.4);
+}
+
+.bond-blank {
+  border: 3px dashed var(--gold);
+  color: var(--gold);
+}
+
 .symbol-row {
   display: flex;
   justify-content: center;
@@ -544,6 +564,14 @@ body {
   font-size: 1.4rem;
   margin-bottom: 2px;
   opacity: 0.6;
+}
+
+.skip-label {
+  text-align: center;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #0ca678;
+  padding: 4px 20px 0;
 }
 
 .ladder {
@@ -706,8 +734,8 @@ body {
     <div class="act-card" id="plan-act4" onclick="launchActivity(4)">
       <div class="act-num n4">3</div>
       <div class="act-card-info">
-        <span class="act-card-name">🔢 Bigger or Smaller?</span>
-        <span class="act-card-desc">Compare numbers 1–50</span>
+        <span class="act-card-name">🔗 Number Bonds</span>
+        <span class="act-card-desc">Find the missing number to make 5 or 10</span>
       </div>
       <span class="act-card-status" id="status4">▶</span>
     </div>
@@ -846,11 +874,11 @@ body {
   <div class="feedback hidden" id="a3-fb"></div>
 </div>
 
-<!-- ── ACT 4: Bigger or Smaller ───────────── -->
+<!-- ── ACT 4: Number Bonds ───────────── -->
 <div id="screen-act4" class="screen">
   <div class="top-bar">
     <button class="back-btn" onclick="backToPlan()" aria-label="Back">←</button>
-    <span class="top-title">Bigger or Smaller?</span>
+    <span class="top-title">Number Bonds</span>
     <div class="score-badge">
       <span class="score-stars">⭐ <span id="a4-stars">0</span></span>
       <span class="score-diamonds">💎 <span id="a4-diamonds">0</span></span>
@@ -858,20 +886,18 @@ body {
   </div>
   <div class="game-progress">
     <div class="progress-track"><div class="progress-fill" id="a4-progress" style="background:#e03131"></div></div>
-    <div class="round-label" id="a4-round">1 / 5</div>
+    <div class="round-label" id="a4-round">1 / 10</div>
   </div>
 
-  <div class="compare-area">
-    <div class="compare-num" id="a4-left"></div>
-    <div class="compare-vs">?</div>
-    <div class="compare-num" id="a4-right"></div>
+  <div class="bond-display">
+    <span class="compare-num" id="a4-shown"></span>
+    <span class="bond-op">+</span>
+    <span class="compare-num bond-blank" id="a4-blank">?</span>
+    <span class="bond-op">=</span>
+    <span class="compare-num" id="a4-target"></span>
   </div>
 
-  <div class="symbol-row" id="a4-symbols">
-    <button class="symbol-btn" onclick="a4Tap('&lt;')">&lt;</button>
-    <button class="symbol-btn" onclick="a4Tap('=')">=</button>
-    <button class="symbol-btn" onclick="a4Tap('&gt;')">&gt;</button>
-  </div>
+  <div class="number-grid" id="a4-symbols"></div>
 
   <div class="feedback hidden" id="a4-fb"></div>
 </div>
@@ -891,6 +917,7 @@ body {
     <div class="round-label" id="a5-round">1 / 5</div>
   </div>
 
+  <div class="skip-label" id="a5-skip-label"></div>
   <div class="ladder-wrap" id="a5-ladder"></div>
   <div class="number-grid" id="a5-grid"></div>
 
@@ -1501,17 +1528,26 @@ function a3Tap(letter, btn) {
 }
 
 // ════════════════════════════════════════════════════════════
-// ACT 4 — Bigger or Smaller? (Compare numbers 1–50)
+// ACT 4 — Number Bonds (make 5 or 10)
 // ════════════════════════════════════════════════════════════
 
-var A4_PAIRS = [
-  [18, 25], [40, 12], [33, 33], [27, 41], [5, 19],
+var A4_QUESTIONS = [
+  { target: 5,  shown: 1 },
+  { target: 5,  shown: 2 },
+  { target: 5,  shown: 3 },
+  { target: 5,  shown: 4 },
+  { target: 10, shown: 1 },
+  { target: 10, shown: 2 },
+  { target: 10, shown: 3 },
+  { target: 10, shown: 4 },
+  { target: 10, shown: 6 },
+  { target: 10, shown: 7 },
 ];
 
-var a4Pairs, a4Idx, a4Stars, a4Dia, a4Answered;
+var a4Qs, a4Idx, a4Stars, a4Dia, a4Answered;
 
 function startAct4() {
-  a4Pairs    = shuffle(A4_PAIRS);
+  a4Qs       = shuffle(A4_QUESTIONS);
   a4Idx      = 0;
   a4Stars    = 0;
   a4Dia      = 0;
@@ -1522,57 +1558,64 @@ function startAct4() {
 
 function renderA4() {
   a4Answered = false;
-  var pair = a4Pairs[a4Idx];
-  var tot  = a4Pairs.length;
+  var q   = a4Qs[a4Idx];
+  var tot = a4Qs.length;
 
   document.getElementById('a4-progress').style.width = (a4Idx / tot * 100) + '%';
   document.getElementById('a4-round').textContent    = (a4Idx + 1) + ' / ' + tot;
   document.getElementById('a4-stars').textContent     = totalStars + a4Stars;
   document.getElementById('a4-diamonds').textContent  = totalDiamonds + a4Dia;
 
-  document.getElementById('a4-left').textContent  = pair[0];
-  document.getElementById('a4-right').textContent = pair[1];
+  document.getElementById('a4-shown').textContent  = q.shown;
+  document.getElementById('a4-target').textContent = q.target;
+  document.getElementById('a4-blank').textContent  = '?';
+  document.getElementById('a4-blank').classList.remove('correct-flash');
 
-  var btns = document.querySelectorAll('#a4-symbols .symbol-btn');
-  for (var i = 0; i < btns.length; i++) {
-    btns[i].className = 'symbol-btn';
-    btns[i].style.pointerEvents = '';
+  var correct = q.target - q.shown;
+  var candidates = [correct - 2, correct - 1, correct + 1, correct + 2]
+    .filter(function(n) { return n >= 0 && n <= q.target && n !== correct; });
+  var seen = {};
+  candidates = candidates.filter(function(n) { if (seen[n]) return false; seen[n] = true; return true; });
+  var distractors = shuffle(candidates).slice(0, 3);
+  while (distractors.length < 3) {
+    var r = Math.floor(Math.random() * (q.target + 1));
+    if (r !== correct && distractors.indexOf(r) < 0) distractors.push(r);
   }
+
+  var options = shuffle([correct].concat(distractors));
+
+  var grid = document.getElementById('a4-symbols');
+  grid.innerHTML = '';
+  options.forEach(function(n) {
+    var btn = document.createElement('button');
+    btn.className = 'num-btn';
+    btn.textContent = n;
+    btn.onclick = function() { a4Tap(n, correct, btn); };
+    grid.appendChild(btn);
+  });
 
   var fb = document.getElementById('a4-fb');
   fb.textContent = ''; fb.className = 'feedback hidden';
 }
 
-function a4Tap(symbol) {
+function a4Tap(n, correct, btn) {
   if (a4Answered) return;
   a4Answered = true;
 
-  var pair = a4Pairs[a4Idx];
-  var correct;
-  if (pair[0] > pair[1])      correct = '>';
-  else if (pair[0] < pair[1]) correct = '<';
-  else                        correct = '=';
-
-  var btns = document.querySelectorAll('#a4-symbols .symbol-btn');
+  var btns = document.querySelectorAll('#a4-symbols .num-btn');
   for (var i = 0; i < btns.length; i++) btns[i].style.pointerEvents = 'none';
 
-  var tappedBtn = null, correctBtn = null;
-  for (var i = 0; i < btns.length; i++) {
-    var s = btns[i].textContent.trim();
-    if (s === symbol) tappedBtn = btns[i];
-    if (s === correct) correctBtn = btns[i];
-  }
-
   var fb = document.getElementById('a4-fb');
-  if (symbol === correct) {
+  document.getElementById('a4-blank').textContent = correct;
+
+  if (n === correct) {
     a4Stars++;
-    tappedBtn.classList.add('correct');
-    fb.textContent = '✓ ' + pair[0] + ' ' + correct + ' ' + pair[1];
-    fb.className = 'feedback ok';
+    btn.classList.add('correct-flash');
+    document.getElementById('a4-blank').classList.add('correct-flash');
+    fb.textContent = '✓ Well done!'; fb.className = 'feedback ok';
   } else {
-    tappedBtn.classList.add('wrong');
-    correctBtn.classList.add('correct');
-    fb.textContent = pair[0] + ' ' + correct + ' ' + pair[1];
+    btn.classList.add('wrong-shake');
+    fb.textContent = a4Qs[a4Idx].shown + ' + ' + correct + ' = ' + a4Qs[a4Idx].target;
     fb.className = 'feedback no';
   }
 
@@ -1580,7 +1623,7 @@ function a4Tap(symbol) {
 
   setTimeout(function() {
     a4Idx++;
-    if (a4Idx >= a4Pairs.length) showActResult(a4Stars, a4Dia, 4);
+    if (a4Idx >= a4Qs.length) showActResult(a4Stars, a4Dia, 4);
     else renderA4();
   }, 1800);
 }
@@ -1591,10 +1634,10 @@ function a4Tap(symbol) {
 
 var A5_QUESTIONS = [
   { skip: 2, dir: 'up', start: 2,  steps: 4 },
-  { skip: 2, dir: 'up', start: 6,  steps: 4 },
   { skip: 2, dir: 'up', start: 10, steps: 4 },
+  { skip: 2, dir: 'up', start: 18, steps: 4 },
   { skip: 3, dir: 'up', start: 3,  steps: 4 },
-  { skip: 3, dir: 'up', start: 1,  steps: 4 },
+  { skip: 3, dir: 'up', start: 15, steps: 4 },
 ];
 
 var a5Qs, a5Idx, a5Stars, a5Dia, a5Seq, a5BlankIdx, a5Waiting, a5TriedWrong;
@@ -1626,7 +1669,10 @@ function renderA5() {
     else a5Seq.push(q.start - i * q.skip);
   }
 
-  a5BlankIdx = 1;
+  a5BlankIdx = 0;
+
+  document.getElementById('a5-skip-label').textContent =
+    'Skip by ' + q.skip + (q.dir === 'up' ? ' — counting up' : ' — counting down');
 
   var orderedSeq = a5Seq.slice().sort(function(a, b) { return b - a; });
 
@@ -1647,9 +1693,6 @@ function renderA5() {
     rung.id = 'a5-rung-' + n;
 
     if (n === a5Seq[0]) {
-      rung.classList.add('given');
-      rung.textContent = n;
-    } else if (n === a5Seq[1]) {
       rung.classList.add('lit', 'current');
       rung.innerHTML = '?&nbsp;🧒';
     } else {
@@ -1673,13 +1716,13 @@ function renderA5Grid() {
   var q = a5Qs[a5Idx];
 
   var candidates = [correct + 1, correct - 1, correct + q.skip + 1, correct - q.skip + 1];
-  candidates = candidates.filter(function(n) { return n !== correct && n > 0 && n <= 20; });
+  candidates = candidates.filter(function(n) { return n !== correct && n > 0 && n <= 26; });
   var seen = {};
   candidates = candidates.filter(function(n) { if (seen[n]) return false; seen[n] = true; return true; });
   var distractors = candidates.slice(0, 3);
 
   while (distractors.length < 3) {
-    var r = Math.floor(Math.random() * 20) + 1;
+    var r = Math.floor(Math.random() * 26) + 1;
     if (r !== correct && distractors.indexOf(r) < 0) distractors.push(r);
   }
 
@@ -1750,7 +1793,7 @@ function showSummary() {
   document.getElementById('sum-stars').textContent    = totalStars;
   document.getElementById('sum-diamonds').textContent = totalDiamonds;
 
-  var names = { 2: '🔊 Listen & Match', 3: '🔨 Build a Word', 4: '🔢 Bigger or Smaller?', 5: '📶 Skip the Steps!' };
+  var names = { 2: '🔊 Listen & Match', 3: '🔨 Build a Word', 4: '🔗 Number Bonds', 5: '📶 Skip the Steps!' };
   var bd = document.getElementById('sum-breakdown');
   bd.innerHTML = '';
   for (var i = 2; i <= 5; i++) {

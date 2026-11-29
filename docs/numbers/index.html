@@ -291,6 +291,14 @@ body {
   opacity: 0.6;
 }
 
+.skip-label {
+  text-align: center;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #1971c2;
+  padding: 4px 20px 0;
+}
+
 .ladder {
   display: flex;
   flex-direction: column;
@@ -534,6 +542,7 @@ body {
     <div class="round-label" id="skip-round">1 / 10</div>
   </div>
 
+  <div class="skip-label" id="skip-label"></div>
   <div class="ladder-wrap" id="skip-ladder"></div>
   <div class="number-grid" id="skip-grid"></div>
   <div class="feedback hidden" id="skip-fb"></div>
@@ -739,15 +748,13 @@ function cmpTap(symbol) {
 
 var SKIP_QUESTIONS = [
   { skip: 2, dir: 'up', start: 2,  steps: 4 },
-  { skip: 2, dir: 'up', start: 4,  steps: 4 },
-  { skip: 2, dir: 'up', start: 6,  steps: 4 },
-  { skip: 2, dir: 'up', start: 8,  steps: 4 },
   { skip: 2, dir: 'up', start: 10, steps: 4 },
-  { skip: 3, dir: 'up', start: 3,  steps: 4 },
+  { skip: 2, dir: 'up', start: 18, steps: 4 },
+  { skip: 2, dir: 'up', start: 26, steps: 4 },
   { skip: 3, dir: 'up', start: 1,  steps: 4 },
-  { skip: 3, dir: 'up', start: 6,  steps: 4 },
-  { skip: 3, dir: 'up', start: 2,  steps: 4 },
-  { skip: 3, dir: 'up', start: 5,  steps: 4 },
+  { skip: 3, dir: 'up', start: 12, steps: 4 },
+  { skip: 3, dir: 'up', start: 23, steps: 4 },
+  { skip: 3, dir: 'up', start: 34, steps: 4 },
 ];
 
 var skipQs, skipIdx, skipScore, skipSeq, skipBlankIdx, skipWaiting, skipTriedWrong;
@@ -777,7 +784,10 @@ function renderSkip() {
     else skipSeq.push(q.start - i * q.skip);
   }
 
-  skipBlankIdx = 1;
+  skipBlankIdx = 0;
+
+  document.getElementById('skip-label').textContent =
+    'Skip by ' + q.skip + (q.dir === 'up' ? ' — counting up' : ' — counting down');
 
   var orderedSeq = skipSeq.slice().sort(function(a, b) { return b - a; });
 
@@ -798,9 +808,6 @@ function renderSkip() {
     rung.id = 'rung-' + n;
 
     if (n === skipSeq[0]) {
-      rung.classList.add('given');
-      rung.textContent = n;
-    } else if (n === skipSeq[1]) {
       rung.classList.add('lit', 'current');
       rung.innerHTML = '?&nbsp;🧒';
     } else {
@@ -825,13 +832,13 @@ function renderSkipGrid() {
   var distractors = [];
 
   var candidates = [correct + 1, correct - 1, correct + q.skip + 1, correct - q.skip + 1];
-  candidates = candidates.filter(function(n) { return n !== correct && n > 0 && n <= 20; });
+  candidates = candidates.filter(function(n) { return n !== correct && n > 0 && n <= 50; });
   var seen = {};
   candidates = candidates.filter(function(n) { if (seen[n]) return false; seen[n] = true; return true; });
   distractors = candidates.slice(0, 3);
 
   while (distractors.length < 3) {
-    var r = Math.floor(Math.random() * 20) + 1;
+    var r = Math.floor(Math.random() * 50) + 1;
     if (r !== correct && distractors.indexOf(r) < 0) distractors.push(r);
   }
 

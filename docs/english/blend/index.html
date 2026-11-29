@@ -332,8 +332,6 @@ const STAGES = {
   },
 };
 
-const ROUNDS_PER_STAGE = 3;
-
 // ── Game state ────────────────────────────────────────────
 
 let currentStage = null;
@@ -402,11 +400,7 @@ function startStage(stageKey) {
   currentStage = stageKey;
   const stage  = STAGES[stageKey];
 
-  words = [];
-  for (let i = 0; i < ROUNDS_PER_STAGE; i++) {
-    words.push(stage.words[i % stage.words.length]);
-  }
-  words = shuffle(words);
+  words = shuffle(stage.words);
 
   wordIndex = 0;
   score     = 0;
