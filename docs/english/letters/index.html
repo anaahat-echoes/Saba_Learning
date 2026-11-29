@@ -369,10 +369,10 @@ body {
 
   <div class="group-list" style="padding: 0 4px;">
     <button class="group-card" onclick="startGroup('group1')">
-      <span class="group-emoji">s</span>
+      <span class="group-emoji">t</span>
       <span class="group-info">
-        <span class="group-name">S &amp; A</span>
-        <span class="group-desc">sun · sock · ant · apple</span>
+        <span class="group-name">T (new) + S, A review</span>
+        <span class="group-desc">ten · tap · sun · ant</span>
       </span>
       <span class="group-best" id="best-group1"></span>
     </button>
@@ -432,8 +432,9 @@ body {
 
 const LETTER_GROUPS = {
   'group1': {
-    title: 'S & A',
-    activeLetters: ['s', 'a'],
+    title: 'T (new) + S, A review',
+    newLetters: ['t'],
+    reviewLetters: ['s', 'a'],
     letters: {
       s: [{ word: 'sun',   pic: '☀️' }, { word: 'sock',  pic: '🧦' }],
       a: [{ word: 'ant',   pic: '🐜' }, { word: 'apple', pic: '🍎' }],
@@ -492,14 +493,21 @@ function speak(text) {
 }
 
 // ── Round building ────────────────────────────────────────
-// Per letter: a flashcard for each of its 2 words, then I Spy.
+// New letters get 2 flashcards + I Spy (full introduction).
+// Review letters get just an I Spy (quick reinforcement).
 
 function buildRounds(groupKey) {
   const built = [];
-  LETTER_GROUPS[groupKey].activeLetters.forEach(letter => {
-    LETTER_GROUPS[groupKey].letters[letter].forEach(word => {
+  const group = LETTER_GROUPS[groupKey];
+
+  group.newLetters.forEach(letter => {
+    group.letters[letter].forEach(word => {
       built.push({ type: 'flashcard', letter, word });
     });
+    built.push({ type: 'ispy', letter });
+  });
+
+  (group.reviewLetters || []).forEach(letter => {
     built.push({ type: 'ispy', letter });
   });
   return built;

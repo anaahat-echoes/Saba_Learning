@@ -218,6 +218,26 @@ body {
   color: rgba(255,255,255,0.3);
 }
 
+.bond-display {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 32px 16px 24px;
+  flex-wrap: wrap;
+}
+
+.bond-op {
+  font-size: 2rem;
+  font-weight: 700;
+  color: rgba(255,255,255,0.4);
+}
+
+.bond-blank {
+  border: 3px dashed var(--gold);
+  color: var(--gold);
+}
+
 .symbol-row {
   display: flex;
   justify-content: center;
@@ -463,6 +483,15 @@ body {
       </div>
       <span class="act-arrow">▶</span>
     </div>
+
+    <div class="act-card" onclick="startBonds()">
+      <span class="act-icon">🔗</span>
+      <div class="act-info">
+        <span class="act-name">Number Bonds</span>
+        <span class="act-desc">Find the missing number to make 5 or 10</span>
+      </div>
+      <span class="act-arrow">▶</span>
+    </div>
   </div>
 </div>
 
@@ -508,6 +537,30 @@ body {
   <div class="ladder-wrap" id="skip-ladder"></div>
   <div class="number-grid" id="skip-grid"></div>
   <div class="feedback hidden" id="skip-fb"></div>
+</div>
+
+<!-- ── NUMBER BONDS GAME ─────────────────── -->
+<div id="screen-bonds" class="screen">
+  <div class="top-bar">
+    <button class="back-btn" onclick="goToPicker()" aria-label="Back">←</button>
+    <span class="top-title">Number Bonds</span>
+    <span class="score-badge">⭐ <span id="bonds-score">0</span></span>
+  </div>
+  <div class="game-progress">
+    <div class="progress-track"><div class="progress-fill" id="bonds-progress"></div></div>
+    <div class="round-label" id="bonds-round">1 / 10</div>
+  </div>
+
+  <div class="bond-display">
+    <span class="compare-num" id="bond-shown"></span>
+    <span class="bond-op">+</span>
+    <span class="compare-num bond-blank" id="bond-blank">?</span>
+    <span class="bond-op">=</span>
+    <span class="compare-num" id="bond-target"></span>
+  </div>
+
+  <div class="number-grid" id="bonds-grid"></div>
+  <div class="feedback hidden" id="bonds-fb"></div>
 </div>
 
 <!-- ── RESULT ────────────────────────────── -->
@@ -837,6 +890,105 @@ function skipTap(n, btn) {
     btn.classList.add('wrong-shake');
     setTimeout(function() { btn.classList.remove('wrong-shake'); }, 400);
   }
+}
+
+// ════════════════════════════════════════════════════════════
+// NUMBER BONDS — find the missing number to make 5 or 10
+// ════════════════════════════════════════════════════════════
+
+var BOND_QUESTIONS = [
+  { target: 5,  shown: 1 },
+  { target: 5,  shown: 2 },
+  { target: 5,  shown: 3 },
+  { target: 5,  shown: 4 },
+  { target: 10, shown: 1 },
+  { target: 10, shown: 2 },
+  { target: 10, shown: 3 },
+  { target: 10, shown: 4 },
+  { target: 10, shown: 6 },
+  { target: 10, shown: 7 },
+];
+
+var bondQs, bondIdx, bondScore, bondAnswered;
+
+function startBonds() {
+  bondQs       = shuffle(BOND_QUESTIONS);
+  bondIdx      = 0;
+  bondScore    = 0;
+  bondAnswered = false;
+  showScreen('screen-bonds');
+  renderBonds();
+}
+
+function renderBonds() {
+  bondAnswered = false;
+  var q   = bondQs[bondIdx];
+  var tot = bondQs.length;
+
+  document.getElementById('bonds-progress').style.width = (bondIdx / tot * 100) + '%';
+  document.getElementById('bonds-round').textContent    = (bondIdx + 1) + ' / ' + tot;
+  document.getElementById('bonds-score').textContent     = bondScore;
+
+  document.getElementById('bond-shown').textContent  = q.shown;
+  document.getElementById('bond-target').textContent = q.target;
+  document.getElementById('bond-blank').textContent  = '?';
+  document.getElementById('bond-blank').classList.remove('correct-flash');
+
+  var correct = q.target - q.shown;
+  var candidates = [correct - 2, correct - 1, correct + 1, correct + 2]
+    .filter(function(n) { return n >= 0 && n <= q.target && n !== correct; });
+  var seen = {};
+  candidates = candidates.filter(function(n) { if (seen[n]) return false; seen[n] = true; return true; });
+  var distractors = shuffle(candidates).slice(0, 3);
+  while (distractors.length < 3) {
+    var r = Math.floor(Math.random() * (q.target + 1));
+    if (r !== correct && distractors.indexOf(r) < 0) distractors.push(r);
+  }
+
+  var options = shuffle([correct].concat(distractors));
+
+  var grid = document.getElementById('bonds-grid');
+  grid.innerHTML = '';
+  options.forEach(function(n) {
+    var btn = document.createElement('button');
+    btn.className = 'num-btn';
+    btn.textContent = n;
+    btn.onclick = function() { bondTap(n, correct, btn); };
+    grid.appendChild(btn);
+  });
+
+  var fb = document.getElementById('bonds-fb');
+  fb.textContent = ''; fb.className = 'feedback hidden';
+}
+
+function bondTap(n, correct, btn) {
+  if (bondAnswered) return;
+  bondAnswered = true;
+
+  var btns = document.querySelectorAll('#bonds-grid .num-btn');
+  for (var i = 0; i < btns.length; i++) btns[i].style.pointerEvents = 'none';
+
+  var fb = document.getElementById('bonds-fb');
+  document.getElementById('bond-blank').textContent = correct;
+
+  if (n === correct) {
+    bondScore++;
+    btn.classList.add('correct-flash');
+    document.getElementById('bond-blank').classList.add('correct-flash');
+    fb.textContent = '✓ Well done!'; fb.className = 'feedback ok';
+  } else {
+    btn.classList.add('wrong-shake');
+    fb.textContent = bondQs[bondIdx].shown + ' + ' + correct + ' = ' + bondQs[bondIdx].target;
+    fb.className = 'feedback no';
+  }
+
+  document.getElementById('bonds-score').textContent = bondScore;
+
+  setTimeout(function() {
+    bondIdx++;
+    if (bondIdx >= bondQs.length) showResult(bondScore, bondQs.length, 'bonds', startBonds);
+    else renderBonds();
+  }, 1800);
 }
 </script>
 
