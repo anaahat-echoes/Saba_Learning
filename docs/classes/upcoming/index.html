@@ -719,7 +719,7 @@ body {
       <div class="act-num n2">1</div>
       <div class="act-card-info">
         <span class="act-card-name">🔊 Listen &amp; Match</span>
-        <span class="act-card-desc">Short U → O vs U → Short O (+ catch-up words)</span>
+        <span class="act-card-desc">Short U → O vs U → catch-up words &amp; blends</span>
       </div>
       <span class="act-card-status" id="status2">▶</span>
     </div>
@@ -727,7 +727,7 @@ body {
       <div class="act-num n3">2</div>
       <div class="act-card-info">
         <span class="act-card-name">🔨 Build a Word</span>
-        <span class="act-card-desc">All 5 vowels — catching up A &amp; I words</span>
+        <span class="act-card-desc">Catch-up words, now with blends (ship, chip)</span>
       </div>
       <span class="act-card-status" id="status3">▶</span>
     </div>
@@ -751,7 +751,7 @@ body {
       <div class="act-num n-read">📖</div>
       <div class="act-card-info">
         <span class="act-card-name">Read a Story</span>
-        <span class="act-card-desc">Sam Hops — read it together</span>
+        <span class="act-card-desc">The Trip — read it together (blends)</span>
       </div>
       <span class="act-card-status" id="status-read">▶</span>
     </div>
@@ -974,6 +974,7 @@ var WORD_BANK = {
   sit: '🪑', hit: '🥊', fit: '💪', kit: '🧰',
   pin: '📌', bin: '🗑️', win: '🏆', fin: '🐟',
   big: '🐘', dig: '⛏️',
+  ship: '🚢', chip: '🍟', trip: '🧳', drip: '💧',
 };
 
 function wb(word) { return { word: word, pic: WORD_BANK[word] }; }
@@ -988,7 +989,7 @@ function isDiamond(word) {
 // Short U (most), O vs U contrast, Short O, A/E/I review (catching up gaps)
 var A1_SHORT_U = [wb('cut'), wb('bug'), wb('jug'), wb('hug'), wb('bun'), wb('sun')];
 var A1_SHORT_O = [wb('pot'), wb('hot'), wb('cot'), wb('dot'), wb('mop'), wb('pop')];
-var A1_REVIEW  = [wb('van'), wb('bag'), wb('cap'), wb('gem'), wb('den'), wb('win'), wb('dig')];
+var A1_REVIEW  = [wb('van'), wb('bag'), wb('cap'), wb('gem'), wb('den'), wb('win'), wb('dig'), wb('ship'), wb('chip'), wb('trip'), wb('drip')];
 
 var A1_OU_PAIRS = [
   [wb('cot'), wb('cut')],
@@ -1018,7 +1019,7 @@ var A2_FAMILIES = [
 ];
 
 // ── Act 3: Build a Word — even mix of all vowels ────────
-var A3_WORDS = ['van','bag','gem','den','win','dig','pot','mop','cut','sun'].map(wb);
+var A3_WORDS = ['van','bag','gem','den','win','dig','mop','sun','ship','chip'].map(wb);
 
 // ════════════════════════════════════════════════════════════
 // GLOBAL STATE
@@ -1081,7 +1082,7 @@ function refreshPlan() {
 
 function goToReadStory() {
   var classUrl = '../../classes/upcoming/';
-  window.location.href = '../../english/read/?book=short-o'
+  window.location.href = '../../english/read/?book=blends-ip'
     + '&back=' + encodeURIComponent(classUrl);
 }
 
