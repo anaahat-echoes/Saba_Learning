@@ -422,6 +422,7 @@ body {
   <div class="result-stars" id="result-stars">⭐⭐⭐</div>
   <div class="result-msg" id="result-msg"></div>
   <div class="result-btns">
+    <button class="btn-primary" id="continue-btn" onclick="continueToNext()" style="display:none;">Continue to Blend It! →</button>
     <button class="btn-primary" onclick="playAgain()">Play again</button>
     <button class="btn-secondary" onclick="goToPicker()">Choose letters</button>
   </div>
@@ -438,10 +439,10 @@ const LETTER_GROUPS = {
     letters: {
       s: [{ word: 'sun',   pic: '☀️' }, { word: 'sock',  pic: '🧦' }],
       a: [{ word: 'ant',   pic: '🐜' }, { word: 'apple', pic: '🍎' }],
-      t: [{ word: 'ten',   pic: '🔟' }, { word: 'tap',   pic: '👆' }],
+      t: [{ word: 'ten',   pic: '🔟' }, { word: 'tap',   pic: '🚰' }],
       p: [{ word: 'pig',   pic: '🐷' }, { word: 'pot',   pic: '🍲' }],
       i: [{ word: 'ink',   pic: '🖋️' }, { word: 'igloo', pic: '🧊' }],
-      n: [{ word: 'net',   pic: '🕸️' }, { word: 'nut',   pic: '🥜' }],
+      n: [{ word: 'net',   pic: '🕸️' }, { word: 'nose',  pic: '👃' }],
     },
   },
 };
@@ -690,6 +691,14 @@ function showResult() {
   showScreen('screen-result');
   document.getElementById('result-stars').textContent = '⭐⭐⭐';
   document.getElementById('result-msg').textContent = '🌟 Great job learning letter sounds!';
+
+  const nextUrl = urlParams.get('next');
+  document.getElementById('continue-btn').style.display = nextUrl ? '' : 'none';
+}
+
+function continueToNext() {
+  const nextUrl = urlParams.get('next');
+  if (nextUrl) window.location.href = nextUrl;
 }
 
 function playAgain() { startGroup(currentGroup); }

@@ -269,10 +269,10 @@ body {
 
   <div class="stage-list" style="padding: 0 4px;">
     <button class="stage-card" onclick="startStage('stage1')">
-      <span class="stage-emoji">🪑</span>
+      <span class="stage-emoji">🚰</span>
       <span class="stage-info">
-        <span class="stage-name">S + A + T</span>
-        <span class="stage-desc">sat</span>
+        <span class="stage-name">Tap &amp; Ant</span>
+        <span class="stage-desc">tap · ant</span>
       </span>
       <span class="stage-best" id="best-stage1"></span>
     </button>
@@ -322,12 +322,13 @@ body {
 
 const STAGES = {
   'stage1': {
-    title: 'S + A + T',
-    knownLetters: ['s', 'a', 't'],
+    title: 'Tap & Ant',
+    knownLetters: ['s', 'a', 't', 'p', 'n'],
     words: [
-      { word: 'sat', pic: '🪑' },
+      { word: 'tap', pic: '🚰' },
+      { word: 'ant', pic: '🐜' },
     ],
-    distractors: ['p', 'n'],
+    distractors: ['s', 'i'],
   },
 };
 

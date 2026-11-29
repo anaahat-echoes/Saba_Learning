@@ -667,7 +667,7 @@ body {
   <div class="class-hero">
     <div class="class-date">Upcoming</div>
     <div class="class-title">Let's keep learning!</div>
-    <div class="class-sub">7 activities for Saba, plus 2 for her brother</div>
+    <div class="class-sub">7 activities for Grade 1, plus 2 for UKG</div>
   </div>
 
   <div class="act-list">
@@ -675,7 +675,7 @@ body {
       <div class="act-num n-letters">🔤</div>
       <div class="act-card-info">
         <span class="act-card-name">Letter Sounds</span>
-        <span class="act-card-desc">Start here — for her brother: T (new), review S &amp; A</span>
+        <span class="act-card-desc">Start here — for UKG: T (new), review S &amp; A</span>
       </div>
       <span class="act-card-status" id="status-letters">▶</span>
     </div>
@@ -683,7 +683,7 @@ body {
       <div class="act-num n-letters">🧩</div>
       <div class="act-card-info">
         <span class="act-card-name">Blend It!</span>
-        <span class="act-card-desc">For her brother — build "sat" from S, A, T</span>
+        <span class="act-card-desc">For UKG — build "sat" from S, A, T</span>
       </div>
       <span class="act-card-status" id="status-blend">▶</span>
     </div>
@@ -768,7 +768,7 @@ body {
     <a href="https://www.youtube.com/watch?v=7myUvRHgu0g" target="_blank" rel="noopener" class="video-card">
       <span class="video-thumb">🅰️</span>
       <div class="video-info">
-        <span class="video-title">Alphablocks — Taps (for her brother: T + A)</span>
+        <span class="video-title">Alphablocks — Taps (for UKG: T + A)</span>
         <span class="video-desc">3 min</span>
       </div>
       <span class="video-play">▶</span>
@@ -1074,8 +1074,10 @@ function goToReadAnother() {
 
 function goToLetterSounds() {
   var classUrl = '../../classes/upcoming/';
+  var nextUrl  = '../../english/blend/?stage=stage1&back=' + encodeURIComponent(classUrl);
   window.location.href = '../../english/letters/?group=group1'
-    + '&back=' + encodeURIComponent(classUrl);
+    + '&back=' + encodeURIComponent(classUrl)
+    + '&next=' + encodeURIComponent(nextUrl);
 }
 
 function goToBlendIt() {
