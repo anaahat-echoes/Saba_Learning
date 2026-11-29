@@ -216,14 +216,14 @@ body {
 }
 
 .onset-slot {
-  width: 60px;
+  width: 84px;
   height: 72px;
   border-radius: 14px;
   border: 3px dashed rgba(255,255,255,0.25);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 2.2rem;
+  font-size: 1.9rem;
   font-weight: 900;
   font-family: 'Courier New', monospace;
   color: #fff;
@@ -526,6 +526,17 @@ const FAMILIES = {
       { word: 'mop', pic: '🧹', onset: 'm' },
       { word: 'pop', pic: '🎈', onset: 'p' },
       { word: 'hop', pic: '🐇', onset: 'h' },
+      { word: 'stop', pic: '🛑', onset: 'st' },
+    ],
+  },
+  // Blends & digraphs — harder onsets for Grade 1
+  '-ip': {
+    rime: 'ip', color: '#0ca678',
+    words: [
+      { word: 'ship', pic: '🚢', onset: 'sh' },
+      { word: 'chip', pic: '🍟', onset: 'ch' },
+      { word: 'trip', pic: '🧳', onset: 'tr' },
+      { word: 'drip', pic: '💧', onset: 'dr' },
     ],
   },
   // Short U
@@ -653,6 +664,14 @@ function renderPicker() {
   grid.appendChild(uLabel);
 
   ['-ut', '-ug', '-un', '-ub'].forEach(key => renderFamilyCard(grid, key));
+
+  // Blends & digraphs section
+  const blendLabel = document.createElement('div');
+  blendLabel.className = 'section-divider';
+  blendLabel.textContent = 'Blends & Digraphs';
+  grid.appendChild(blendLabel);
+
+  ['-ip'].forEach(key => renderFamilyCard(grid, key));
 }
 
 function renderFamilyCard(grid, key) {
