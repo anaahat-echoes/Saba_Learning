@@ -1620,10 +1620,7 @@ function renderA5() {
 
   a5BlankIdx = 1;
 
-  var seqMin = Math.min.apply(null, a5Seq);
-  var seqMax = Math.max.apply(null, a5Seq);
-  var seqSet = {};
-  a5Seq.forEach(function(n) { seqSet[n] = true; });
+  var orderedSeq = a5Seq.slice().sort(function(a, b) { return b - a; });
 
   var wrap = document.getElementById('a5-ladder');
   wrap.innerHTML = '';
@@ -1636,29 +1633,24 @@ function renderA5() {
   var ladder = document.createElement('div');
   ladder.className = 'ladder';
 
-  for (var n = seqMax; n >= seqMin; n--) {
+  orderedSeq.forEach(function(n) {
     var rung = document.createElement('div');
     rung.className = 'rung';
     rung.id = 'a5-rung-' + n;
 
-    if (seqSet[n]) {
-      if (n === a5Seq[0]) {
-        rung.classList.add('given');
-        rung.textContent = n;
-      } else if (n === a5Seq[1]) {
-        rung.classList.add('lit', 'current');
-        rung.innerHTML = '?&nbsp;🧒';
-      } else {
-        rung.classList.add('lit');
-        rung.textContent = '?';
-      }
-    } else {
-      rung.classList.add('dim');
+    if (n === a5Seq[0]) {
+      rung.classList.add('given');
       rung.textContent = n;
+    } else if (n === a5Seq[1]) {
+      rung.classList.add('lit', 'current');
+      rung.innerHTML = '?&nbsp;🧒';
+    } else {
+      rung.classList.add('lit');
+      rung.textContent = '?';
     }
 
     ladder.appendChild(rung);
-  }
+  });
 
   wrap.appendChild(ladder);
 
@@ -1770,7 +1762,7 @@ function showSummary() {
 // PERSISTENCE
 // ════════════════════════════════════════════════════════════
 
-var SAVE_KEY = 'saba_class_upcoming_v5';
+var SAVE_KEY = 'saba_class_upcoming_v6';
 
 function saveProgress() {
   try {

@@ -726,10 +726,7 @@ function renderSkip() {
 
   skipBlankIdx = 1;
 
-  var seqMin = Math.min.apply(null, skipSeq);
-  var seqMax = Math.max.apply(null, skipSeq);
-  var seqSet = {};
-  skipSeq.forEach(function(n) { seqSet[n] = true; });
+  var orderedSeq = skipSeq.slice().sort(function(a, b) { return b - a; });
 
   var wrap = document.getElementById('skip-ladder');
   wrap.innerHTML = '';
@@ -742,29 +739,24 @@ function renderSkip() {
   var ladder = document.createElement('div');
   ladder.className = 'ladder';
 
-  for (var n = seqMax; n >= seqMin; n--) {
+  orderedSeq.forEach(function(n) {
     var rung = document.createElement('div');
     rung.className = 'rung';
     rung.id = 'rung-' + n;
 
-    if (seqSet[n]) {
-      if (n === skipSeq[0]) {
-        rung.classList.add('given');
-        rung.textContent = n;
-      } else if (n === skipSeq[1]) {
-        rung.classList.add('lit', 'current');
-        rung.innerHTML = '?&nbsp;🧒';
-      } else {
-        rung.classList.add('lit');
-        rung.textContent = '?';
-      }
-    } else {
-      rung.classList.add('dim');
+    if (n === skipSeq[0]) {
+      rung.classList.add('given');
       rung.textContent = n;
+    } else if (n === skipSeq[1]) {
+      rung.classList.add('lit', 'current');
+      rung.innerHTML = '?&nbsp;🧒';
+    } else {
+      rung.classList.add('lit');
+      rung.textContent = '?';
     }
 
     ladder.appendChild(rung);
-  }
+  });
 
   wrap.appendChild(ladder);
 
