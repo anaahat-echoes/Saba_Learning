@@ -516,6 +516,7 @@ var WORD_SETS = [
     key: 'blends',
     name: 'Blends & Digraphs',
     words: ['ship','chip','trip','drip'],
+    reviewWords: ['van','bat','man','win','dig'],
     emoji: '🚢'
   },
 ];
@@ -642,7 +643,9 @@ function getDistractors(word) {
 function startGame(setKey) {
   currentSetKey = setKey;
   var set = WORD_SETS.filter(function(s) { return s.key === setKey; })[0];
-  currentWords = shuffle(set.words.slice());
+  var words = set.words.slice();
+  if (set.reviewWords) words = words.concat(shuffle(set.reviewWords).slice(0, 2));
+  currentWords = shuffle(words);
   totalWords   = currentWords.length;
   wordIndex    = 0;
   score        = 0;

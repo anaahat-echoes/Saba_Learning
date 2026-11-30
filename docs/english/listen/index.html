@@ -603,6 +603,16 @@ const WORDS = {
   ],
 };
 
+// Review words mixed in with the 4 blend words so every "Blends &
+// Digraphs" round is 4 new + 2 old, same as the class activity.
+const BLENDS_REVIEW = [
+  { word: 'van', pic: '🚐' },
+  { word: 'bag', pic: '👜' },
+  { word: 'cap', pic: '🧢' },
+  { word: 'win', pic: '🏆' },
+  { word: 'dig', pic: '⛏️' },
+];
+
 const AE_PAIRS = [
   [{ word: 'pan', pic: '🍳' },  { word: 'pen', pic: '✏️' }],
   [{ word: 'man', pic: '👨' },  { word: 'men', pic: '👥' }],
@@ -707,6 +717,15 @@ function buildRounds(setKey) {
     return shuffle(pairs).slice(0, ROUNDS_PER_GAME).map(pair => {
       const flip = Math.random() < 0.5;
       return { target: pair[flip ? 1 : 0], distractor: pair[flip ? 0 : 1] };
+    });
+  }
+
+  if (setKey === 'blends') {
+    const used = shuffle(WORDS.blends.concat(shuffle(BLENDS_REVIEW).slice(0, 2)));
+    const allPics = WORDS.blends.concat(BLENDS_REVIEW);
+    return used.map(target => {
+      const others = allPics.filter(x => x.word !== target.word);
+      return { target, distractor: rand(others) };
     });
   }
 

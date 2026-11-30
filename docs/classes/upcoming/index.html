@@ -719,7 +719,7 @@ body {
       <div class="act-num n2">1</div>
       <div class="act-card-info">
         <span class="act-card-name">🔊 Listen &amp; Match</span>
-        <span class="act-card-desc">Short U → O vs U → catch-up words &amp; blends</span>
+        <span class="act-card-desc">Ship, chip, trip, drip + 2 review words</span>
       </div>
       <span class="act-card-status" id="status2">▶</span>
     </div>
@@ -727,23 +727,23 @@ body {
       <div class="act-num n3">2</div>
       <div class="act-card-info">
         <span class="act-card-name">🔨 Build a Word</span>
-        <span class="act-card-desc">Catch-up words, now with blends (ship, chip)</span>
+        <span class="act-card-desc">Ship, chip, trip, drip + 2 review words</span>
       </div>
       <span class="act-card-status" id="status3">▶</span>
     </div>
     <div class="act-card" id="plan-act4" onclick="launchActivity(4)">
       <div class="act-num n4">3</div>
       <div class="act-card-info">
-        <span class="act-card-name">🔗 Number Bonds</span>
-        <span class="act-card-desc">Find the missing number to make 5 or 10</span>
+        <span class="act-card-name">📶 Skip the Steps!</span>
+        <span class="act-card-desc">3 skip by 2s, 2 skip by 3s</span>
       </div>
       <span class="act-card-status" id="status4">▶</span>
     </div>
     <div class="act-card" id="plan-act5" onclick="launchActivity(5)">
       <div class="act-num n5">4</div>
       <div class="act-card-info">
-        <span class="act-card-name">📶 Skip the Steps!</span>
-        <span class="act-card-desc">3 skip by 2s, 2 skip by 3s</span>
+        <span class="act-card-name">🔗 Number Bonds</span>
+        <span class="act-card-desc">Find the missing number to make 5 or 10</span>
       </div>
       <span class="act-card-status" id="status5">▶</span>
     </div>
@@ -754,14 +754,6 @@ body {
         <span class="act-card-desc">The Trip — read it together (blends)</span>
       </div>
       <span class="act-card-status" id="status-read">▶</span>
-    </div>
-    <div class="act-card" id="plan-read2" onclick="goToReadAnother()">
-      <div class="act-num n-read">📚</div>
-      <div class="act-card-info">
-        <span class="act-card-name">Read Another Story</span>
-        <span class="act-card-desc">Her pick — any book, extra reading practice</span>
-      </div>
-      <span class="act-card-status" id="status-read2">▶</span>
     </div>
   </div>
   <div class="watch-section">
@@ -878,48 +870,48 @@ body {
 <div id="screen-act4" class="screen">
   <div class="top-bar">
     <button class="back-btn" onclick="backToPlan()" aria-label="Back">←</button>
-    <span class="top-title">Number Bonds</span>
+    <span class="top-title">Skip the Steps!</span>
     <div class="score-badge">
       <span class="score-stars">⭐ <span id="a4-stars">0</span></span>
       <span class="score-diamonds">💎 <span id="a4-diamonds">0</span></span>
     </div>
   </div>
   <div class="game-progress">
-    <div class="progress-track"><div class="progress-fill" id="a4-progress" style="background:#e03131"></div></div>
-    <div class="round-label" id="a4-round">1 / 10</div>
+    <div class="progress-track"><div class="progress-fill" id="a4-progress" style="background:#0ca678"></div></div>
+    <div class="round-label" id="a4-round">1 / 5</div>
   </div>
 
-  <div class="bond-display">
-    <span class="compare-num" id="a4-shown"></span>
-    <span class="bond-op">+</span>
-    <span class="compare-num bond-blank" id="a4-blank">?</span>
-    <span class="bond-op">=</span>
-    <span class="compare-num" id="a4-target"></span>
-  </div>
-
-  <div class="number-grid" id="a4-symbols"></div>
+  <div class="skip-label" id="a4-skip-label"></div>
+  <div class="ladder-wrap" id="a4-ladder"></div>
+  <div class="number-grid" id="a4-grid"></div>
 
   <div class="feedback hidden" id="a4-fb"></div>
 </div>
 
-<!-- ── ACT 5: Skip the Steps! ───────────────── -->
+<!-- ── ACT 5: Number Bonds ───────────────── -->
 <div id="screen-act5" class="screen">
   <div class="top-bar">
     <button class="back-btn" onclick="backToPlan()" aria-label="Back">←</button>
-    <span class="top-title">Skip the Steps!</span>
+    <span class="top-title">Number Bonds</span>
     <div class="score-badge">
       <span class="score-stars">⭐ <span id="a5-stars">0</span></span>
       <span class="score-diamonds">💎 <span id="a5-diamonds">0</span></span>
     </div>
   </div>
   <div class="game-progress">
-    <div class="progress-track"><div class="progress-fill" id="a5-progress" style="background:#0ca678"></div></div>
-    <div class="round-label" id="a5-round">1 / 5</div>
+    <div class="progress-track"><div class="progress-fill" id="a5-progress" style="background:#e03131"></div></div>
+    <div class="round-label" id="a5-round">1 / 10</div>
   </div>
 
-  <div class="skip-label" id="a5-skip-label"></div>
-  <div class="ladder-wrap" id="a5-ladder"></div>
-  <div class="number-grid" id="a5-grid"></div>
+  <div class="bond-display">
+    <span class="compare-num" id="a5-shown"></span>
+    <span class="bond-op">+</span>
+    <span class="compare-num bond-blank" id="a5-blank">?</span>
+    <span class="bond-op">=</span>
+    <span class="compare-num" id="a5-target"></span>
+  </div>
+
+  <div class="number-grid" id="a5-symbols"></div>
 
   <div class="feedback hidden" id="a5-fb"></div>
 </div>
@@ -989,7 +981,8 @@ function isDiamond(word) {
 // Short U (most), O vs U contrast, Short O, A/E/I review (catching up gaps)
 var A1_SHORT_U = [wb('cut'), wb('bug'), wb('jug'), wb('hug'), wb('bun'), wb('sun')];
 var A1_SHORT_O = [wb('pot'), wb('hot'), wb('cot'), wb('dot'), wb('mop'), wb('pop')];
-var A1_REVIEW  = [wb('van'), wb('bag'), wb('cap'), wb('gem'), wb('den'), wb('win'), wb('dig'), wb('ship'), wb('chip'), wb('trip'), wb('drip')];
+var A1_REVIEW  = [wb('van'), wb('bag'), wb('cap'), wb('gem'), wb('den'), wb('win'), wb('dig')];
+var A1_BLENDS  = [wb('ship'), wb('chip'), wb('trip'), wb('drip')];
 
 var A1_OU_PAIRS = [
   [wb('cot'), wb('cut')],
@@ -1019,7 +1012,7 @@ var A2_FAMILIES = [
 ];
 
 // ── Act 3: Build a Word — even mix of all vowels ────────
-var A3_WORDS = ['van','bag','gem','den','win','dig','mop','sun','ship','chip'].map(wb);
+var A3_WORDS = ['ship','chip','trip','drip','van','bag'].map(wb);
 
 // ════════════════════════════════════════════════════════════
 // GLOBAL STATE
@@ -1084,12 +1077,6 @@ function goToReadStory() {
   var classUrl = '../../classes/upcoming/';
   window.location.href = '../../english/read/?book=blends-ip'
     + '&back=' + encodeURIComponent(classUrl);
-}
-
-function goToReadAnother() {
-  var classUrl = '../../classes/upcoming/';
-  window.location.href = '../../english/read/'
-    + '?back=' + encodeURIComponent(classUrl);
 }
 
 function goToLetterSounds() {
@@ -1272,62 +1259,26 @@ function a1Tap(letter, btn, w) {
 var a2Words, a2Idx, a2Stars, a2Dia, a2Answered;
 
 function startAct2() {
-  // Build rounds: 1 Short U + 2 O-vs-U contrast + 1 Short O + 2 A/E/I review = 6 rounds
-  // Draw the most-overlapping pools first so no word repeats across rounds.
-  var used = new Set();
-
-  function pickWords(pool, n) {
-    var available = pool.filter(function(w) { return !used.has(w.word); });
-    var picked = shuffle(available).slice(0, n);
-    picked.forEach(function(w) { used.add(w.word); });
-    return picked;
-  }
-
-  function pickPairs(pool, n) {
-    var available = pool.filter(function(pair) {
-      return !used.has(pair[0].word) && !used.has(pair[1].word);
-    });
-    var picked = shuffle(available).slice(0, n);
-    picked.forEach(function(pair) {
-      used.add(pair[0].word);
-      used.add(pair[1].word);
-    });
-    return picked;
-  }
-
-  var ouPairs = pickPairs(A1_OU_PAIRS, 2);
-  var shortU  = pickWords(A1_SHORT_U, 1);
-  var shortO  = pickWords(A1_SHORT_O, 1);
-  var review  = pickWords(A1_REVIEW, 2);
+  // 6 rounds: 4 new blend words (ship, chip, trip, drip) + 2 old review words,
+  // so the words from "The Trip" get heavy repetition before reading it.
+  var newWords = A1_BLENDS.slice();
+  var oldWords = shuffle(A1_REVIEW).slice(0, 2);
 
   a2Words = [];
 
-  // Short U rounds
-  shortU.forEach(function(w) {
+  newWords.forEach(function(w) {
     var others = ALL_PICS.filter(function(x) { return x.word !== w.word; });
     var dist = others[Math.floor(Math.random() * others.length)];
     a2Words.push({ target: w, distractor: dist });
   });
 
-  // O vs U contrast rounds
-  ouPairs.forEach(function(pair) {
-    var flip = Math.random() < 0.5;
-    a2Words.push({ target: pair[flip ? 1 : 0], distractor: pair[flip ? 0 : 1] });
-  });
-
-  // Short O rounds
-  shortO.forEach(function(w) {
+  oldWords.forEach(function(w) {
     var others = ALL_PICS.filter(function(x) { return x.word !== w.word; });
     var dist = others[Math.floor(Math.random() * others.length)];
     a2Words.push({ target: w, distractor: dist });
   });
 
-  // Quick A/E/I review rounds
-  review.forEach(function(w) {
-    var others = ALL_PICS.filter(function(x) { return x.word !== w.word; });
-    var dist = others[Math.floor(Math.random() * others.length)];
-    a2Words.push({ target: w, distractor: dist });
-  });
+  a2Words = shuffle(a2Words);
 
   a2Idx      = 0;
   a2Stars    = 0;
@@ -1413,7 +1364,7 @@ function a2Tap(correct, card, container) {
 var a3Words, a3Idx, a3Stars, a3Dia, a3Pos, a3TriedWrong, a3Waiting;
 
 function startAct3() {
-  a3Words = shuffle(A3_WORDS).slice(0, 4);
+  a3Words = shuffle(A3_WORDS);
   a3Idx   = 0;
   a3Stars = 0;
   a3Dia   = 0;
@@ -1529,36 +1480,32 @@ function a3Tap(letter, btn) {
 }
 
 // ════════════════════════════════════════════════════════════
-// ACT 4 — Number Bonds (make 5 or 10)
+// ACT 4 — Skip the Steps! (3 skip by 2s, 2 skip by 3s)
 // ════════════════════════════════════════════════════════════
 
 var A4_QUESTIONS = [
-  { target: 5,  shown: 1 },
-  { target: 5,  shown: 2 },
-  { target: 5,  shown: 3 },
-  { target: 5,  shown: 4 },
-  { target: 10, shown: 1 },
-  { target: 10, shown: 2 },
-  { target: 10, shown: 3 },
-  { target: 10, shown: 4 },
-  { target: 10, shown: 6 },
-  { target: 10, shown: 7 },
+  { skip: 2, dir: 'up', start: 2,  steps: 4 },
+  { skip: 2, dir: 'up', start: 10, steps: 4 },
+  { skip: 2, dir: 'up', start: 18, steps: 4 },
+  { skip: 3, dir: 'up', start: 3,  steps: 4 },
+  { skip: 3, dir: 'up', start: 15, steps: 4 },
 ];
 
-var a4Qs, a4Idx, a4Stars, a4Dia, a4Answered;
+var a4Qs, a4Idx, a4Stars, a4Dia, a4Seq, a4BlankIdx, a4Waiting, a4TriedWrong;
 
 function startAct4() {
-  a4Qs       = shuffle(A4_QUESTIONS);
-  a4Idx      = 0;
-  a4Stars    = 0;
-  a4Dia      = 0;
-  a4Answered = false;
+  a4Qs    = A4_QUESTIONS.slice();
+  a4Idx   = 0;
+  a4Stars = 0;
+  a4Dia   = 0;
   showScreen('screen-act4');
   renderA4();
 }
 
 function renderA4() {
-  a4Answered = false;
+  a4Waiting    = false;
+  a4TriedWrong = false;
+
   var q   = a4Qs[a4Idx];
   var tot = a4Qs.length;
 
@@ -1567,117 +1514,20 @@ function renderA4() {
   document.getElementById('a4-stars').textContent     = totalStars + a4Stars;
   document.getElementById('a4-diamonds').textContent  = totalDiamonds + a4Dia;
 
-  document.getElementById('a4-shown').textContent  = q.shown;
-  document.getElementById('a4-target').textContent = q.target;
-  document.getElementById('a4-blank').textContent  = '?';
-  document.getElementById('a4-blank').classList.remove('correct-flash');
-
-  var correct = q.target - q.shown;
-  var candidates = [correct - 2, correct - 1, correct + 1, correct + 2]
-    .filter(function(n) { return n >= 0 && n <= q.target && n !== correct; });
-  var seen = {};
-  candidates = candidates.filter(function(n) { if (seen[n]) return false; seen[n] = true; return true; });
-  var distractors = shuffle(candidates).slice(0, 3);
-  while (distractors.length < 3) {
-    var r = Math.floor(Math.random() * (q.target + 1));
-    if (r !== correct && distractors.indexOf(r) < 0) distractors.push(r);
-  }
-
-  var options = shuffle([correct].concat(distractors));
-
-  var grid = document.getElementById('a4-symbols');
-  grid.innerHTML = '';
-  options.forEach(function(n) {
-    var btn = document.createElement('button');
-    btn.className = 'num-btn';
-    btn.textContent = n;
-    btn.onclick = function() { a4Tap(n, correct, btn); };
-    grid.appendChild(btn);
-  });
-
-  var fb = document.getElementById('a4-fb');
-  fb.textContent = ''; fb.className = 'feedback hidden';
-}
-
-function a4Tap(n, correct, btn) {
-  if (a4Answered) return;
-  a4Answered = true;
-
-  var btns = document.querySelectorAll('#a4-symbols .num-btn');
-  for (var i = 0; i < btns.length; i++) btns[i].style.pointerEvents = 'none';
-
-  var fb = document.getElementById('a4-fb');
-  document.getElementById('a4-blank').textContent = correct;
-
-  if (n === correct) {
-    a4Stars++;
-    btn.classList.add('correct-flash');
-    document.getElementById('a4-blank').classList.add('correct-flash');
-    fb.textContent = '✓ Well done!'; fb.className = 'feedback ok';
-  } else {
-    btn.classList.add('wrong-shake');
-    fb.textContent = a4Qs[a4Idx].shown + ' + ' + correct + ' = ' + a4Qs[a4Idx].target;
-    fb.className = 'feedback no';
-  }
-
-  document.getElementById('a4-stars').textContent = totalStars + a4Stars;
-
-  setTimeout(function() {
-    a4Idx++;
-    if (a4Idx >= a4Qs.length) showActResult(a4Stars, a4Dia, 4);
-    else renderA4();
-  }, 1800);
-}
-
-// ════════════════════════════════════════════════════════════
-// ACT 5 — Skip the Steps! (3 skip by 2s, 2 skip by 3s)
-// ════════════════════════════════════════════════════════════
-
-var A5_QUESTIONS = [
-  { skip: 2, dir: 'up', start: 2,  steps: 4 },
-  { skip: 2, dir: 'up', start: 10, steps: 4 },
-  { skip: 2, dir: 'up', start: 18, steps: 4 },
-  { skip: 3, dir: 'up', start: 3,  steps: 4 },
-  { skip: 3, dir: 'up', start: 15, steps: 4 },
-];
-
-var a5Qs, a5Idx, a5Stars, a5Dia, a5Seq, a5BlankIdx, a5Waiting, a5TriedWrong;
-
-function startAct5() {
-  a5Qs    = A5_QUESTIONS.slice();
-  a5Idx   = 0;
-  a5Stars = 0;
-  a5Dia   = 0;
-  showScreen('screen-act5');
-  renderA5();
-}
-
-function renderA5() {
-  a5Waiting    = false;
-  a5TriedWrong = false;
-
-  var q   = a5Qs[a5Idx];
-  var tot = a5Qs.length;
-
-  document.getElementById('a5-progress').style.width = (a5Idx / tot * 100) + '%';
-  document.getElementById('a5-round').textContent    = (a5Idx + 1) + ' / ' + tot;
-  document.getElementById('a5-stars').textContent     = totalStars + a5Stars;
-  document.getElementById('a5-diamonds').textContent  = totalDiamonds + a5Dia;
-
-  a5Seq = [];
+  a4Seq = [];
   for (var i = 0; i < q.steps; i++) {
-    if (q.dir === 'up') a5Seq.push(q.start + i * q.skip);
-    else a5Seq.push(q.start - i * q.skip);
+    if (q.dir === 'up') a4Seq.push(q.start + i * q.skip);
+    else a4Seq.push(q.start - i * q.skip);
   }
 
-  a5BlankIdx = 1;
+  a4BlankIdx = 1;
 
-  document.getElementById('a5-skip-label').textContent =
+  document.getElementById('a4-skip-label').textContent =
     'Skip by ' + q.skip + (q.dir === 'up' ? ' — counting up' : ' — counting down');
 
-  var orderedSeq = a5Seq.slice().sort(function(a, b) { return b - a; });
+  var orderedSeq = a4Seq.slice().sort(function(a, b) { return b - a; });
 
-  var wrap = document.getElementById('a5-ladder');
+  var wrap = document.getElementById('a4-ladder');
   wrap.innerHTML = '';
 
   var dirEl = document.createElement('div');
@@ -1691,12 +1541,12 @@ function renderA5() {
   orderedSeq.forEach(function(n) {
     var rung = document.createElement('div');
     rung.className = 'rung';
-    rung.id = 'a5-rung-' + n;
+    rung.id = 'a4-rung-' + n;
 
-    if (n === a5Seq[0]) {
+    if (n === a4Seq[0]) {
       rung.classList.add('given');
       rung.textContent = n;
-    } else if (n === a5Seq[1]) {
+    } else if (n === a4Seq[1]) {
       rung.classList.add('lit', 'current');
       rung.innerHTML = '?&nbsp;🧒';
     } else {
@@ -1709,15 +1559,15 @@ function renderA5() {
 
   wrap.appendChild(ladder);
 
-  renderA5Grid();
+  renderA4Grid();
 
-  var fb = document.getElementById('a5-fb');
+  var fb = document.getElementById('a4-fb');
   fb.textContent = ''; fb.className = 'feedback hidden';
 }
 
-function renderA5Grid() {
-  var correct = a5Seq[a5BlankIdx];
-  var q = a5Qs[a5Idx];
+function renderA4Grid() {
+  var correct = a4Seq[a4BlankIdx];
+  var q = a4Qs[a4Idx];
 
   var candidates = [correct + 1, correct - 1, correct + q.skip + 1, correct - q.skip + 1];
   candidates = candidates.filter(function(n) { return n !== correct && n > 0 && n <= 26; });
@@ -1732,61 +1582,162 @@ function renderA5Grid() {
 
   var options = shuffle([correct].concat(distractors));
 
-  var grid = document.getElementById('a5-grid');
+  var grid = document.getElementById('a4-grid');
   grid.innerHTML = '';
   options.forEach(function(n) {
     var btn = document.createElement('button');
     btn.className = 'num-btn';
     btn.textContent = n;
-    btn.onclick = function() { a5Tap(n, btn); };
+    btn.onclick = function() { a4Tap(n, btn); };
     grid.appendChild(btn);
   });
 }
 
-function a5Tap(n, btn) {
-  if (a5Waiting) return;
+function a4Tap(n, btn) {
+  if (a4Waiting) return;
 
-  var correct = a5Seq[a5BlankIdx];
+  var correct = a4Seq[a4BlankIdx];
 
   if (n === correct) {
-    a5Waiting = true;
+    a4Waiting = true;
     btn.classList.add('correct-flash');
 
-    var rung = document.getElementById('a5-rung-' + correct);
+    var rung = document.getElementById('a4-rung-' + correct);
     rung.textContent = correct;
     rung.className = 'rung filled';
 
-    a5BlankIdx++;
+    a4BlankIdx++;
 
-    if (a5BlankIdx < a5Seq.length) {
-      var nextRung = document.getElementById('a5-rung-' + a5Seq[a5BlankIdx]);
+    if (a4BlankIdx < a4Seq.length) {
+      var nextRung = document.getElementById('a4-rung-' + a4Seq[a4BlankIdx]);
       nextRung.className = 'rung lit current';
       nextRung.innerHTML = '?&nbsp;🧒';
 
       setTimeout(function() {
-        a5Waiting = false;
-        renderA5Grid();
+        a4Waiting = false;
+        renderA4Grid();
       }, 600);
     } else {
-      if (!a5TriedWrong) {
-        a5Stars++;
+      if (!a4TriedWrong) {
+        a4Stars++;
       }
-      document.getElementById('a5-stars').textContent = totalStars + a5Stars;
+      document.getElementById('a4-stars').textContent = totalStars + a4Stars;
 
-      var fb = document.getElementById('a5-fb');
+      var fb = document.getElementById('a4-fb');
       fb.textContent = '✓ Well done!'; fb.className = 'feedback ok';
 
       setTimeout(function() {
-        a5Idx++;
-        if (a5Idx >= a5Qs.length) showActResult(a5Stars, a5Dia, 5);
-        else renderA5();
+        a4Idx++;
+        if (a4Idx >= a4Qs.length) showActResult(a4Stars, a4Dia, 4);
+        else renderA4();
       }, 1500);
     }
   } else {
-    a5TriedWrong = true;
+    a4TriedWrong = true;
     btn.classList.add('wrong-shake');
     setTimeout(function() { btn.classList.remove('wrong-shake'); }, 400);
   }
+}
+
+// ════════════════════════════════════════════════════════════
+// ACT 5 — Number Bonds (make 5 or 10)
+// ════════════════════════════════════════════════════════════
+
+var A5_QUESTIONS = [
+  { target: 5,  shown: 1 },
+  { target: 5,  shown: 2 },
+  { target: 5,  shown: 3 },
+  { target: 5,  shown: 4 },
+  { target: 10, shown: 1 },
+  { target: 10, shown: 2 },
+  { target: 10, shown: 3 },
+  { target: 10, shown: 4 },
+  { target: 10, shown: 6 },
+  { target: 10, shown: 7 },
+];
+
+var a5Qs, a5Idx, a5Stars, a5Dia, a5Answered;
+
+function startAct5() {
+  a5Qs       = shuffle(A5_QUESTIONS);
+  a5Idx      = 0;
+  a5Stars    = 0;
+  a5Dia      = 0;
+  a5Answered = false;
+  showScreen('screen-act5');
+  renderA5();
+}
+
+function renderA5() {
+  a5Answered = false;
+  var q   = a5Qs[a5Idx];
+  var tot = a5Qs.length;
+
+  document.getElementById('a5-progress').style.width = (a5Idx / tot * 100) + '%';
+  document.getElementById('a5-round').textContent    = (a5Idx + 1) + ' / ' + tot;
+  document.getElementById('a5-stars').textContent     = totalStars + a5Stars;
+  document.getElementById('a5-diamonds').textContent  = totalDiamonds + a5Dia;
+
+  document.getElementById('a5-shown').textContent  = q.shown;
+  document.getElementById('a5-target').textContent = q.target;
+  document.getElementById('a5-blank').textContent  = '?';
+  document.getElementById('a5-blank').classList.remove('correct-flash');
+
+  var correct = q.target - q.shown;
+  var candidates = [correct - 2, correct - 1, correct + 1, correct + 2]
+    .filter(function(n) { return n >= 0 && n <= q.target && n !== correct; });
+  var seen = {};
+  candidates = candidates.filter(function(n) { if (seen[n]) return false; seen[n] = true; return true; });
+  var distractors = shuffle(candidates).slice(0, 3);
+  while (distractors.length < 3) {
+    var r = Math.floor(Math.random() * (q.target + 1));
+    if (r !== correct && distractors.indexOf(r) < 0) distractors.push(r);
+  }
+
+  var options = shuffle([correct].concat(distractors));
+
+  var grid = document.getElementById('a5-symbols');
+  grid.innerHTML = '';
+  options.forEach(function(n) {
+    var btn = document.createElement('button');
+    btn.className = 'num-btn';
+    btn.textContent = n;
+    btn.onclick = function() { a5Tap(n, correct, btn); };
+    grid.appendChild(btn);
+  });
+
+  var fb = document.getElementById('a5-fb');
+  fb.textContent = ''; fb.className = 'feedback hidden';
+}
+
+function a5Tap(n, correct, btn) {
+  if (a5Answered) return;
+  a5Answered = true;
+
+  var btns = document.querySelectorAll('#a5-symbols .num-btn');
+  for (var i = 0; i < btns.length; i++) btns[i].style.pointerEvents = 'none';
+
+  var fb = document.getElementById('a5-fb');
+  document.getElementById('a5-blank').textContent = correct;
+
+  if (n === correct) {
+    a5Stars++;
+    btn.classList.add('correct-flash');
+    document.getElementById('a5-blank').classList.add('correct-flash');
+    fb.textContent = '✓ Well done!'; fb.className = 'feedback ok';
+  } else {
+    btn.classList.add('wrong-shake');
+    fb.textContent = a5Qs[a5Idx].shown + ' + ' + correct + ' = ' + a5Qs[a5Idx].target;
+    fb.className = 'feedback no';
+  }
+
+  document.getElementById('a5-stars').textContent = totalStars + a5Stars;
+
+  setTimeout(function() {
+    a5Idx++;
+    if (a5Idx >= a5Qs.length) showActResult(a5Stars, a5Dia, 5);
+    else renderA5();
+  }, 1800);
 }
 
 // ════════════════════════════════════════════════════════════
@@ -1797,7 +1748,7 @@ function showSummary() {
   document.getElementById('sum-stars').textContent    = totalStars;
   document.getElementById('sum-diamonds').textContent = totalDiamonds;
 
-  var names = { 2: '🔊 Listen & Match', 3: '🔨 Build a Word', 4: '🔗 Number Bonds', 5: '📶 Skip the Steps!' };
+  var names = { 2: '🔊 Listen & Match', 3: '🔨 Build a Word', 4: '📶 Skip the Steps!', 5: '🔗 Number Bonds' };
   var bd = document.getElementById('sum-breakdown');
   bd.innerHTML = '';
   for (var i = 2; i <= 5; i++) {

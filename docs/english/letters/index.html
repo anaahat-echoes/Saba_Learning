@@ -364,7 +364,7 @@ body {
 
   <div style="padding: 8px 24px 0;">
     <div class="pick-heading">Letter Sounds</div>
-    <div class="pick-sub">Two words per letter, then spy them</div>
+    <div class="pick-sub">Meet each word, then spy them</div>
   </div>
 
   <div class="group-list" style="padding: 0 4px;">
@@ -425,6 +425,7 @@ body {
     <button class="btn-primary" id="continue-btn" onclick="continueToNext()" style="display:none;">Continue to Blend It! →</button>
     <button class="btn-primary" onclick="playAgain()">Play again</button>
     <button class="btn-secondary" onclick="goToPicker()">Choose letters</button>
+    <button class="btn-secondary" onclick="goBack()">← Back to today's activities</button>
   </div>
 </div>
 
@@ -500,8 +501,11 @@ function speak(text) {
 }
 
 // ── Round building ────────────────────────────────────────
-// New letters get 2 flashcards + I Spy (full introduction).
-// Review letters get just an I Spy (quick reinforcement).
+// Rule: a word can never appear in I Spy until it has been shown as its
+// own flashcard first. New letters get a flashcard for every word + I Spy.
+// Review letters still get a flashcard for every word (even ones taught
+// before) so I Spy never surprises her with an unseen word, then 2 I Spy
+// rounds for reinforcement.
 
 function buildRounds(groupKey) {
   const built = [];
@@ -515,6 +519,9 @@ function buildRounds(groupKey) {
   });
 
   (group.reviewLetters || []).forEach(letter => {
+    group.letters[letter].forEach(word => {
+      built.push({ type: 'flashcard', letter, word });
+    });
     built.push({ type: 'ispy', letter });
     built.push({ type: 'ispy', letter });
   });
