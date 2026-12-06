@@ -108,16 +108,32 @@ h2 {
 .discover-item i { font-size: 2.6rem; color: #74c69d; display: block; margin-bottom: 8px; }
 .discover-item span { font-weight: 700; font-size: 0.95rem; }
 
-.tutor-prompt {
-  background: rgba(47,158,68,0.12);
-  border: 2px solid rgba(47,158,68,0.3);
-  border-radius: 16px;
-  padding: 16px 18px;
-  font-size: 0.92rem;
-  line-height: 1.5;
+/* Collapsed by default — these are for the adult running the session,
+   not something to put in front of the child unprompted. */
+.teacher-aside {
   margin-bottom: 18px;
+  border-radius: 16px;
+  background: rgba(255,255,255,0.04);
+  border: 2px solid rgba(255,255,255,0.08);
 }
-.tutor-prompt strong { color: #74c69d; }
+.teacher-aside summary {
+  cursor: pointer;
+  padding: 12px 16px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: rgba(255,255,255,0.5);
+  list-style: none;
+}
+.teacher-aside summary::-webkit-details-marker { display: none; }
+.teacher-aside summary::before { content: '👩\200d🏫 '; }
+.teacher-aside[open] summary { color: #74c69d; }
+.teacher-aside-body {
+  padding: 0 16px 14px;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: rgba(255,255,255,0.65);
+}
+.teacher-aside-body strong { color: #74c69d; }
 
 /* ── Buttons ──────────────────────────────── */
 .btn-primary {
@@ -274,10 +290,10 @@ h2 {
       <div class="discover-item"><i class="ti ti-car" aria-hidden="true"></i><span>A toy car</span></div>
       <div class="discover-item"><i class="ti ti-droplet" aria-hidden="true"></i><span>A river</span></div>
     </div>
-    <div class="tutor-prompt">
-      <strong>Ask out loud:</strong> "Which of these do you think are alive? What makes you think so?"<br>
-      Let her guess first — don't correct yet. We'll find out properly in the next step.
-    </div>
+    <details class="teacher-aside">
+      <summary>For the grown-up</summary>
+      <div class="teacher-aside-body">Ask out loud: <strong>"Which of these do you think are alive? What makes you think so?"</strong> Let her guess first — don't correct yet, we'll find out properly in the next step.</div>
+    </details>
     <button class="btn-primary" onclick="goToStage('investigate')">Next: find the clues →</button>
   </div>
 </div>
@@ -302,9 +318,10 @@ h2 {
       <div class="clue-card"><i class="ti ti-trending-up" aria-hidden="true"></i><div><h3>It grows</h3><p>A foal grows into a horse. A seed grows into a tree.</p></div></div>
       <div class="clue-card"><i class="ti ti-baby-carriage" aria-hidden="true"></i><div><h3>It makes young</h3><p>Horses have foals. Trees make seeds that grow into new trees.</p></div></div>
     </div>
-    <div class="tutor-prompt">
-      <strong>Teaching point:</strong> no single clue decides it alone — a toy car moves, but it doesn't eat, breathe, grow or make new toy cars. We need the whole picture.
-    </div>
+    <details class="teacher-aside">
+      <summary>For the grown-up</summary>
+      <div class="teacher-aside-body"><strong>Teaching point:</strong> no single clue decides it alone — a toy car moves, but it doesn't eat, breathe, grow or make new toy cars. We need the whole picture.</div>
+    </details>
     <button class="btn-primary" onclick="goToStage('play')">Next: sort them! →</button>
   </div>
 </div>
@@ -346,8 +363,12 @@ h2 {
   </div>
   <div class="stage-label">4 · Explain</div>
   <div class="content">
-    <h2>Now ask her to explain</h2>
-    <p class="lead">This is the real evidence of understanding — not the tapping game. Ask each question aloud, listen to her answer, then record how she did.</p>
+    <h2>Tell me what you know!</h2>
+    <p class="lead">Talk it through together, out loud — there's no tapping for this part.</p>
+    <details class="teacher-aside">
+      <summary>For the grown-up</summary>
+      <div class="teacher-aside-body">This is the real evidence of understanding, not the sorting game score. Ask each question aloud, listen to her answer, then tap how she did.</div>
+    </details>
 
     <div class="explain-q">
       <div class="q-text">"How would you explain to someone why a tree is alive?"</div>
@@ -401,12 +422,16 @@ h2 {
       <span class="vocab-chip"><b>evidence</b> — the clue that proves it</span>
     </div>
 
-    <h2 style="font-size:1rem; margin-bottom: 10px;">Teacher notes for next time</h2>
-    <div class="teacher-note"><b>Plant puzzle:</b> many kids think plants aren't alive because they don't walk. Show a plant leaning toward a window — it moves, just very slowly.</div>
-    <div class="teacher-note"><b>Movement trap:</b> fire, cars, rivers and robots move, but none of them eat, breathe, grow or make young. Movement alone never decides it.</div>
-    <div class="teacher-note"><b>Stillness trap:</b> a sleeping horse looks still, but it's still alive — it's still breathing and growing. Temporary stillness isn't the same as non-living.</div>
-    <div class="teacher-note"><b>Mushroom:</b> a mushroom is alive (it's a fungus), even though it isn't a plant or an animal. Keep this light — "some living things aren't plants or animals" is enough for now.</div>
-    <div class="teacher-note"><b>Wooden chair:</b> it came from a tree, but once it's a chair it no longer grows, eats or makes new chairs — so it's non-living now.</div>
+    <details class="teacher-aside" style="margin-bottom: 20px;">
+      <summary>For the grown-up — notes for next time</summary>
+      <div class="teacher-aside-body">
+        <div class="teacher-note"><b>Plant puzzle:</b> many kids think plants aren't alive because they don't walk. Show a plant leaning toward a window — it moves, just very slowly.</div>
+        <div class="teacher-note"><b>Movement trap:</b> fire, cars, rivers and robots move, but none of them eat, breathe, grow or make young. Movement alone never decides it.</div>
+        <div class="teacher-note"><b>Stillness trap:</b> a sleeping horse looks still, but it's still alive — it's still breathing and growing. Temporary stillness isn't the same as non-living.</div>
+        <div class="teacher-note"><b>Mushroom:</b> a mushroom is alive (it's a fungus), even though it isn't a plant or an animal. Keep this light — "some living things aren't plants or animals" is enough for now.</div>
+        <div class="teacher-note"><b>Wooden chair:</b> it came from a tree, but once it's a chair it no longer grows, eats or makes new chairs — so it's non-living now.</div>
+      </div>
+    </details>
 
     <h2 style="font-size:1rem; margin-bottom: 10px;">Try at home</h2>
     <div class="teacher-note">Place a few moong or masoor seeds on damp cotton and watch them over 5–7 days. Keep the cotton damp, not sitting in water.</div>
