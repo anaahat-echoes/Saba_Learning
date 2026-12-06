@@ -259,6 +259,18 @@ h2 { font-size: 1.3rem; font-weight: 800; margin-bottom: 10px; }
   cursor: pointer;
 }
 
+.video-embed-wrap { margin-bottom: 14px; }
+.video-embed {
+  position: relative;
+  width: 100%;
+  padding-top: 56.25%; /* 16:9 */
+  border-radius: 16px;
+  overflow: hidden;
+  background: #000;
+}
+.video-embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.video-caption { font-size: 0.8rem; color: rgba(255,255,255,0.5); margin-top: 8px; text-align: center; }
+
 .explore-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 10px; }
 .explore-card {
   border: 2px solid rgba(255,255,255,0.15);
@@ -733,12 +745,8 @@ const CLUES = [
   {
     key: 'reproduction',
     heading: '5. Does it make young?',
-    frames: [
-      { emoji: '🌰', angle: 0, note: 'A seed looks like this — still and quiet.' },
-      { emoji: '🌱', angle: 0, note: 'After some days, a tiny root and shoot appear.' },
-      { emoji: '🌳', angle: 0, note: 'After more time, it grows into a brand new tree.' },
-    ],
-    observe: { q: 'What happens to the seed over time?',
+    video: { id: 'yTzSIXUU_ds', title: 'How a seed grows into a plant' },
+    observe: { q: 'What happened to the seed in the video?',
       options: ['It grows into a new tree', 'It always stays exactly the same'] },
     ask: { q: 'What can grow from this seed?',
       choices: [
@@ -779,6 +787,18 @@ function renderClue() {
 // ── "Show" — tap-through flipbook standing in for a short video ──
 function renderFlipbook(c) {
   const box = document.getElementById('invest-flipbook');
+  if (c.video) {
+    box.innerHTML = `
+      <div class="video-embed-wrap">
+        <div class="video-embed">
+          <iframe src="https://www.youtube-nocookie.com/embed/${c.video.id}" title="${c.video.title}"
+            frameborder="0" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen loading="lazy"></iframe>
+        </div>
+        <div class="video-caption">▶ ${c.video.title}</div>
+      </div>`;
+    return;
+  }
   if (!c.frames) { box.innerHTML = ''; return; }
   const f = c.frames[clueFrameAt];
   const isLast = clueFrameAt === c.frames.length - 1;
