@@ -12,7 +12,7 @@
 button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #8cc4f5;outline-offset:3px}
 header{max-width:760px;margin:auto;padding:18px 20px 10px;display:flex;align-items:center;gap:12px}
 .back{width:44px;height:44px;border:0;border-radius:50%;background:#303047;color:white;font-size:22px;text-decoration:none;display:grid;place-items:center}
-.brand{font-weight:900;font-size:1.15rem}.progress{display:flex;gap:8px;max-width:720px;padding:10px 20px;margin:auto}.bar{height:8px;border-radius:8px;background:#39394d;flex:1}.bar.on{background:var(--green)}
+.brand{font-weight:900;font-size:1.15rem}.progress{display:flex;gap:8px;max-width:720px;padding:10px 20px;margin:auto}.bar{appearance:none;-webkit-appearance:none;display:block;height:12px;min-width:0;border:0;border-radius:8px;background:#39394d;flex:1;padding:0;cursor:pointer;touch-action:manipulation}.bar.on{background:var(--green)}.bar:focus-visible{outline:3px solid #8cc4f5;outline-offset:4px}.bar:hover{filter:brightness(1.25)}
 main{max-width:720px;margin:auto;padding:10px 20px 56px}.stage{display:none}.stage.active{display:block}.eyebrow{color:var(--mint);font-size:.82rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase;margin:14px 0}
 h1{font-size:clamp(2rem,7vw,3rem);line-height:1.06;margin:8px 0 12px}h2{font-size:1.45rem;line-height:1.2;margin:8px 0}p{color:var(--muted);line-height:1.55;margin:8px 0 18px}.intro{font-size:1.1rem}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0}
@@ -36,7 +36,7 @@ details{background:#202035;border:1px solid var(--line);border-radius:16px;paddi
 </head>
 <body>
 <header><a class="back" href="../../" aria-label="Back to Our World">←</a><div class="brand">🌱 The Great Life Detective Mission</div></header>
-<div class="progress" aria-label="Lesson progress"><span class="bar on"></span><span class="bar"></span><span class="bar"></span><span class="bar"></span></div>
+<nav class="progress" aria-label="Jump to lesson section"><button class="bar on" type="button" aria-label="Go to Discover" aria-current="step" onclick="go(1)"></button><button class="bar" type="button" aria-label="Go to Investigate" onclick="go(2)"></button><button class="bar" type="button" aria-label="Go to Play" onclick="go(3)"></button><button class="bar" type="button" aria-label="Go to Final Mission" onclick="go(4)"></button></nav>
 <main>
 <section class="stage active" id="s1">
 <div class="eyebrow">Mission 1 · Discover</div>
@@ -138,7 +138,7 @@ const things=[
  {id:'river',name:'River',src:A+'river.png',alt:'River flowing through a landscape',living:false,clue:'A river flows, but flowing water is not alive.'}
 ];
 let guesses={},plantAt=0,sortAt=0,sortTries=0;
-function go(n){document.querySelectorAll('.stage').forEach(x=>x.classList.remove('active'));document.getElementById('s'+n).classList.add('active');document.querySelectorAll('.bar').forEach((x,i)=>x.classList.toggle('on',i<n));window.scrollTo({top:0,behavior:'smooth'});}
+function go(n){document.querySelectorAll('.stage').forEach(x=>x.classList.remove('active'));document.getElementById('s'+n).classList.add('active');document.querySelectorAll('.bar').forEach((x,i)=>{x.classList.toggle('on',i<n);if(i===n-1){x.setAttribute('aria-current','step');}else{x.removeAttribute('aria-current');}});window.scrollTo({top:0,behavior:'smooth'});}
 function card(t){return '<div class="tile"><img src="'+t.src+'" alt="'+t.alt+'"><b>'+t.name+'</b><div class="pills"><button onclick="guess(\''+t.id+'\',true,this)">Alive</button><button onclick="guess(\''+t.id+'\',false,this)">Not alive</button></div></div>';}
 document.getElementById('mystery').innerHTML=things.map(card).join('');
 function guess(id,v,b){guesses[id]=v;b.parentElement.querySelectorAll('button').forEach(x=>x.classList.remove('chosen'));b.classList.add('chosen');}
