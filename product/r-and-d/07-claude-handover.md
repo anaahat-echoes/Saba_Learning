@@ -15,9 +15,9 @@ Read first:
 - `Ag_brainstorms/science/README.md`
 - `Ag_brainstorms/science/living-nonliving/proposal.md`
 - `Ag_brainstorms/science/living-nonliving/index.html`
-- R&D documents in `Ag_brainstorms/r-and-d/`
+- R&D documents in `product/r-and-d/`
 
-The contributor area is explicitly reserved for proposals. Formal implementation belongs in the appropriate formal product area after owner review. Do not edit or relocate Agastya's source files.
+The `Ag_brainstorms/` area is reserved for Agastya's proposals and original experiments. R&D specifications live in `product/r-and-d/`; formal Science curriculum lives in `curriculum/science/`. Do not edit or relocate Agastya's original source files.
 
 ## Product constraints
 
@@ -79,10 +79,10 @@ For the immediate Chapter 1 post-lesson test, the tutor-facing labels may be Ind
 
 1. Review the R&D documents and flag contradictions or missing information.
 2. Confirm scope/learner identity with the owner before finalising learner-specific assumptions.
-3. Inspect existing site navigation and class launch/return behaviour.
+3. Inspect existing site navigation and class launch/return behaviour. The intended user-facing addition is an **Our World** entry alongside the existing English/Word World and Numbers World destinations.
 4. Propose the smallest integration plan.
-5. Build the Science chapter as a separate module, preserving Agastya's original prototype.
-6. Integrate a single entry point from Our World and a launch/return path from Today's Class.
+5. Build the Our World landing page and Science Chapter 1 as a separate module, preserving Agastya's original prototype.
+6. Add Our World to the existing home/navigation. Give it a Science destination; connect Today's Class to the same Science lesson and return the learner to the class. Do not duplicate the lesson content in each dated class.
 7. Test mobile, keyboard and learner flow.
 8. Report changed files, tests run, known gaps and any owner decisions required.
 
