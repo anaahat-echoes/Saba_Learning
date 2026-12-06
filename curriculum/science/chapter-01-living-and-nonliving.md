@@ -52,25 +52,28 @@ Do not teach a misleading rule such as "everything alive must walk, eat food lik
 ### 1. Discover — mystery question (2–3 min)
 Show a horse, a tree, a toy car and a river. Ask: "Which are alive? What makes you think so?" Invite predictions before explaining.
 
-### 2. Investigate — "The Secret Life of Plants" (3–4 min, excluding video)
-**Owner revision (implemented):** rather than walking through all five characteristics as a checklist of animal-vs-plant questions, Investigate is a single short plant-focused discovery: five quick questions (does it grow? what does it need? how does it get water? does it move? is it alive?), each Show → Ask → Explain, one question per screen, no long text. A wrong answer gets a hint and another try rather than auto-advancing. Question 4 uses the owner-supplied plant movement video; question 5 recaps all four discoveries before asking the capstone question, then transitions into Play by bringing the horse back for comparison ("a horse and a plant look very different, but both are alive"). This still covers the same underlying science (growth, nutrition, movement, and implicitly respiration/reproduction via "drinks water"/"needs sun and water"), just introduced through one animal (returning to the horse at the transition) and one sustained plant investigation, rather than one-question-per-characteristic.
+### 2. Investigate — "The Secret Life of Plants" (3–4 min, excluding video) + Life Detector
+**Owner revision (implemented):** rather than walking through all five characteristics as a checklist of animal-vs-plant questions, Investigate opens with the owner-supplied plant video as its own standalone "watch" screen, then a single short plant-focused discovery: five quick questions (does it grow? what does it need? how does it get water? does it move? is it alive?), each Show → Ask → Explain, one question per screen, no long text. A wrong answer gets a hint and another try rather than auto-advancing. Question 5 recaps all four discoveries before asking the capstone question, then transitions into a bring-back-the-horse comparison card ("a horse and a plant look very different, but both are alive"), followed by an adapted version of Agastya's **Life Detector** (see below) before moving into Play.
 
 ### 3. Play — classification challenge (5–6 min)
-Use mixed examples, including the tricky cases above. After each selection, ask for a reason. Feedback should explain the clue, not merely say correct/incorrect.
+Pool merges Agastya's original 12 sorting items (rock, cat, teddy bear, tree, ball, fish, car, bird, flower, book, butterfly, pencil — "car" folded into the existing "toy car" item since they test the same point and toy car already has real art) with the formal lesson's tricky examples (apple seed, mushroom, sleeping horse, wooden chair, toy car). Each playthrough draws a random ~9-item subset (all 5 tricky items guaranteed, plus 4 random easy ones), so she sees a different mix each time rather than all ~20 items in one sitting. A reason question ("why?") is asked only for the tricky items, not every item — everything else gets its explanation as feedback, so reasoning is tested selectively rather than turning every item into the same quiz. After an incorrect classification, a hint and another try, not an explanation and auto-advance.
 
 ### 4. Explain — learner teaches back (3–4 min)
-Ask: "How would you explain to someone why a tree is alive?" Then use a counterexample: "A toy car moves. Is it alive? Why not?" The learner's explanation is essential evidence; tapping correct answers alone is not mastery.
+**Owner revision (implemented):** not a tap quiz. The tutor asks the two questions below out loud, listens to the learner's answer in her own words, and records Independent/Prompted/Not yet secure before a short model answer is revealed (so a correct tap is never treated as proof of understanding):
+- "How would you explain to someone why a tree is alive?"
+- "A toy car moves. Is it alive? Why not?"
+- Exit check: "Tell me one living thing, one non-living thing, and one clue that helped you decide."
 
 ## Existing Agastya prototype contribution
 
 The proposal and `index.html` in `Ag_brainstorms/science/living-nonliving/` contain useful interaction ideas:
-- Life Detector;
-- five characteristic cards;
-- sorting game;
-- immediate explanatory feedback;
-- teacher notes.
+- Life Detector — **retained and adapted**: horse/plant/chair instead of chair/plant/dog/child (bringing the horse back, as the owner asked), and simplified to four age-appropriate clues ("it grows", "it needs food or nutrients", "it moves in some way", "it carries out life processes") instead of five literal ones ("it eats", "it breathes") that would misleadingly imply a plant eats like an animal or that every living thing breathes in and out. Appears after the plant investigation, not as an opening checklist.
+- Five characteristic cards — **not included as a separate step**; folded into Investigate's five discovery questions and the Life Detector's four clues instead, so the five characteristics are never presented to the child as a formal list to memorise.
+- Sorting game — **retained as the foundation of Play** (see above); his original 12 items are mixed into the pool.
+- Immediate explanatory feedback — **retained** throughout Play and Investigate.
+- Teacher notes — **retained**, in the Done screen's collapsed "For the grown-up" section.
 
-Preserve these as the starting point. Improve scientific accuracy and replace generic icon-font visuals with approved illustrations. Add the Explain stage. Do not overwrite or modify the contributor's original files; the formal build should be a separate implementation after review and approval.
+Do not overwrite or modify the contributor's original files; the formal build is a separate implementation under `docs/science/` after review and approval.
 
 ## Assessment: next class is a gap-discovery session
 

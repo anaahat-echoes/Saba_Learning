@@ -18,17 +18,19 @@ Produced (in `docs/science/living-nonliving/images/`):
 - `walnut-tree.png` — walnut tree with walnuts.
 - `river.png` — river in a mountain landscape.
 - `toy-car.png` — wired into `ASSET_SRC` as `toyCar`, used by Discover and Play.
-  **Not yet present on disk** — the owner is sourcing this one directly rather
-  than through generation; drop the file in at that path (unlabelled, same
-  style as the rest) and it will render with no further code changes.
+  The owner sourced this one directly rather than through generation.
 
-Still missing (identify and source before swapping out the placeholders):
-- Local bird.
-- Butterfly.
-- Beetle.
-- Mushroom.
-- Stone.
-- Wooden chair.
+Still missing (identify and source before swapping out the placeholders).
+This list grew in the Agastya-merge revision, which folded his 12 sorting
+items into the Play pool (see `curriculum/science/chapter-01-living-and-nonliving.md`
+and the lesson's `SORT_POOL`):
+- Bird, Butterfly, Cat, Fish, Flower (living — from Agastya's list, plus the
+  existing Bird).
+- Rock (Agastya's naming for the existing "Stone" item), Teddy bear, Ball,
+  Book, Pencil (non-living — all from Agastya's list).
+- Mushroom, Wooden chair (non-living/tricky — existing formal-lesson items).
+- A simple "Chair" for the Life Detector (see below) can reuse the Wooden
+  chair placeholder/asset once produced.
 
 To source the rest: re-run the same generation approach once the account's image
 quota resets (the prompts used for the first batch are a reasonable template — warm
@@ -37,8 +39,8 @@ square crop, subject fully visible and centred), or substitute externally-licens
 illustrations that meet the same style and accuracy requirements. Do not substitute
 icon-font glyphs for these; the lesson code already isolates every image reference
 in one `ASSET_SRC` map specifically so a real file can be dropped in later without
-touching any other logic. A toy car retry was attempted on this pass and the quota
-was still exhausted — it still shows the placeholder.
+touching any other logic. A retry (for a cat illustration, as a quota check) was
+attempted during the Agastya-merge revision and the quota was still exhausted.
 
 ## Short video/animation needs (Investigate stage)
 
