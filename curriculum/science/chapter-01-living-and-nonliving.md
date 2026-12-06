@@ -52,8 +52,8 @@ Do not teach a misleading rule such as "everything alive must walk, eat food lik
 ### 1. Discover — mystery question (2–3 min)
 Show a horse, a tree, a toy car and a river. Ask: "Which are alive? What makes you think so?" Invite predictions before explaining.
 
-### 2. Investigate — five clues (5–6 min)
-Explore movement, nutrition, respiration, growth and reproduction using one animal and one plant example. Keep each explanation short and concrete. Ask the learner to notice evidence.
+### 2. Investigate — "The Secret Life of Plants" (3–4 min, excluding video)
+**Owner revision (implemented):** rather than walking through all five characteristics as a checklist of animal-vs-plant questions, Investigate is a single short plant-focused discovery: five quick questions (does it grow? what does it need? how does it get water? does it move? is it alive?), each Show → Ask → Explain, one question per screen, no long text. A wrong answer gets a hint and another try rather than auto-advancing. Question 4 uses the owner-supplied plant movement video; question 5 recaps all four discoveries before asking the capstone question, then transitions into Play by bringing the horse back for comparison ("a horse and a plant look very different, but both are alive"). This still covers the same underlying science (growth, nutrition, movement, and implicitly respiration/reproduction via "drinks water"/"needs sun and water"), just introduced through one animal (returning to the horse at the transition) and one sustained plant investigation, rather than one-question-per-characteristic.
 
 ### 3. Play — classification challenge (5–6 min)
 Use mixed examples, including the tricky cases above. After each selection, ask for a reason. Feedback should explain the clue, not merely say correct/incorrect.
