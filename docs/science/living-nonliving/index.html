@@ -6,12 +6,15 @@
 <title>Living or Non-living?</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
 <!--
-  Known gap (see product/r-and-d/08-illustration-asset-plan.md): this page still uses
-  Tabler icon-font glyphs as placeholders for the real subject illustrations. Swap the
-  .ti-* icons below for the approved illustration assets once they exist; nothing else
-  about the stage flow or content should need to change.
+  Illustrations: seven of the approved first-batch assets were generated this pass
+  (horse running, horse and foal, sleeping horse, apple tree, apple with seed, walnut
+  tree, river) and live in ./images/. Image generation then hit this session's credit
+  quota before the rest of the batch (bird, beetle, mushroom, stone, wooden chair, toy
+  car, seed-germination sequence, plant-turning-to-light) could be produced. Those
+  items use the honest ".art-pending" placeholder below (clearly labelled "picture
+  coming soon", not a substituted icon) until real artwork exists — swap ASSET_SRC
+  entries in the script below once it does; nothing else needs to change.
 -->
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -49,7 +52,7 @@ body {
   flex-shrink: 0;
   color: rgba(255,255,255,0.7);
 }
-.back-btn:focus-visible { outline: 3px solid #4dabf7; outline-offset: 2px; }
+button:focus-visible, a:focus-visible { outline: 3px solid #4dabf7; outline-offset: 2px; }
 
 .page-title { font-size: 1.05rem; font-weight: 800; color: rgba(255,255,255,0.9); }
 
@@ -78,62 +81,38 @@ body {
 
 .content { padding: 0 20px; max-width: 560px; margin: 0 auto; }
 
-h2 {
-  font-size: 1.4rem;
-  font-weight: 800;
-  margin-bottom: 10px;
-}
+h2 { font-size: 1.3rem; font-weight: 800; margin-bottom: 10px; }
 
 .lead {
   color: rgba(255,255,255,0.6);
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   line-height: 1.5;
-  margin-bottom: 20px;
+  margin-bottom: 16px;
 }
 
-/* ── Discover ─────────────────────────────── */
-.discover-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  margin-bottom: 18px;
-}
-.discover-item {
-  background: rgba(255,255,255,0.06);
-  border: 2px solid rgba(255,255,255,0.08);
-  border-radius: 18px;
-  padding: 18px 10px;
-  text-align: center;
-}
-.discover-item i { font-size: 2.6rem; color: #74c69d; display: block; margin-bottom: 8px; }
-.discover-item span { font-weight: 700; font-size: 0.95rem; }
-
-/* Collapsed by default — these are for the adult running the session,
-   not something to put in front of the child unprompted. */
-.teacher-aside {
-  margin-bottom: 18px;
+/* ── Illustrations / art-pending placeholder ─────────────── */
+.art-frame {
+  background: #fdf6e3;
   border-radius: 16px;
-  background: rgba(255,255,255,0.04);
-  border: 2px solid rgba(255,255,255,0.08);
+  overflow: hidden;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
-.teacher-aside summary {
-  cursor: pointer;
-  padding: 12px 16px;
-  font-size: 0.82rem;
-  font-weight: 700;
-  color: rgba(255,255,255,0.5);
-  list-style: none;
+.art-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.art-pending {
+  width: 100%; height: 100%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 4px;
+  background: repeating-linear-gradient(45deg, #fdf6e3, #fdf6e3 10px, #f5ecd2 10px, #f5ecd2 20px);
+  color: #8a7a4f;
+  text-align: center;
+  padding: 10px;
 }
-.teacher-aside summary::-webkit-details-marker { display: none; }
-.teacher-aside summary::before { content: '👩\200d🏫 '; }
-.teacher-aside[open] summary { color: #74c69d; }
-.teacher-aside-body {
-  padding: 0 16px 14px;
-  font-size: 0.88rem;
-  line-height: 1.5;
-  color: rgba(255,255,255,0.65);
-}
-.teacher-aside-body strong { color: #74c69d; }
+.art-pending-icon { font-size: 1.8rem; }
+.art-pending-label { font-weight: 800; font-size: 0.85rem; color: #5c4f2e; }
+.art-pending-tag { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.04em; }
 
 /* ── Buttons ──────────────────────────────── */
 .btn-primary {
@@ -151,6 +130,7 @@ h2 {
   font-family: inherit;
 }
 .btn-primary:active { transform: translateY(3px); box-shadow: 0 1px 0 #1a7431; }
+.btn-primary:disabled { background: rgba(255,255,255,0.1); box-shadow: none; color: rgba(255,255,255,0.3); cursor: not-allowed; }
 
 .btn-secondary {
   display: block;
@@ -167,32 +147,94 @@ h2 {
   margin-top: 12px;
 }
 
-/* ── Investigate: five clue cards ─────────── */
-.clue-cards { display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px; }
-.clue-card {
+.choice-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 2px solid rgba(255,255,255,0.15);
+  background: rgba(255,255,255,0.05);
+  color: #fff;
+  font-size: 0.92rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  margin-bottom: 10px;
+}
+.choice-btn:active { transform: translateY(2px); }
+.choice-btn.selected { border-color: #4dabf7; background: rgba(77,171,247,0.15); }
+.choice-btn.correct { border-color: #2f9e44; background: rgba(47,158,68,0.18); color: #74c69d; }
+.choice-btn.wrong { border-color: #e03131; background: rgba(224,49,49,0.18); color: #ff8787; }
+.choice-btn:disabled { cursor: default; }
+
+.feedback-box {
+  border-radius: 14px;
+  padding: 14px 16px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin-bottom: 14px;
+}
+.feedback-box.ok { background: rgba(47,158,68,0.15); border: 2px solid rgba(47,158,68,0.3); color: #d3f9d8; }
+.feedback-box.hint { background: rgba(245,159,0,0.15); border: 2px solid rgba(245,159,0,0.3); color: #ffe8a1; }
+.feedback-box.info { background: rgba(77,171,247,0.12); border: 2px solid rgba(77,171,247,0.3); color: #d0ebff; }
+
+.round-label { font-size: 0.8rem; color: rgba(255,255,255,0.4); text-align: center; margin: 4px 0 16px; }
+
+/* ── Discover stage ───────────────────────── */
+.discover-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+.discover-card {
   background: rgba(255,255,255,0.06);
   border: 2px solid rgba(255,255,255,0.08);
-  border-radius: 16px;
-  padding: 14px 16px;
-  display: flex;
-  gap: 14px;
-  align-items: flex-start;
+  border-radius: 18px;
+  padding: 10px;
+  text-align: center;
 }
-.clue-card i { font-size: 2rem; color: #74c69d; flex-shrink: 0; margin-top: 2px; }
-.clue-card h3 { font-size: 1rem; margin-bottom: 4px; }
-.clue-card p { font-size: 0.85rem; color: rgba(255,255,255,0.55); line-height: 1.4; }
+.discover-card .art-frame { margin-bottom: 8px; }
+.discover-card .name { font-weight: 800; font-size: 0.9rem; margin-bottom: 8px; display: block; }
+.guess-btns { display: flex; gap: 6px; }
+.guess-btn {
+  flex: 1;
+  padding: 8px 2px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  border-radius: 10px;
+  border: 2px solid rgba(255,255,255,0.2);
+  background: transparent;
+  color: rgba(255,255,255,0.6);
+  font-family: inherit;
+  cursor: pointer;
+}
+.guess-btn.living.selected { border-color: #2f9e44; background: rgba(47,158,68,0.2); color: #74c69d; }
+.guess-btn.nonliving.selected { border-color: #e8590c; background: rgba(232,89,12,0.2); color: #ffa94d; }
+.discover-card.revealed.right { border-color: #2f9e44; }
+.discover-card.revealed.wrong { border-color: #e03131; }
+.reveal-mark { font-size: 1rem; margin-top: 6px; display: block; }
 
-/* ── Play: sorting game ──────────────────── */
+/* ── Investigate stage ────────────────────── */
+.clue-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+.clue-item { text-align: center; }
+.clue-item .art-frame { margin-bottom: 6px; }
+.clue-item .name { font-size: 0.82rem; font-weight: 700; color: rgba(255,255,255,0.7); }
+.clue-icon-row { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 14px; }
+.clue-icon-row .big-icon { font-size: 2.2rem; }
+
+/* ── Play / Explain shared ───────────────── */
 .game-card {
   background: rgba(255,255,255,0.06);
   border-radius: 20px;
-  padding: 26px 20px;
-  text-align: center;
-  margin-bottom: 18px;
+  padding: 22px 18px;
+  margin-bottom: 16px;
 }
-.thing { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-bottom: 20px; }
-.thing i { font-size: 4rem; color: #74c69d; }
-.thing span { font-size: 1.3rem; font-weight: 800; }
+.thing-art { max-width: 180px; margin: 0 auto 14px; }
+.thing-name { text-align: center; font-size: 1.2rem; font-weight: 800; margin-bottom: 16px; }
 
 .sort-btns { display: flex; gap: 12px; margin-bottom: 14px; }
 .sort-btn {
@@ -209,22 +251,36 @@ h2 {
 }
 .sort-btn.living { border-color: #2f9e44; color: #74c69d; }
 .sort-btn.nonliving { border-color: #e8590c; color: #ffa94d; }
+.sort-btn:disabled { opacity: 0.4; cursor: default; }
 
-.sort-fb { min-height: 60px; font-size: 0.9rem; line-height: 1.4; }
-.sort-fb .verdict { font-weight: 800; font-size: 1.05rem; margin-bottom: 4px; }
-.sort-fb .verdict.yes { color: #74c69d; }
-.sort-fb .verdict.no { color: #ff8787; }
+/* ── Vocabulary / teacher asides (also used on Done) ──────── */
+.vocab-list { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.vocab-chip { background: rgba(255,255,255,0.06); border-radius: 10px; padding: 6px 12px; font-size: 0.82rem; }
+.vocab-chip b { color: #74c69d; }
 
-.round-label { font-size: 0.8rem; color: rgba(255,255,255,0.4); margin-top: 10px; }
-
-/* ── Explain ──────────────────────────────── */
-.explain-q {
-  background: rgba(255,255,255,0.06);
+.teacher-aside {
+  margin-bottom: 18px;
   border-radius: 16px;
-  padding: 16px 18px;
-  margin-bottom: 14px;
+  background: rgba(255,255,255,0.04);
+  border: 2px solid rgba(255,255,255,0.08);
 }
-.explain-q .q-text { font-weight: 700; margin-bottom: 10px; }
+.teacher-aside summary {
+  cursor: pointer;
+  padding: 12px 16px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: rgba(255,255,255,0.5);
+  list-style: none;
+}
+.teacher-aside summary::-webkit-details-marker { display: none; }
+.teacher-aside summary::before { content: '👩\200d🏫 '; }
+.teacher-aside[open] summary { color: #74c69d; }
+.teacher-aside-body { padding: 0 16px 14px; font-size: 0.88rem; line-height: 1.5; color: rgba(255,255,255,0.65); }
+.teacher-aside-body strong { color: #74c69d; }
+.teacher-note { border-left: 3px solid #f59f00; border-radius: 8px; padding: 8px 10px; margin-bottom: 8px; }
+
+.explain-q-text { font-weight: 700; font-size: 1rem; margin-bottom: 12px; text-align: center; }
+
 .evidence-btns { display: flex; gap: 8px; }
 .evidence-btn {
   flex: 1;
@@ -242,36 +298,15 @@ h2 {
 .evidence-btn.selected.prompted { border-color: #f59f00; background: rgba(245,159,0,0.15); color: #ffd43b; }
 .evidence-btn.selected.not-yet { border-color: #e03131; background: rgba(224,49,49,0.15); color: #ff8787; }
 
-/* ── Vocabulary ───────────────────────────── */
-.vocab-list { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
-.vocab-chip {
-  background: rgba(255,255,255,0.06);
-  border-radius: 10px;
-  padding: 6px 12px;
-  font-size: 0.82rem;
-}
-.vocab-chip b { color: #74c69d; }
-
-/* ── Teacher notes ────────────────────────── */
-.teacher-note {
-  background: rgba(255,255,255,0.04);
-  border-left: 3px solid #f59f00;
-  border-radius: 8px;
-  padding: 12px 14px;
-  font-size: 0.82rem;
-  color: rgba(255,255,255,0.55);
-  margin-bottom: 10px;
-  line-height: 1.45;
-}
-.teacher-note b { color: #ffd43b; }
-
 .result-stars { font-size: 2.4rem; text-align: center; margin-bottom: 12px; }
 .result-msg { text-align: center; font-size: 1rem; color: rgba(255,255,255,0.7); margin-bottom: 24px; }
 </style>
 </head>
 <body>
 
-<!-- ── SCREEN: Discover ──────────────────────── -->
+<!-- ══════════════════════════════════════════════════════════
+     SCREEN: Discover — the mystery
+     ══════════════════════════════════════════════════════════ -->
 <div id="screen-discover" class="screen active">
   <div class="page-header">
     <button class="back-btn" onclick="goBack()" aria-label="Back">←</button>
@@ -282,23 +317,17 @@ h2 {
   </div>
   <div class="stage-label">1 · Discover</div>
   <div class="content">
-    <h2>Which of these are alive?</h2>
-    <p class="lead">Look at these four things together. Guess before you check — there's no wrong answer yet, just a guess!</p>
-    <div class="discover-grid">
-      <div class="discover-item"><i class="ti ti-horse-toy" aria-hidden="true"></i><span>A horse</span></div>
-      <div class="discover-item"><i class="ti ti-plant-2" aria-hidden="true"></i><span>A tree</span></div>
-      <div class="discover-item"><i class="ti ti-car" aria-hidden="true"></i><span>A toy car</span></div>
-      <div class="discover-item"><i class="ti ti-droplet" aria-hidden="true"></i><span>A river</span></div>
-    </div>
-    <details class="teacher-aside">
-      <summary>For the grown-up</summary>
-      <div class="teacher-aside-body">Ask out loud: <strong>"Which of these do you think are alive? What makes you think so?"</strong> Let her guess first — don't correct yet, we'll find out properly in the next step.</div>
-    </details>
-    <button class="btn-primary" onclick="goToStage('investigate')">Next: find the clues →</button>
+    <h2 id="discover-heading">Which of these are alive?</h2>
+    <p class="lead" id="discover-lead">Tap <b>Alive</b> or <b>Not alive</b> under each picture. It's your own guess — there's no wrong answer yet!</p>
+    <div class="discover-grid" id="discover-grid"></div>
+    <button class="btn-primary" id="discover-submit-btn" onclick="submitDiscover()" disabled>Check my guesses</button>
+    <button class="btn-primary" id="discover-next-btn" style="display:none;" onclick="goToStage('investigate')">Next: become a detective →</button>
   </div>
 </div>
 
-<!-- ── SCREEN: Investigate ──────────────────── -->
+<!-- ══════════════════════════════════════════════════════════
+     SCREEN: Investigate — become a life detective
+     ══════════════════════════════════════════════════════════ -->
 <div id="screen-investigate" class="screen">
   <div class="page-header">
     <button class="back-btn" onclick="goToStage('discover')" aria-label="Back">←</button>
@@ -309,24 +338,19 @@ h2 {
   </div>
   <div class="stage-label">2 · Investigate</div>
   <div class="content">
-    <h2>Five clues that tell us something is alive</h2>
-    <p class="lead">Act each one out together — run on the spot, pretend to eat, take a big breath, stretch up tall!</p>
-    <div class="clue-cards">
-      <div class="clue-card"><i class="ti ti-run" aria-hidden="true"></i><div><h3>It moves</h3><p>A horse runs from place to place. A plant moves too — much more slowly, by growing and turning towards the light.</p></div></div>
-      <div class="clue-card"><i class="ti ti-apple" aria-hidden="true"></i><div><h3>It gets food</h3><p>Animals eat food. A green plant makes its own food using sunlight, water and air.</p></div></div>
-      <div class="clue-card"><i class="ti ti-wind" aria-hidden="true"></i><div><h3>It breathes</h3><p>Animals breathe air in and out. Plants breathe too, in their own quiet way, to get energy from their food.</p></div></div>
-      <div class="clue-card"><i class="ti ti-trending-up" aria-hidden="true"></i><div><h3>It grows</h3><p>A foal grows into a horse. A seed grows into a tree.</p></div></div>
-      <div class="clue-card"><i class="ti ti-baby-carriage" aria-hidden="true"></i><div><h3>It makes young</h3><p>Horses have foals. Trees make seeds that grow into new trees.</p></div></div>
-    </div>
-    <details class="teacher-aside">
-      <summary>For the grown-up</summary>
-      <div class="teacher-aside-body"><strong>Teaching point:</strong> no single clue decides it alone — a toy car moves, but it doesn't eat, breathe, grow or make new toy cars. We need the whole picture.</div>
-    </details>
-    <button class="btn-primary" onclick="goToStage('play')">Next: sort them! →</button>
+    <div class="round-label" id="invest-round"></div>
+    <h2 id="invest-heading"></h2>
+    <p class="lead" id="invest-lead"></p>
+    <div class="clue-compare" id="invest-compare"></div>
+    <div id="invest-choices"></div>
+    <div id="invest-feedback"></div>
+    <button class="btn-primary" id="invest-next-btn" style="display:none;" onclick="nextInvestigate()">Next clue →</button>
   </div>
 </div>
 
-<!-- ── SCREEN: Play (sorting game) ───────────── -->
+<!-- ══════════════════════════════════════════════════════════
+     SCREEN: Play — the sorting challenge
+     ══════════════════════════════════════════════════════════ -->
 <div id="screen-play" class="screen">
   <div class="page-header">
     <button class="back-btn" onclick="goToStage('investigate')" aria-label="Back">←</button>
@@ -338,21 +362,25 @@ h2 {
   <div class="stage-label">3 · Play</div>
   <div class="content">
     <h2>Living or non-living?</h2>
-    <p class="lead">Tap your answer for each one. Some are tricky — think about the five clues!</p>
+    <p class="lead">Tap your answer. Think about the five clues — if you're not sure, you can try again!</p>
+    <div class="round-label" id="sort-round"></div>
     <div class="game-card">
-      <div class="thing"><i id="thing-icon" class="ti ti-horse-toy" aria-hidden="true"></i><span id="thing-name"></span></div>
-      <div class="sort-btns">
-        <button class="sort-btn living" onclick="sortAnswer(true)"><i class="ti ti-heart" aria-hidden="true"></i> Living</button>
-        <button class="sort-btn nonliving" onclick="sortAnswer(false)"><i class="ti ti-cube" aria-hidden="true"></i> Non-living</button>
+      <div class="art-frame thing-art" id="sort-art"></div>
+      <div class="thing-name" id="sort-name"></div>
+      <div class="sort-btns" id="sort-btns">
+        <button class="sort-btn living" onclick="sortAnswer(true)">🫀 Living</button>
+        <button class="sort-btn nonliving" onclick="sortAnswer(false)">🧊 Non-living</button>
       </div>
-      <div class="sort-fb" id="sort-fb"></div>
-      <div class="round-label" id="sort-round"></div>
+      <div id="sort-feedback"></div>
+      <div id="sort-reason-box"></div>
     </div>
     <button class="btn-primary" id="sort-next-btn" style="display:none;" onclick="nextSortItem()">Next one →</button>
   </div>
 </div>
 
-<!-- ── SCREEN: Explain ────────────────────────── -->
+<!-- ══════════════════════════════════════════════════════════
+     SCREEN: Explain — can you solve the mystery?
+     ══════════════════════════════════════════════════════════ -->
 <div id="screen-explain" class="screen">
   <div class="page-header">
     <button class="back-btn" onclick="goToStage('play')" aria-label="Back">←</button>
@@ -363,45 +391,40 @@ h2 {
   </div>
   <div class="stage-label">4 · Explain</div>
   <div class="content">
-    <h2>Tell me what you know!</h2>
-    <p class="lead">Talk it through together, out loud — there's no tapping for this part.</p>
-    <details class="teacher-aside">
-      <summary>For the grown-up</summary>
-      <div class="teacher-aside-body">This is the real evidence of understanding, not the sorting game score. Ask each question aloud, listen to her answer, then tap how she did.</div>
-    </details>
-
-    <div class="explain-q">
-      <div class="q-text">"How would you explain to someone why a tree is alive?"</div>
-      <div class="evidence-btns" data-q="tree">
-        <button class="evidence-btn independent" onclick="recordEvidence('tree','independent',this)">Independent</button>
-        <button class="evidence-btn prompted" onclick="recordEvidence('tree','prompted',this)">Prompted</button>
-        <button class="evidence-btn not-yet" onclick="recordEvidence('tree','not-yet',this)">Not yet secure</button>
+    <h2>Can you solve it on your own?</h2>
+    <p class="lead">New ones this time — no one will tell you the answer. Use your five clues!</p>
+    <div class="round-label" id="explain-round"></div>
+    <div class="game-card" id="explain-game-card">
+      <div class="art-frame thing-art" id="explain-art"></div>
+      <div class="thing-name" id="explain-name"></div>
+      <div class="sort-btns" id="explain-sort-btns">
+        <button class="sort-btn living" onclick="explainSort(true)">🫀 Living</button>
+        <button class="sort-btn nonliving" onclick="explainSort(false)">🧊 Non-living</button>
       </div>
+      <div id="explain-feedback"></div>
+      <div id="explain-reason-box"></div>
     </div>
+    <button class="btn-primary" id="explain-next-btn" style="display:none;" onclick="nextExplainItem()">Next →</button>
 
-    <div class="explain-q">
-      <div class="q-text">"A toy car moves. Is it alive? Why not?"</div>
-      <div class="evidence-btns" data-q="car">
-        <button class="evidence-btn independent" onclick="recordEvidence('car','independent',this)">Independent</button>
-        <button class="evidence-btn prompted" onclick="recordEvidence('car','prompted',this)">Prompted</button>
-        <button class="evidence-btn not-yet" onclick="recordEvidence('car','not-yet',this)">Not yet secure</button>
-      </div>
+    <div id="explain-complete" style="display:none;">
+      <div class="feedback-box ok">🎉 You worked through every mystery example yourself!</div>
+
+      <details class="teacher-aside" id="evidence-panel">
+        <summary>For the grown-up — record what you saw</summary>
+        <div class="teacher-aside-body">
+          <p style="margin-bottom:10px;">This is optional and separate from her own activity above. Use it only if you want to log how independent she was today.</p>
+          <div id="evidence-questions"></div>
+        </div>
+      </details>
+
+      <button class="btn-primary" onclick="finishLesson()">Finish lesson</button>
     </div>
-
-    <div class="explain-q">
-      <div class="q-text">Exit check: "Tell me one living thing, one non-living thing, and one clue that helped you decide."</div>
-      <div class="evidence-btns" data-q="exit">
-        <button class="evidence-btn independent" onclick="recordEvidence('exit','independent',this)">Independent</button>
-        <button class="evidence-btn prompted" onclick="recordEvidence('exit','prompted',this)">Prompted</button>
-        <button class="evidence-btn not-yet" onclick="recordEvidence('exit','not-yet',this)">Not yet secure</button>
-      </div>
-    </div>
-
-    <button class="btn-primary" onclick="finishLesson()">Finish lesson</button>
   </div>
 </div>
 
-<!-- ── SCREEN: Done ───────────────────────────── -->
+<!-- ══════════════════════════════════════════════════════════
+     SCREEN: Done
+     ══════════════════════════════════════════════════════════ -->
 <div id="screen-done" class="screen">
   <div class="page-header">
     <span class="page-title">🌱 Living or Non-living?</span>
@@ -422,7 +445,7 @@ h2 {
       <span class="vocab-chip"><b>evidence</b> — the clue that proves it</span>
     </div>
 
-    <details class="teacher-aside" style="margin-bottom: 20px;">
+    <details class="teacher-aside">
       <summary>For the grown-up — notes for next time</summary>
       <div class="teacher-aside-body">
         <div class="teacher-note"><b>Plant puzzle:</b> many kids think plants aren't alive because they don't walk. Show a plant leaning toward a window — it moves, just very slowly.</div>
@@ -434,7 +457,7 @@ h2 {
     </details>
 
     <h2 style="font-size:1rem; margin-bottom: 10px;">Try at home</h2>
-    <div class="teacher-note">Place a few moong or masoor seeds on damp cotton and watch them over 5–7 days. Keep the cotton damp, not sitting in water.</div>
+    <div class="teacher-note" style="border-left-color:#4dabf7;">Place a few moong or masoor seeds on damp cotton and watch them over 5–7 days. Keep the cotton damp, not sitting in water.</div>
 
     <button class="btn-primary" id="done-continue-btn" style="display:none; margin-top: 18px;" onclick="continueToNext()">Continue →</button>
     <button class="btn-secondary" onclick="goBack()">← Back to today's activities</button>
@@ -456,8 +479,27 @@ function continueToNext() {
   if (nextUrl) window.location.href = nextUrl;
 }
 
-// ── Stage navigation ────────────────────────────────────
-const STAGES = ['discover', 'investigate', 'play', 'explain'];
+// ── Illustration assets ─────────────────────────────────
+// Real artwork where it exists; an honest "picture coming soon" placeholder
+// everywhere else (see the note at the top of <head>).
+const ASSET_SRC = {
+  horse:        'images/horse-running.png',
+  horseFoal:    'images/horse-and-foal.png',
+  sleepingHorse:'images/horse-sleeping.png',
+  appleTree:    'images/apple-tree.png',
+  appleSeed:    'images/apple-seed.png',
+  walnutTree:   'images/walnut-tree.png',
+  river:        'images/river.png',
+};
+
+function art(key, alt) {
+  const src = ASSET_SRC[key];
+  if (src) return '<img src="' + src + '" alt="' + alt + '">';
+  return '<div class="art-pending" role="img" aria-label="' + alt + '">' +
+    '<span class="art-pending-icon">🖼️</span>' +
+    '<span class="art-pending-label">' + alt + '</span>' +
+    '<span class="art-pending-tag">picture coming soon</span></div>';
+}
 
 function showScreen(id) {
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
@@ -467,59 +509,342 @@ function showScreen(id) {
 
 function goToStage(stage) {
   showScreen('screen-' + stage);
+  if (stage === 'investigate' && !investigateStarted) startInvestigate();
   if (stage === 'play' && !sortStarted) startSortGame();
+  if (stage === 'explain' && !explainStarted) startExplain();
 }
 
-// ── Sorting game (Play stage) ───────────────────────────
-// Tricky examples straight from the chapter spec, with Kashmir-relevant animals.
-const SORT_ITEMS = [
-  { name: 'Horse',         icon: 'ti-horse-toy',   living: true,  reason: 'A horse eats, breathes, grows and has foals.' },
-  { name: 'Foal',          icon: 'ti-horse-toy',   living: true,  reason: 'A young horse — it will grow into an adult.' },
-  { name: 'Apple tree',    icon: 'ti-apple',       living: true,  reason: 'A tree is alive even though it stays rooted in one place.' },
-  { name: 'Apple seed',    icon: 'ti-seeding',     living: true,  reason: 'A seed looks still, but it is alive — it can grow into a new tree.' },
-  { name: 'Walnut tree',   icon: 'ti-plant-2',     living: true,  reason: 'Like the apple tree, it grows, makes food from light, and makes seeds.' },
-  { name: 'Mushroom',      icon: 'ti-mushroom',    living: true,  reason: "A mushroom is alive — it's a fungus, not a plant or animal, but it is still living." },
-  { name: 'Bird',          icon: 'ti-feather',     living: true,  reason: 'A bird eats, breathes, flies and lays eggs.' },
-  { name: 'Weasel',        icon: 'ti-paw',         living: true,  reason: 'A weasel eats, breathes, grows and has babies, just like other animals.' },
-  { name: 'Sleeping horse',icon: 'ti-moon',        living: true,  reason: "Still doesn't mean non-living — it's still breathing and growing while it sleeps." },
-  { name: 'Stone',         icon: 'ti-diamond',     living: false, reason: 'A stone never eats, breathes, grows or makes new stones.' },
-  { name: 'Wooden chair',  icon: 'ti-armchair',    living: false, reason: 'It came from a tree, but once it is a chair it no longer grows or makes new chairs.' },
-  { name: 'Toy car',       icon: 'ti-car',         living: false, reason: "It moves when you push it, but it can't eat, breathe, grow or make baby toy cars." },
-  { name: 'River',         icon: 'ti-droplet',     living: false, reason: 'Water flows, but flowing is not the same as being alive.' },
+// ══════════════════════════════════════════════════════════
+// STAGE 1 — Discover
+// ══════════════════════════════════════════════════════════
+
+const DISCOVER_ITEMS = [
+  { key: 'horse',  name: 'Horse',   art: 'horse',     living: true,
+    note: "It's alive! A horse eats, breathes, grows and has foals." },
+  { key: 'tree',   name: 'Tree',    art: 'appleTree', living: true,
+    note: "It's alive too! A tree grows and makes seeds, even though it can't walk anywhere." },
+  { key: 'toycar', name: 'Toy car', art: null,        living: false,
+    note: "It's not alive. It can move if you push it, but it can't eat, breathe or grow." },
+  { key: 'river',  name: 'River',   art: 'river',     living: false,
+    note: "It's not alive. Water flows, but flowing isn't the same as being alive." },
 ];
 
-let sortOrder = [], sortAt = 0, sortRight = 0, sortDone = 0, sortAnswered = false, sortStarted = false;
+let discoverGuesses = {};
+let discoverRevealed = false;
+
+function renderDiscover() {
+  discoverGuesses = {};
+  discoverRevealed = false;
+  document.getElementById('discover-submit-btn').style.display = '';
+  document.getElementById('discover-submit-btn').disabled = true;
+  document.getElementById('discover-next-btn').style.display = 'none';
+  document.getElementById('discover-heading').textContent = 'Which of these are alive?';
+  document.getElementById('discover-lead').innerHTML = "Tap <b>Alive</b> or <b>Not alive</b> under each picture. It's your own guess — there's no wrong answer yet!";
+
+  const grid = document.getElementById('discover-grid');
+  grid.innerHTML = DISCOVER_ITEMS.map(item => `
+    <div class="discover-card" id="dcard-${item.key}">
+      <div class="art-frame">${art(item.art, item.name)}</div>
+      <span class="name">${item.name}</span>
+      <div class="guess-btns">
+        <button class="guess-btn living" onclick="guessDiscover('${item.key}', true, this)">Alive</button>
+        <button class="guess-btn nonliving" onclick="guessDiscover('${item.key}', false, this)">Not alive</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function guessDiscover(key, isAlive, btn) {
+  if (discoverRevealed) return;
+  discoverGuesses[key] = isAlive;
+  const card = document.getElementById('dcard-' + key);
+  card.querySelectorAll('.guess-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+
+  const allAnswered = DISCOVER_ITEMS.every(i => discoverGuesses[i.key] !== undefined);
+  document.getElementById('discover-submit-btn').disabled = !allAnswered;
+}
+
+function submitDiscover() {
+  discoverRevealed = true;
+  let right = 0;
+  DISCOVER_ITEMS.forEach(item => {
+    const card = document.getElementById('dcard-' + item.key);
+    const correct = discoverGuesses[item.key] === item.living;
+    if (correct) right++;
+    card.classList.add('revealed', correct ? 'right' : 'wrong');
+    card.querySelectorAll('.guess-btn').forEach(b => b.disabled = true);
+    const mark = document.createElement('div');
+    mark.className = 'reveal-mark';
+    mark.textContent = (correct ? '✓ ' : '') + item.note;
+    card.appendChild(mark);
+  });
+
+  document.getElementById('discover-heading').textContent = right === DISCOVER_ITEMS.length
+    ? "You spotted all of them!"
+    : "Let's find out together";
+  document.getElementById('discover-lead').textContent = "Some of these are tricky — that's exactly what we're going to investigate next.";
+  document.getElementById('discover-submit-btn').style.display = 'none';
+  document.getElementById('discover-next-btn').style.display = '';
+
+  evidence.discover = { right, total: DISCOVER_ITEMS.length };
+}
+
+// ══════════════════════════════════════════════════════════
+// STAGE 2 — Investigate: become a life detective
+// ══════════════════════════════════════════════════════════
+
+const CLUES = [
+  {
+    key: 'movement',
+    heading: '1. Does it move?',
+    lead: 'A horse runs from place to place. Look closely at a tree too.',
+    compare: [
+      { art: 'horse', label: 'Horse' },
+      { art: 'appleTree', label: 'Tree' },
+    ],
+    question: 'Does a tree ever move at all?',
+    choices: [
+      { text: "No, trees never move — they're stuck in one place", correct: false },
+      { text: 'Yes — it moves very slowly, by growing and turning towards light', correct: true },
+    ],
+    reveal: "A horse moves by running. A tree moves too — just much more slowly, by growing and turning towards the light. Moving fast isn't the only way to be alive!",
+  },
+  {
+    key: 'nutrition',
+    heading: '2. Does it get food?',
+    lead: 'Animals eat food. How does a tree get its food?',
+    compare: [
+      { art: 'horse', label: 'Horse eats grass' },
+      { art: 'appleTree', label: 'Tree' },
+    ],
+    question: 'How does a tree get its food?',
+    choices: [
+      { text: 'It eats grass, like a horse does', correct: false },
+      { text: 'It makes its own food, using sunlight, water and air', correct: true },
+    ],
+    reveal: 'A horse eats food. A green tree makes its own food, using sunlight, water and air — it never needs to eat!',
+  },
+  {
+    key: 'respiration',
+    heading: '3. Does it breathe?',
+    lead: 'You breathe air in and out. What about a tree?',
+    compare: [
+      { art: 'horse', label: 'Horse' },
+      { art: 'appleTree', label: 'Tree' },
+    ],
+    question: 'Do plants breathe too, in their own way?',
+    choices: [
+      { text: "No, only animals breathe", correct: false },
+      { text: 'Yes — plants use their food to get energy too, in their own quiet way', correct: true },
+    ],
+    reveal: "Animals breathe air in and out. Plants release energy from their food in their own way too — it isn't exactly the same as our breathing, but it's part of being alive.",
+  },
+  {
+    key: 'growth',
+    heading: '4. Does it grow?',
+    lead: 'Look at the horse and the little foal.',
+    compare: [
+      { art: 'horseFoal', label: 'Horse and foal' },
+    ],
+    question: 'Which one will grow bigger?',
+    choices: [
+      { text: 'The foal — it will grow into an adult horse', correct: true },
+      { text: 'Neither — they stay the same size forever', correct: false },
+    ],
+    reveal: 'A foal grows into a horse. A tiny seed grows into a huge tree. Growing is one of the surest signs of being alive.',
+  },
+  {
+    key: 'reproduction',
+    heading: '5. Does it make young?',
+    lead: 'Horses have foals. What do trees make?',
+    compare: [
+      { art: 'appleSeed', label: 'Apple and seed' },
+    ],
+    question: 'What can grow from this seed?',
+    choices: [
+      { text: 'A brand new apple tree', correct: true },
+      { text: 'Nothing — a seed just sits there forever', correct: false },
+    ],
+    reveal: 'Horses have foals. Trees make seeds, and new trees grow from those seeds. Not every single living thing makes young itself, but living things as a group always can.',
+  },
+];
+
+let investigateStarted = false, clueAt = 0, clueAttempted = false;
+
+function startInvestigate() {
+  investigateStarted = true;
+  clueAt = 0;
+  evidence.investigate = {};
+  renderClue();
+}
+
+function renderClue() {
+  clueAttempted = false;
+  const c = CLUES[clueAt];
+  document.getElementById('invest-round').textContent = (clueAt + 1) + ' / ' + CLUES.length;
+  document.getElementById('invest-heading').textContent = c.heading;
+  document.getElementById('invest-lead').textContent = c.lead;
+  document.getElementById('invest-compare').innerHTML = c.compare.map(x => `
+    <div class="clue-item"><div class="art-frame">${art(x.art, x.label)}</div><div class="name">${x.label}</div></div>
+  `).join('');
+
+  const choicesEl = document.getElementById('invest-choices');
+  choicesEl.innerHTML = '<p style="font-weight:700; margin-bottom:10px;">' + c.question + '</p>' +
+    c.choices.map((ch, i) => `<button class="choice-btn" onclick="answerClue(${i}, this)">${ch.text}</button>`).join('');
+
+  document.getElementById('invest-feedback').innerHTML = '';
+  document.getElementById('invest-next-btn').style.display = 'none';
+}
+
+function answerClue(i, btn) {
+  if (clueAttempted) return;
+  clueAttempted = true;
+  const c = CLUES[clueAt];
+  const correct = c.choices[i].correct;
+
+  document.querySelectorAll('#invest-choices .choice-btn').forEach((b, idx) => {
+    b.disabled = true;
+    if (idx === i) b.classList.add(correct ? 'correct' : 'wrong');
+    if (c.choices[idx].correct) b.classList.add('correct');
+  });
+
+  document.getElementById('invest-feedback').innerHTML =
+    '<div class="feedback-box ' + (correct ? 'ok' : 'info') + '">' + c.reveal + '</div>';
+
+  evidence.investigate[c.key] = correct ? 'independent' : 'prompted';
+  document.getElementById('invest-next-btn').style.display = '';
+}
+
+function nextInvestigate() {
+  clueAt++;
+  if (clueAt >= CLUES.length) {
+    goToStage('play');
+    return;
+  }
+  renderClue();
+}
+
+// ══════════════════════════════════════════════════════════
+// STAGE 3 — Play: the sorting challenge
+// ══════════════════════════════════════════════════════════
+
+const SORT_ITEMS = [
+  { name: 'Horse', art: 'horse', living: true,
+    hint: 'Think about food and growing — does a horse ever eat, breathe, or get bigger?',
+    reasonCorrect: 'It eats, breathes, grows and has foals.',
+    reasonWrong: 'It is big and brown.' },
+  { name: 'Foal', art: 'horseFoal', living: true,
+    hint: 'A foal is a baby horse — what happens to baby animals as time passes?',
+    reasonCorrect: 'It will grow into an adult horse.',
+    reasonWrong: 'It likes standing in fields.' },
+  { name: 'Apple tree', art: 'appleTree', living: true,
+    hint: "It doesn't walk — but think about the other four clues, not just movement.",
+    reasonCorrect: 'It grows, makes its own food, and makes seeds — even though it stays rooted in one place.',
+    reasonWrong: 'It is tall and has leaves.' },
+  { name: 'Apple seed', art: 'appleSeed', living: true,
+    hint: 'It looks still and small — but what could it grow into?',
+    reasonCorrect: 'It looks still, but it can grow into a brand new tree.',
+    reasonWrong: 'It is small and brown.' },
+  { name: 'Walnut tree', art: 'walnutTree', living: true,
+    hint: 'Just like the apple tree — think about food, growing and seeds.',
+    reasonCorrect: 'It grows, makes its own food from light, and makes walnuts full of seeds.',
+    reasonWrong: 'It has lots of branches.' },
+  { name: 'Mushroom', art: null, living: true,
+    hint: "It isn't a plant or an animal — but does it still grow?",
+    reasonCorrect: "It's a fungus, and it still grows and makes more mushrooms, so it's alive.",
+    reasonWrong: 'It grows in the forest.' },
+  { name: 'Bird', art: null, living: true,
+    hint: 'Think about the five clues — eating, breathing, growing, making young.',
+    reasonCorrect: 'It eats, breathes, flies, grows and lays eggs.',
+    reasonWrong: 'It can fly in the sky.' },
+  { name: 'Beetle', art: null, living: true,
+    hint: 'It looks small and still sometimes — but does it eat and grow?',
+    reasonCorrect: 'Even though it is tiny, it eats, breathes, grows and makes young, just like bigger animals.',
+    reasonWrong: 'It has a shiny, hard shell.' },
+  { name: 'Sleeping horse', art: 'sleepingHorse', living: true,
+    hint: "It looks completely still right now — does 'still' always mean non-living?",
+    reasonCorrect: "Being still doesn't mean non-living — it's still breathing and growing while it sleeps.",
+    reasonWrong: 'It has its eyes closed.' },
+  { name: 'Stone', art: null, living: false,
+    hint: 'Think about the five clues — does it ever eat, grow, or make new stones?',
+    reasonCorrect: 'It never eats, breathes, grows or makes new stones.',
+    reasonWrong: 'It is hard and grey.' },
+  { name: 'Wooden chair', art: null, living: false,
+    hint: "It came from a tree once — but does it still do what the tree did?",
+    reasonCorrect: 'It came from a tree, but once it became a chair it stopped growing or making new chairs.',
+    reasonWrong: 'It is made of wood.' },
+  { name: 'Toy car', art: null, living: false,
+    hint: 'It can move when you push it — but is moving the only clue?',
+    reasonCorrect: "It moves when you push it, but it can't eat, breathe, grow or make baby toy cars.",
+    reasonWrong: 'It has four wheels.' },
+  { name: 'River', art: 'river', living: false,
+    hint: 'Water in a river moves all the time — but is flowing the same as being alive?',
+    reasonCorrect: 'Water flows, but flowing is not the same as carrying out life processes.',
+    reasonWrong: 'It is wet and cold.' },
+];
+
+let sortStarted = false, sortOrder = [], sortAt = 0, sortTries = 0, sortClassified = false;
 
 function startSortGame() {
   sortStarted = true;
   sortOrder = SORT_ITEMS.map((_, i) => i).sort(() => Math.random() - 0.5);
-  sortAt = 0; sortRight = 0; sortDone = 0;
+  sortAt = 0;
+  evidence.play = {};
   renderSortItem();
 }
 
 function renderSortItem() {
-  sortAnswered = false;
+  sortTries = 0;
+  sortClassified = false;
   const item = SORT_ITEMS[sortOrder[sortAt]];
-  document.getElementById('thing-icon').className = 'ti ' + item.icon;
-  document.getElementById('thing-name').textContent = item.name;
-  document.getElementById('sort-fb').innerHTML = '';
+  document.getElementById('sort-art').innerHTML = art(item.art, item.name);
+  document.getElementById('sort-name').textContent = item.name;
   document.getElementById('sort-round').textContent = (sortAt + 1) + ' / ' + SORT_ITEMS.length;
+  document.getElementById('sort-feedback').innerHTML = '';
+  document.getElementById('sort-reason-box').innerHTML = '';
   document.getElementById('sort-next-btn').style.display = 'none';
+  document.querySelectorAll('#sort-btns .sort-btn').forEach(b => b.disabled = false);
 }
 
 function sortAnswer(guessLiving) {
-  if (sortAnswered) return;
-  sortAnswered = true;
-  sortDone++;
+  if (sortClassified) return;
   const item = SORT_ITEMS[sortOrder[sortAt]];
   const correct = guessLiving === item.living;
-  if (correct) sortRight++;
+  sortTries++;
 
-  const fb = document.getElementById('sort-fb');
-  fb.innerHTML = '<div class="verdict ' + (correct ? 'yes' : 'no') + '">' +
-    (correct ? 'Yes, well done!' : 'Not quite.') + '</div>' + item.reason;
+  if (!correct) {
+    document.getElementById('sort-feedback').innerHTML =
+      '<div class="feedback-box hint">Not quite — try again. 💡 ' + item.hint + '</div>';
+    return;
+  }
 
-  document.getElementById('sort-next-btn').style.display = 'block';
+  sortClassified = true;
+  document.querySelectorAll('#sort-btns .sort-btn').forEach(b => b.disabled = true);
+  document.getElementById('sort-feedback').innerHTML =
+    '<div class="feedback-box ok">✓ ' + (item.living ? 'Living!' : 'Non-living!') + '</div>';
+
+  const reasons = Math.random() < 0.5
+    ? [{ t: item.reasonCorrect, ok: true }, { t: item.reasonWrong, ok: false }]
+    : [{ t: item.reasonWrong, ok: false }, { t: item.reasonCorrect, ok: true }];
+
+  document.getElementById('sort-reason-box').innerHTML =
+    '<p style="font-weight:700; margin: 12px 0 10px;">Why?</p>' +
+    reasons.map((r, i) => `<button class="choice-btn" onclick="sortReason(${r.ok}, this)">${r.t}</button>`).join('');
+
+  evidence.play[item.name] = sortTries === 1 ? 'independent' : 'prompted';
+}
+
+function sortReason(isCorrect, btn) {
+  document.querySelectorAll('#sort-reason-box .choice-btn').forEach(b => b.disabled = true);
+  btn.classList.add(isCorrect ? 'correct' : 'wrong');
+  const item = SORT_ITEMS[sortOrder[sortAt]];
+  if (!isCorrect) {
+    document.querySelectorAll('#sort-reason-box .choice-btn').forEach(b => {
+      if (b.textContent === item.reasonCorrect) b.classList.add('correct');
+    });
+  }
+  document.getElementById('sort-next-btn').style.display = '';
 }
 
 function nextSortItem() {
@@ -531,48 +856,169 @@ function nextSortItem() {
   renderSortItem();
 }
 
-// ── Explain stage: record evidence ─────────────────────
+// ══════════════════════════════════════════════════════════
+// STAGE 4 — Explain: can you solve the mystery?
+// ══════════════════════════════════════════════════════════
+// Fresh examples (not used in Play), each targeting one misconception
+// named in the chapter spec.
+
+const EXPLAIN_ITEMS = [
+  { name: 'Garden flower', art: null, living: true, misconception: 'plants-are-living',
+    reasonCorrect: 'A flower is a plant — it grows, makes its own food and makes seeds, even though it cannot walk.',
+    reasonWrong: "It's not alive because it never walks anywhere." },
+  { name: 'Bicycle', art: null, living: false, misconception: 'movement-not-enough',
+    reasonCorrect: "It moves when you pedal it, but it can't eat, breathe, grow or make new bicycles.",
+    reasonWrong: "It's alive because it moves fast down the road." },
+  { name: 'Sleeping cat', art: null, living: true, misconception: 'stillness-not-non-living',
+    reasonCorrect: "Being still doesn't mean non-living — a sleeping cat is still breathing and growing.",
+    reasonWrong: "It's not alive right now because it isn't moving." },
+  { name: 'Growing seedling', art: null, living: true, misconception: 'life-processes',
+    reasonCorrect: 'It carries out the five life processes: it moves slowly, makes food, breathes, grows and will one day make seeds.',
+    reasonWrong: "It's alive because it is green." },
+];
+
+let explainStarted = false, explainOrder = [], explainAt = 0, explainResults = [];
 const evidence = {};
 
+function startExplain() {
+  explainStarted = true;
+  explainOrder = EXPLAIN_ITEMS.map((_, i) => i).sort(() => Math.random() - 0.5);
+  explainAt = 0;
+  explainResults = [];
+  renderExplainItem();
+}
+
+function renderExplainItem() {
+  const item = EXPLAIN_ITEMS[explainOrder[explainAt]];
+  document.getElementById('explain-art').innerHTML = art(item.art, item.name);
+  document.getElementById('explain-name').textContent = item.name;
+  document.getElementById('explain-round').textContent = (explainAt + 1) + ' / ' + EXPLAIN_ITEMS.length;
+  document.getElementById('explain-feedback').innerHTML = '';
+  document.getElementById('explain-reason-box').innerHTML = '';
+  document.getElementById('explain-next-btn').style.display = 'none';
+  document.querySelectorAll('#explain-sort-btns .sort-btn').forEach(b => b.disabled = false);
+}
+
+let explainClassifyCorrect = null;
+
+function explainSort(guessLiving) {
+  const item = EXPLAIN_ITEMS[explainOrder[explainAt]];
+  explainClassifyCorrect = guessLiving === item.living;
+  document.querySelectorAll('#explain-sort-btns .sort-btn').forEach(b => b.disabled = true);
+
+  document.getElementById('explain-feedback').innerHTML =
+    '<div class="feedback-box ' + (explainClassifyCorrect ? 'ok' : 'info') + '">' +
+    (explainClassifyCorrect ? '✓ That matches what the clues show.' : (item.living ? "Have another think — it's actually living." : "Have another think — it's actually non-living.")) +
+    '</div>';
+
+  const reasons = Math.random() < 0.5
+    ? [{ t: item.reasonCorrect, ok: true }, { t: item.reasonWrong, ok: false }]
+    : [{ t: item.reasonWrong, ok: false }, { t: item.reasonCorrect, ok: true }];
+
+  document.getElementById('explain-reason-box').innerHTML =
+    '<p style="font-weight:700; margin: 12px 0 10px;">Why?</p>' +
+    reasons.map(r => `<button class="choice-btn" onclick="explainReason(${r.ok}, this)">${r.t}</button>`).join('');
+}
+
+function explainReason(isCorrect, btn) {
+  document.querySelectorAll('#explain-reason-box .choice-btn').forEach(b => b.disabled = true);
+  const item = EXPLAIN_ITEMS[explainOrder[explainAt]];
+  btn.classList.add(isCorrect ? 'correct' : 'wrong');
+  if (!isCorrect) {
+    document.querySelectorAll('#explain-reason-box .choice-btn').forEach(b => {
+      if (b.textContent === item.reasonCorrect) b.classList.add('correct');
+    });
+  }
+  explainResults.push({ name: item.name, misconception: item.misconception, classifyCorrect: explainClassifyCorrect, reasonCorrect: isCorrect });
+  document.getElementById('explain-next-btn').style.display = '';
+}
+
+function nextExplainItem() {
+  explainAt++;
+  if (explainAt >= EXPLAIN_ITEMS.length) {
+    finishExplain();
+    return;
+  }
+  renderExplainItem();
+}
+
+function finishExplain() {
+  evidence.explain = explainResults;
+  renderEvidencePanel();
+  document.getElementById('explain-game-card').style.display = 'none';
+  document.getElementById('explain-next-btn').style.display = 'none';
+  document.getElementById('explain-complete').style.display = '';
+}
+
+// ── Optional adult evidence panel (secondary, not gating) ──
+function renderEvidencePanel() {
+  const qs = [
+    { key: 'tree', text: '"How would you explain why a tree is alive?"' },
+    { key: 'car', text: '"A toy car moves. Is it alive? Why not?"' },
+    { key: 'exit', text: 'Exit check: "Tell me one living thing, one non-living thing, and one clue that helped you decide."' },
+  ];
+  document.getElementById('evidence-questions').innerHTML = qs.map(q => `
+    <div style="margin-bottom:14px;">
+      <div style="margin-bottom:8px;">${q.text}</div>
+      <div class="evidence-btns" data-q="${q.key}">
+        <button class="evidence-btn independent" onclick="recordEvidence('${q.key}','independent',this)">Independent</button>
+        <button class="evidence-btn prompted" onclick="recordEvidence('${q.key}','prompted',this)">Prompted</button>
+        <button class="evidence-btn not-yet" onclick="recordEvidence('${q.key}','not-yet',this)">Not yet secure</button>
+      </div>
+    </div>
+  `).join('');
+}
+
 function recordEvidence(q, level, btn) {
-  evidence[q] = level;
+  evidence.tutorRated = evidence.tutorRated || {};
+  evidence.tutorRated[q] = level;
   const group = btn.closest('.evidence-btns');
   group.querySelectorAll('.evidence-btn').forEach(b => b.classList.remove('selected'));
   btn.classList.add('selected');
 }
+
+// ══════════════════════════════════════════════════════════
+// Finish / restart / persistence
+// ══════════════════════════════════════════════════════════
 
 function finishLesson() {
   saveEvidence();
   const nextUrl = urlParams.get('next');
   document.getElementById('done-continue-btn').style.display = nextUrl ? '' : 'none';
 
-  const levels = Object.values(evidence);
-  const allIndependent = levels.length > 0 && levels.every(l => l === 'independent');
-  document.getElementById('done-msg').textContent = allIndependent
-    ? 'Brilliant — she explained it independently!'
-    : 'Great first Science class! A little more practice on some parts next time.';
+  const correctCount = explainResults.filter(r => r.classifyCorrect && r.reasonCorrect).length;
+  document.getElementById('done-msg').textContent = correctCount === explainResults.length
+    ? 'Brilliant detective work — she applied all five clues to brand new examples!'
+    : 'Great first Science class! A little more practice on some clues next time.';
 
   showScreen('screen-done');
 }
 
 function restartLesson() {
-  Object.keys(evidence).forEach(k => delete evidence[k]);
-  document.querySelectorAll('.evidence-btn').forEach(b => b.classList.remove('selected'));
+  investigateStarted = false;
   sortStarted = false;
+  explainStarted = false;
+  document.getElementById('explain-complete').style.display = 'none';
+  document.getElementById('explain-game-card').style.display = '';
+  document.getElementById('evidence-panel').open = false;
+  Object.keys(evidence).forEach(k => delete evidence[k]);
+  renderDiscover();
   goToStage('discover');
 }
 
-// ── Persistence (evidence log, not a game score) ───────
 const SAVE_KEY = 'science_ch1_living_nonliving';
 
 function saveEvidence() {
   try {
     const prior = JSON.parse(localStorage.getItem(SAVE_KEY) || '{}');
     const sessions = prior.sessions || [];
-    sessions.push({ date: new Date().toISOString().slice(0, 10), evidence: Object.assign({}, evidence) });
+    sessions.push({ date: new Date().toISOString().slice(0, 10), evidence: JSON.parse(JSON.stringify(evidence)) });
     localStorage.setItem(SAVE_KEY, JSON.stringify({ sessions }));
   } catch (e) { /* storage unavailable — not fatal */ }
 }
+
+// ── Init ────────────────────────────────────────────────
+renderDiscover();
 </script>
 
 </body>
