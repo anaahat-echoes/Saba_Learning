@@ -169,7 +169,7 @@ const sortPool=[
  {name:'Tree',src:A+'apple-tree.png',alt:'Apple tree',alive:true,why:'A tree is a living thing. It grows, makes its own food and can move slowly as it grows.'},
  {name:'Toy car',src:A+'toy-car.png',alt:'Toy car',alive:false,why:'It moves when pushed, but it is not alive.'},
  {name:'Sleeping horse',src:A+'horse-sleeping.png',alt:'Sleeping horse',alive:true,why:'A sleeping horse is still alive. It is just resting.'},
- {name:'Stone',src:A+'stone.svg',alt:'Grey stone',alive:false,why:'A stone does not grow or carry out life processes.'},
+ {name:'River',src:A+'river.png',alt:'River flowing through a landscape',alive:false,why:'A river flows, but flowing water is not alive.'},
  {name:'Apple seed',src:A+'apple-seed.png',alt:'Apple seed',alive:true,why:'A healthy seed is alive, even when it looks still.'}
 ];
 function renderSort(){let t=sortPool[sortAt];document.getElementById('sort-count').textContent='Mystery '+(sortAt+1)+' of '+sortPool.length;let im=document.getElementById('sort-image');if(t.src){im.src=t.src;im.alt=t.alt;im.hidden=false;}else{im.hidden=true;}document.getElementById('sort-name').textContent=t.name;document.getElementById('sort-feedback').innerHTML='';document.getElementById('sort-next').hidden=true;document.getElementById('sort-choices').innerHTML='<button class="choice" onclick="answerSort(true)">Living</button><button class="choice" onclick="answerSort(false)">Non-living</button>';}
