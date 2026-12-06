@@ -157,7 +157,8 @@ function nextPlant(){plantAt++;if(plantAt>=plants.length){document.getElementByI
 const detectorItems=[
  {name:'Chair',src:null,clues:['It does not grow','It does not need food','It cannot make another chair'],alive:false},
  {name:'Plant',src:A+'apple-tree.png',clues:['It grows','It makes its own food','It takes in water through roots'],alive:true},
- {name:'Dog',src:A+'horse-and-foal.png',clues:['It grows','It eats food','It breathes'],alive:true}
+ {name:'Horse',src:A+'horse-running.png',clues:['He grows','He eats food','He breathes and moves by himself'],alive:true},
+ {name:'Cooked fish',src:A+'cooked-fish.svg',clues:['The fish was once alive','It has been cooked','It is no longer a living thing'],alive:false}
 ];
 function showDetector(i){let d=detectorItems[i];document.querySelectorAll('#detector button').forEach((b,j)=>b.classList.toggle('active',i===j));document.getElementById('detector-detail').innerHTML='<b>'+d.name+'</b><div class="clue-list">'+d.clues.map(c=>'<div class="clue">'+c+' <span>✓</span></div>').join('')+'</div><b>'+ (d.alive?'Living thing 🌱':'Non-living thing 🪑')+'</b>';}
 document.getElementById('detector').innerHTML=detectorItems.map((d,i)=>'<button onclick="showDetector('+i+')">'+(d.src?'<img src="'+d.src+'" alt="">':'<div style="font-size:3rem;padding:14px">🪑</div>')+d.name+'</button>').join('');
