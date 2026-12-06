@@ -159,9 +159,9 @@ const detectorItems=[
  {name:'Chair',src:null,clues:[false,false,false],alive:false},
  {name:'Tree',src:A+'apple-tree.png',clues:[true,true,true],alive:true},
  {name:'Horse',src:A+'horse-running.png',clues:[true,true,true],alive:true},
- {name:'Cooked fish',src:A+'cooked-fish.svg',clues:null,alive:false,explanation:'The fish was once alive, but it is no longer living after being cooked.'}
+ {name:'Cooked fish',src:A+'cooked-fish.svg',clues:[false,false,false],alive:false,explanation:'The fish was once alive, but after cooking it is no longer living.'}
 ];
-function showDetector(i){let d=detectorItems[i];document.querySelectorAll('#detector button').forEach((b,j)=>b.classList.toggle('active',i===j));let evidence=d.clues?'<div class="clue-list">'+d.clues.map((yes,j)=>'<div class="clue">'+sharedClues[j]+' <span aria-label="'+(yes?'Yes':'No')+'">'+(yes?'✓':'✕')+'</span></div>').join('')+'</div>':'<div class="note gold">'+d.explanation+'</div>';document.getElementById('detector-detail').innerHTML='<b>'+d.name+'</b>'+evidence+'<b>'+ (d.alive?'Living thing 🌱':'Non-living thing 🪑')+'</b>';}
+function showDetector(i){let d=detectorItems[i];document.querySelectorAll('#detector button').forEach((b,j)=>b.classList.toggle('active',i===j));let evidence='<div class="clue-list">'+d.clues.map((yes,j)=>'<div class="clue">'+sharedClues[j]+' <span aria-label="'+(yes?'Yes':'No')+'">'+(yes?'✓':'✕')+'</span></div>').join('')+'</div>';let note=d.explanation?'<div class="note gold">'+d.explanation+'</div>':'';document.getElementById('detector-detail').innerHTML='<b>'+d.name+'</b>'+evidence+note+'<b>'+ (d.alive?'Living thing 🌱':'Non-living thing 🪑')+'</b>';}
 document.getElementById('detector').innerHTML=detectorItems.map((d,i)=>'<button onclick="showDetector('+i+')">'+(d.src?'<img src="'+d.src+'" alt="">':'<div style="font-size:3rem;padding:14px">🪑</div>')+d.name+'</button>').join('');
 const sortPool=[
  {name:'Cooked fish',src:A+'cooked-fish.svg',alt:'Cooked fish on a plate',alive:false,why:'The fish was once a living animal. Cooking it means it is no longer alive.'},
