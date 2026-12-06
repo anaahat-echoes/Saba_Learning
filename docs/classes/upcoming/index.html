@@ -755,6 +755,14 @@ body {
       </div>
       <span class="act-card-status" id="status-read">▶</span>
     </div>
+    <div class="act-card" id="plan-science" onclick="goToScience()">
+      <div class="act-num n-read">🌱</div>
+      <div class="act-card-info">
+        <span class="act-card-name">Our World: Living or Non-living?</span>
+        <span class="act-card-desc">Science Chapter 1 — new this week</span>
+      </div>
+      <span class="act-card-status" id="status-science">▶</span>
+    </div>
   </div>
   <div class="watch-section">
     <div class="watch-heading">Watch after class</div>
@@ -1077,6 +1085,12 @@ function goToReadStory() {
   var classUrl = '../../classes/upcoming/';
   window.location.href = '../../english/read/?book=blends-ip'
     + '&back=' + encodeURIComponent(classUrl);
+}
+
+function goToScience() {
+  var classUrl = '../../classes/upcoming/';
+  window.location.href = '../../science/living-nonliving/'
+    + '?back=' + encodeURIComponent(classUrl);
 }
 
 function goToLetterSounds() {

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Our World</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #1a1a2e;
+  min-height: 100vh;
+  color: #fff;
+  -webkit-tap-highlight-color: transparent;
+  display: flex;
+  flex-direction: column;
+}
+
+.page-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px 12px;
+}
+
+.back-btn {
+  background: rgba(255,255,255,0.1);
+  border: none;
+  border-radius: 50%;
+  width: 40px; height: 40px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  color: rgba(255,255,255,0.7);
+  text-decoration: none;
+}
+
+.pick-heading {
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: #fff;
+  margin-bottom: 6px;
+  padding: 0 24px;
+}
+
+.pick-sub {
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.5);
+  margin-bottom: 22px;
+  padding: 0 24px;
+}
+
+.activity-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.act-btn {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 20px;
+  border: none;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.06);
+  border: 2px solid rgba(255,255,255,0.08);
+  box-shadow: 0 4px 0 rgba(0,0,0,0.25);
+  cursor: pointer;
+  text-align: left;
+  transition: transform 0.1s, box-shadow 0.1s;
+  width: 100%;
+  text-decoration: none;
+  color: #fff;
+}
+
+.act-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 rgba(0,0,0,0.25);
+}
+
+.act-emoji {
+  font-size: 2.6rem;
+  line-height: 1;
+  min-width: 50px;
+  text-align: center;
+}
+
+.act-info { flex: 1; }
+
+.act-name {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #fff;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.act-desc {
+  font-size: 0.82rem;
+  color: rgba(255,255,255,0.45);
+  line-height: 1.35;
+}
+
+.act-arrow {
+  font-size: 1.2rem;
+  color: rgba(255,255,255,0.3);
+  flex-shrink: 0;
+}
+
+.act-btn.color-life { border-left: 5px solid #2f9e44; }
+
+.coming-soon {
+  margin: 0 20px;
+  padding: 18px 20px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.03);
+  border: 2px dashed rgba(255,255,255,0.1);
+  color: rgba(255,255,255,0.35);
+  font-size: 0.85rem;
+  max-width: 440px;
+  text-align: center;
+}
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <a href="../" class="back-btn" aria-label="Home">←</a>
+</div>
+
+<div class="pick-heading">🌍 Our World</div>
+<div class="pick-sub">Science — discover how living things work</div>
+
+<div class="activity-list">
+  <a href="living-nonliving/" class="act-btn color-life" aria-label="Living and Non-living Things">
+    <span class="act-emoji">🌱</span>
+    <span class="act-info">
+      <span class="act-name">Living or Non-living?</span>
+      <span class="act-desc">Chapter 1 — five clues that tell living things apart from non-living ones</span>
+    </span>
+    <span class="act-arrow">▶</span>
+  </a>
+</div>
+
+<div style="height: 16px;"></div>
+<div class="coming-soon">More Our World chapters coming soon.</div>
+
+</body>
+</html>
