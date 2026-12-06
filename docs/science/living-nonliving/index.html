@@ -835,6 +835,7 @@ function beginQuestions() {
 function renderQuestion() {
   questionAnswered = false;
   const q = PLANT_QUESTIONS[clueAt];
+  if (!q) { clueAt = 0; startInvestigate(); return; } // out-of-range/corrupt state — restart this stage rather than render blank
   document.getElementById('invest-round').textContent = (clueAt + 1) + ' / ' + PLANT_QUESTIONS.length;
   document.getElementById('invest-heading').textContent = q.heading;
   document.getElementById('invest-feedback').innerHTML = '';
@@ -1094,6 +1095,7 @@ function renderSortItem() {
   sortTries = 0;
   sortClassified = false;
   const item = roundItems[sortAt];
+  if (!item) { startSortGame(); return; } // out-of-range/corrupt state — start a fresh round rather than render blank
   document.getElementById('sort-art').innerHTML = art(item.art, item.name);
   document.getElementById('sort-name').textContent = item.name;
   document.getElementById('sort-round').textContent = (sortAt + 1) + ' / ' + roundItems.length;
@@ -1190,6 +1192,7 @@ function startExplain() {
 
 function renderExplainStep() {
   const step = EXPLAIN_STEPS[explainAt];
+  if (!step) { explainAt = 0; startExplain(); return; } // out-of-range/corrupt state — restart this stage rather than render blank
   document.getElementById('explain-round').textContent = (explainAt + 1) + ' / ' + EXPLAIN_STEPS.length;
   document.getElementById('explain-prompt-text').textContent = step.prompt;
   document.getElementById('explain-model-answer').innerHTML = '';
@@ -1281,10 +1284,16 @@ function saveEvidence() {
 // ══════════════════════════════════════════════════════════
 
 const RESUME_KEY = 'science_ch1_resume';
+// Bump whenever the shape of this payload or the data it indexes into
+// (PLANT_QUESTIONS/SORT_POOL/EXPLAIN_STEPS) changes, so a resume saved by
+// an older version of the page can never desync with newer code (e.g. an
+// index that's now out of range) and silently render a blank screen.
+const RESUME_VERSION = 2;
 
 function saveResumeState() {
   try {
     localStorage.setItem(RESUME_KEY, JSON.stringify({
+      version: RESUME_VERSION,
       stage: currentStage,
       watchDone: investigateWatchDone,
       clueAt, sortAt, explainAt,
@@ -1303,7 +1312,10 @@ function restoreResumeState() {
   try { saved = JSON.parse(localStorage.getItem(RESUME_KEY) || 'null'); } catch (e) { saved = null; }
 
   renderDiscover();
-  if (!saved || !saved.stage || saved.stage === 'discover') return;
+  if (!saved || saved.version !== RESUME_VERSION || !saved.stage || saved.stage === 'discover') {
+    if (saved && saved.version !== RESUME_VERSION) clearResumeState();
+    return;
+  }
 
   Object.assign(evidence, saved.evidence || {});
   discoverRevealed = true;
