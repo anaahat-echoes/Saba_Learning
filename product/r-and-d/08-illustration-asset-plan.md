@@ -36,7 +36,28 @@ square crop, subject fully visible and centred), or substitute externally-licens
 illustrations that meet the same style and accuracy requirements. Do not substitute
 icon-font glyphs for these; the lesson code already isolates every image reference
 in one `ASSET_SRC` map specifically so a real file can be dropped in later without
-touching any other logic.
+touching any other logic. A toy car retry was attempted on this pass and the quota
+was still exhausted — it still shows the placeholder.
+
+## Short video/animation needs (Investigate stage)
+
+The owner asked that anything requiring the child to notice *change over time* —
+tree movement, how a tree gets its food, a mushroom growing, seed germination — be
+*shown* (short video, time-lapse or animation) before she's asked to reason about
+it, rather than asked about abstractly. Real video generation wasn't attempted this
+pass: Canva's video tool is scoped to product/marketing guides (ads, demos,
+unboxings), not a natural fit for a nature time-lapse, it requires explicit
+per-use approval given its cost, and the image quota above suggests the same
+credit pool is already under pressure.
+
+Instead, the Investigate stage now uses a hand-built tap-through "flipbook" —
+2–3 emoji frames with a caption, advanced by the child tapping "Next ▶" at her
+own pace — for the four moments above (see `CLUES[].frames` in the lesson's
+script). This is a genuine small animation the child drives herself, not a static
+picture standing in for motion, and it doubles as part of the "Explore" step. If
+real video/time-lapse footage becomes available later (licensed stock footage is
+probably the better source for authentic nature time-lapses, rather than AI
+generation), it should replace the flipbook for that clue, not supplement it.
 
 ## Production requirements
 - Generate each illustration as an independent image, not a cropped panel from the contact sheet.

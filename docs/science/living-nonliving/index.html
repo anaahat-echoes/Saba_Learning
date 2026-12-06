@@ -223,8 +223,58 @@ h2 { font-size: 1.3rem; font-weight: 800; margin-bottom: 10px; }
 .clue-item { text-align: center; }
 .clue-item .art-frame { margin-bottom: 6px; }
 .clue-item .name { font-size: 0.82rem; font-weight: 700; color: rgba(255,255,255,0.7); }
-.clue-icon-row { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 14px; }
-.clue-icon-row .big-icon { font-size: 2.2rem; }
+
+/* "Show" flipbook — a tap-through mini sequence standing in for a
+   short video/time-lapse (see ASSET_SRC note for why it's built this
+   way instead of embedding real footage). */
+.flipbook {
+  background: #fdf6e3;
+  border-radius: 18px;
+  padding: 18px;
+  text-align: center;
+  margin-bottom: 14px;
+}
+.flipbook-stage {
+  position: relative;
+  height: 110px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+.flipbook-emoji { font-size: 3.6rem; transition: transform 0.4s ease; }
+.flipbook-note { color: #5c4f2e; font-size: 0.85rem; font-weight: 700; min-height: 2.6em; margin-bottom: 10px; }
+.flipbook-dots { display: flex; justify-content: center; gap: 6px; margin-bottom: 12px; }
+.flipbook-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(92,79,46,0.25); }
+.flipbook-dot.on { background: #5c4f2e; }
+.flipbook-btn {
+  background: #5c4f2e;
+  color: #fdf6e3;
+  border: none;
+  border-radius: 50px;
+  padding: 8px 20px;
+  font-size: 0.85rem;
+  font-weight: 800;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.explore-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 10px; }
+.explore-card {
+  border: 2px solid rgba(255,255,255,0.15);
+  border-radius: 16px;
+  padding: 10px;
+  text-align: center;
+  background: rgba(255,255,255,0.05);
+  cursor: pointer;
+  font-family: inherit;
+  color: #fff;
+}
+.explore-card .art-frame { margin-bottom: 6px; pointer-events: none; }
+.explore-card .name { font-size: 0.85rem; font-weight: 700; }
+.explore-card.correct { border-color: #2f9e44; background: rgba(47,158,68,0.15); }
+.explore-card.wrong { border-color: #e03131; background: rgba(224,49,49,0.15); }
+.explore-card:disabled { cursor: default; }
 
 /* ── Play / Explain shared ───────────────── */
 .game-card {
@@ -340,9 +390,11 @@ h2 { font-size: 1.3rem; font-weight: 800; margin-bottom: 10px; }
   <div class="content">
     <div class="round-label" id="invest-round"></div>
     <h2 id="invest-heading"></h2>
-    <p class="lead" id="invest-lead"></p>
-    <div class="clue-compare" id="invest-compare"></div>
-    <div id="invest-choices"></div>
+
+    <div id="invest-flipbook"></div>
+    <div id="invest-observe"></div>
+    <div id="invest-ask" style="display:none;"></div>
+    <div id="invest-explore" style="display:none;"></div>
     <div id="invest-feedback"></div>
     <button class="btn-primary" id="invest-next-btn" style="display:none;" onclick="nextInvestigate()">Next clue →</button>
   </div>
@@ -594,83 +646,112 @@ function submitDiscover() {
 // STAGE 2 — Investigate: become a life detective
 // ══════════════════════════════════════════════════════════
 
+// Each clue follows Show -> Observe -> Ask -> Explore -> Explain:
+//  - frames (optional): a tap-through mini sequence standing in for a short
+//    video/time-lapse, for anything where change-over-time is the actual
+//    thing being taught (see the ASSET_SRC note for why it's built this way
+//    rather than a real clip). The child taps through it herself before any
+//    question is asked, so she has always had the chance to observe before
+//    she's asked to reason about it.
+//  - observe (optional): a simple "what did you notice?" check — both
+//    options get warm acknowledgement, this is about noticing, not testing.
+//  - ask: one simple question, informed by what she just watched.
+//  - explore (optional): a small tap/compare task using the horse and tree
+//    as recurring, comparable examples.
+//  - explain: the short, accurate reveal sentence.
 const CLUES = [
   {
     key: 'movement',
     heading: '1. Does it move?',
-    lead: 'A horse runs from place to place. Look closely at a tree too.',
-    compare: [
-      { art: 'horse', label: 'Horse' },
-      { art: 'appleTree', label: 'Tree' },
+    frames: [
+      { emoji: '🌱', angle: -22, note: 'Day 1: the plant is facing away from the window.' },
+      { emoji: '🌿', angle: -6,  note: 'Day 3: it has started to lean a little.' },
+      { emoji: '🌻', angle: 20,  note: 'Day 6: now it is leaning right towards the sunny window!' },
     ],
-    question: 'Does a tree ever move at all?',
-    choices: [
-      { text: "No, trees never move — they're stuck in one place", correct: false },
-      { text: 'Yes — it moves very slowly, by growing and turning towards light', correct: true },
-    ],
-    reveal: "A horse moves by running. A tree moves too — just much more slowly, by growing and turning towards the light. Moving fast isn't the only way to be alive!",
+    sun: true,
+    observe: { q: 'What happened to the plant over the days?',
+      options: ['It turned towards the sunny window', 'It did nothing at all'] },
+    ask: { q: 'Does a tree ever move?',
+      choices: [
+        { text: "No, it can't move at all", correct: false },
+        { text: 'Yes — very slowly, by turning towards light and growing', correct: true },
+      ] },
+    explore: { q: 'Tap the one that moves FAST',
+      cards: [{ art: 'horse', label: 'Horse', correct: true }, { art: 'appleTree', label: 'Tree', correct: false }] },
+    explain: "A horse moves fast, running from place to place. A tree moves too — just much more slowly, by turning towards light and growing. Both are alive!",
   },
   {
     key: 'nutrition',
     heading: '2. Does it get food?',
-    lead: 'Animals eat food. How does a tree get its food?',
-    compare: [
-      { art: 'horse', label: 'Horse eats grass' },
-      { art: 'appleTree', label: 'Tree' },
+    frames: [
+      { emoji: '☀️', angle: 0, note: 'Sunlight shines on the leaves.' },
+      { emoji: '💧', angle: 0, note: 'Water travels up from the roots.' },
+      { emoji: '🍃', angle: 0, note: 'The leaf uses them to make its own food.' },
     ],
-    question: 'How does a tree get its food?',
-    choices: [
-      { text: 'It eats grass, like a horse does', correct: false },
-      { text: 'It makes its own food, using sunlight, water and air', correct: true },
-    ],
-    reveal: 'A horse eats food. A green tree makes its own food, using sunlight, water and air — it never needs to eat!',
+    observe: { q: 'What does the leaf use to make its food?',
+      options: ['Sunlight and water', 'Meat and bread'] },
+    ask: { q: 'How does a tree get its food?',
+      choices: [
+        { text: 'It eats, like a horse does', correct: false },
+        { text: 'It makes its own food, using sunlight and water', correct: true },
+      ] },
+    explore: { q: 'Tap the one that EATS food',
+      cards: [{ art: 'horse', label: 'Horse', correct: true }, { art: 'appleTree', label: 'Tree', correct: false }] },
+    explain: 'A horse eats food. A tree makes its own food using sunlight and water — it never needs to eat!',
   },
   {
     key: 'respiration',
     heading: '3. Does it breathe?',
-    lead: 'You breathe air in and out. What about a tree?',
-    compare: [
-      { art: 'horse', label: 'Horse' },
-      { art: 'appleTree', label: 'Tree' },
+    frames: [
+      { emoji: '🐴', angle: 0, note: 'A horse breathes air in and out.' },
+      { emoji: '🌿', angle: 0, note: 'A leaf takes in air too, very quietly.' },
     ],
-    question: 'Do plants breathe too, in their own way?',
-    choices: [
-      { text: "No, only animals breathe", correct: false },
-      { text: 'Yes — plants use their food to get energy too, in their own quiet way', correct: true },
-    ],
-    reveal: "Animals breathe air in and out. Plants release energy from their food in their own way too — it isn't exactly the same as our breathing, but it's part of being alive.",
+    // Kept deliberately light-touch, per the chapter spec: respiration is
+    // not simply "breathing", and this age group doesn't need that nuance
+    // spelled out — just that plants are included too.
+    ask: { q: 'Do plants need air too, just like you do?',
+      choices: [
+        { text: 'No, only animals need air', correct: false },
+        { text: 'Yes, plants need air too', correct: true },
+      ] },
+    explain: 'You breathe air in and out. Plants use air too, in their own quiet way, to get energy from their food.',
   },
   {
     key: 'growth',
     heading: '4. Does it grow?',
-    lead: 'Look at the horse and the little foal.',
-    compare: [
-      { art: 'horseFoal', label: 'Horse and foal' },
-    ],
-    question: 'Which one will grow bigger?',
-    choices: [
-      { text: 'The foal — it will grow into an adult horse', correct: true },
-      { text: 'Neither — they stay the same size forever', correct: false },
-    ],
-    reveal: 'A foal grows into a horse. A tiny seed grows into a huge tree. Growing is one of the surest signs of being alive.',
+    observe: { q: "What's different about the horse and the foal?",
+      art: 'horseFoal',
+      options: ['One is much smaller', 'They are exactly the same'] },
+    ask: { q: 'Which one will grow bigger?',
+      choices: [
+        { text: 'The foal — he will grow into an adult horse', correct: true },
+        { text: 'Neither — they stay this size forever', correct: false },
+      ] },
+    growTap: true,
+    explain: 'A foal grows into a horse. A tiny seed grows into a huge tree. Growing is one of the surest signs of being alive.',
   },
   {
     key: 'reproduction',
     heading: '5. Does it make young?',
-    lead: 'Horses have foals. What do trees make?',
-    compare: [
-      { art: 'appleSeed', label: 'Apple and seed' },
+    frames: [
+      { emoji: '🌰', angle: 0, note: 'A seed looks like this — still and quiet.' },
+      { emoji: '🌱', angle: 0, note: 'After some days, a tiny root and shoot appear.' },
+      { emoji: '🌳', angle: 0, note: 'After more time, it grows into a brand new tree.' },
     ],
-    question: 'What can grow from this seed?',
-    choices: [
-      { text: 'A brand new apple tree', correct: true },
-      { text: 'Nothing — a seed just sits there forever', correct: false },
-    ],
-    reveal: 'Horses have foals. Trees make seeds, and new trees grow from those seeds. Not every single living thing makes young itself, but living things as a group always can.',
+    observe: { q: 'What happens to the seed over time?',
+      options: ['It grows into a new tree', 'It always stays exactly the same'] },
+    ask: { q: 'What can grow from this seed?',
+      choices: [
+        { text: 'A brand new apple tree', correct: true },
+        { text: 'Nothing, ever', correct: false },
+      ] },
+    explore: { q: 'Horses have foals. What do trees make?',
+      cards: [{ art: 'horseFoal', label: 'Foals', correct: false }, { art: 'appleSeed', label: 'Seeds', correct: true }] },
+    explain: 'Horses have foals. Trees make seeds, and new trees grow from those seeds. Living things make more of their own kind.',
   },
 ];
 
-let investigateStarted = false, clueAt = 0, clueAttempted = false;
+let investigateStarted = false, clueAt = 0, clueSubstep = 0, clueFrameAt = 0;
 
 function startInvestigate() {
   investigateStarted = true;
@@ -680,39 +761,138 @@ function startInvestigate() {
 }
 
 function renderClue() {
-  clueAttempted = false;
+  clueSubstep = 0;
+  clueFrameAt = 0;
   const c = CLUES[clueAt];
   document.getElementById('invest-round').textContent = (clueAt + 1) + ' / ' + CLUES.length;
   document.getElementById('invest-heading').textContent = c.heading;
-  document.getElementById('invest-lead').textContent = c.lead;
-  document.getElementById('invest-compare').innerHTML = c.compare.map(x => `
-    <div class="clue-item"><div class="art-frame">${art(x.art, x.label)}</div><div class="name">${x.label}</div></div>
-  `).join('');
-
-  const choicesEl = document.getElementById('invest-choices');
-  choicesEl.innerHTML = '<p style="font-weight:700; margin-bottom:10px;">' + c.question + '</p>' +
-    c.choices.map((ch, i) => `<button class="choice-btn" onclick="answerClue(${i}, this)">${ch.text}</button>`).join('');
-
   document.getElementById('invest-feedback').innerHTML = '';
   document.getElementById('invest-next-btn').style.display = 'none';
+  document.getElementById('invest-ask').style.display = 'none';
+  document.getElementById('invest-ask').innerHTML = '';
+  document.getElementById('invest-explore').style.display = 'none';
+  document.getElementById('invest-explore').innerHTML = '';
+  renderFlipbook(c);
+  renderObserve(c);
+}
+
+// ── "Show" — tap-through flipbook standing in for a short video ──
+function renderFlipbook(c) {
+  const box = document.getElementById('invest-flipbook');
+  if (!c.frames) { box.innerHTML = ''; return; }
+  const f = c.frames[clueFrameAt];
+  const isLast = clueFrameAt === c.frames.length - 1;
+  box.innerHTML = `
+    <div class="flipbook">
+      <div class="flipbook-stage">
+        ${c.sun ? '<span style="position:absolute; right:6px; top:6px; font-size:1.6rem;">☀️</span>' : ''}
+        <span class="flipbook-emoji" style="display:inline-block; transform: rotate(${f.angle || 0}deg);">${f.emoji}</span>
+      </div>
+      <div class="flipbook-note">${f.note}</div>
+      <div class="flipbook-dots">${c.frames.map((_, i) => `<span class="flipbook-dot${i === clueFrameAt ? ' on' : ''}"></span>`).join('')}</div>
+      <button class="flipbook-btn" onclick="${isLast ? 'replayFlipbook()' : 'advanceFlipbook()'}">${isLast ? '↻ Watch again' : 'Next ▶'}</button>
+    </div>`;
+}
+
+function advanceFlipbook() {
+  const c = CLUES[clueAt];
+  clueFrameAt = Math.min(clueFrameAt + 1, c.frames.length - 1);
+  renderFlipbook(c);
+}
+
+function replayFlipbook() {
+  clueFrameAt = 0;
+  renderFlipbook(CLUES[clueAt]);
+}
+
+// ── "Observe" — a no-wrong-answer noticing check ──
+function renderObserve(c) {
+  const box = document.getElementById('invest-observe');
+  if (!c.observe) { box.innerHTML = ''; box.style.display = 'none'; goToAsk(c); return; }
+  box.style.display = '';
+  const artHtml = c.observe.art ? `<div class="art-frame" style="max-width:220px; margin:0 auto 10px;">${art(c.observe.art, c.heading)}</div>` : '';
+  box.innerHTML = artHtml +
+    '<p style="font-weight:700; margin-bottom:10px;">' + c.observe.q + '</p>' +
+    c.observe.options.map((opt, i) => `<button class="choice-btn" onclick="chooseObserve(${i}, this)">${opt}</button>`).join('');
+}
+
+function chooseObserve(i, btn) {
+  document.querySelectorAll('#invest-observe .choice-btn').forEach(b => b.disabled = true);
+  btn.classList.add('selected');
+  setTimeout(() => goToAsk(CLUES[clueAt]), 500);
+}
+
+// ── "Ask" — the one simple question ──
+function goToAsk(c) {
+  clueSubstep = 1;
+  document.getElementById('invest-ask').style.display = '';
+  const box = document.getElementById('invest-ask');
+  box.innerHTML = '<p style="font-weight:700; margin-bottom:10px;">' + c.ask.q + '</p>' +
+    c.ask.choices.map((ch, i) => `<button class="choice-btn" onclick="answerClue(${i}, this)">${ch.text}</button>`).join('');
 }
 
 function answerClue(i, btn) {
-  if (clueAttempted) return;
-  clueAttempted = true;
   const c = CLUES[clueAt];
-  const correct = c.choices[i].correct;
+  if (btn.disabled) return;
+  const correct = c.ask.choices[i].correct;
 
-  document.querySelectorAll('#invest-choices .choice-btn').forEach((b, idx) => {
+  document.querySelectorAll('#invest-ask .choice-btn').forEach((b, idx) => {
     b.disabled = true;
     if (idx === i) b.classList.add(correct ? 'correct' : 'wrong');
-    if (c.choices[idx].correct) b.classList.add('correct');
+    if (c.ask.choices[idx].correct) b.classList.add('correct');
   });
 
-  document.getElementById('invest-feedback').innerHTML =
-    '<div class="feedback-box ' + (correct ? 'ok' : 'info') + '">' + c.reveal + '</div>';
-
   evidence.investigate[c.key] = correct ? 'independent' : 'prompted';
+  setTimeout(() => goToExplore(c), 700);
+}
+
+// ── "Explore" — a small tap/compare task, then "Explain" ──
+function goToExplore(c) {
+  clueSubstep = 2;
+  const box = document.getElementById('invest-explore');
+  box.style.display = '';
+
+  if (c.growTap) {
+    box.innerHTML = `
+      <p style="font-weight:700; margin-bottom:10px; text-align:center;">Tap the foal to see him grow!</p>
+      <div class="art-frame" id="grow-frame" style="max-width:220px; margin:0 auto; cursor:pointer;" onclick="growFoal()">${art('horseFoal', 'Horse and foal')}</div>`;
+    return;
+  }
+
+  if (c.explore) {
+    box.innerHTML = '<p style="font-weight:700; margin-bottom:10px;">' + c.explore.q + '</p>' +
+      '<div class="explore-cards">' + c.explore.cards.map((card, i) => `
+        <button class="explore-card" onclick="chooseExplore(${i}, this)">
+          <div class="art-frame">${art(card.art, card.label)}</div>
+          <div class="name">${card.label}</div>
+        </button>`).join('') + '</div>';
+    return;
+  }
+
+  showExplain(c);
+}
+
+function growFoal() {
+  const frame = document.getElementById('grow-frame');
+  frame.style.transition = 'transform 1.1s ease';
+  frame.style.transform = 'scale(1.35)';
+  frame.onclick = null;
+  setTimeout(() => showExplain(CLUES[clueAt]), 1200);
+}
+
+function chooseExplore(i, btn) {
+  const c = CLUES[clueAt];
+  const correct = c.explore.cards[i].correct;
+  document.querySelectorAll('#invest-explore .explore-card').forEach((b, idx) => {
+    b.disabled = true;
+    if (idx === i) b.classList.add(correct ? 'correct' : 'wrong');
+    if (c.explore.cards[idx].correct) b.classList.add('correct');
+  });
+  setTimeout(() => showExplain(c), 700);
+}
+
+function showExplain(c) {
+  document.getElementById('invest-feedback').innerHTML = '<div class="feedback-box ok">' + c.explain + '</div>';
   document.getElementById('invest-next-btn').style.display = '';
 }
 
@@ -752,7 +932,7 @@ const SORT_ITEMS = [
     reasonWrong: 'It has lots of branches.' },
   { name: 'Mushroom', art: null, living: true,
     hint: "It isn't a plant or an animal — but does it still grow?",
-    reasonCorrect: "It's a fungus, and it still grows and makes more mushrooms, so it's alive.",
+    reasonCorrect: "It doesn't look like a plant or an animal, but it still grows — so it's alive.",
     reasonWrong: 'It grows in the forest.' },
   { name: 'Bird', art: null, living: true,
     hint: 'Think about the five clues — eating, breathing, growing, making young.',
