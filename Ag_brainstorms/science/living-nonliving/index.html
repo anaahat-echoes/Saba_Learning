@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Living or non-living?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+/* VOICE: warm, playful classroom, big and simple for a 6-year-old
+   IDEA: a sunny classroom science poster with a "life detector"
+   PICTURE: the detector itself, pick an object, ticks light up
+   COLOUR and TYPE: sunshine yellow ground, leaf green, sky blue, tomato accent; Fredoka + Nunito
+   LAYOUT: title band, detector, five life-sign cards, sorting game, tips */
+:root{color-scheme:light dark;--bg:light-dark(#fff7d6,#1d2a1f);--card:light-dark(#ffffff,#26372a);--ink:light-dark(#1f2a1c,#f3f6ea);--soft:light-dark(#55604f,#c3ccb8);--leaf:light-dark(#2f8f3a,#7fd38a);--leafbg:light-dark(#dff3d6,#1f4a27);--sky:light-dark(#1f6fb8,#8cc4f5);--skybg:light-dark(#dcecfb,#1d3a57);--tom:light-dark(#d2402a,#ff8a74);--tombg:light-dark(#fde1da,#5a221a);--line:light-dark(#eadfb4,#3a4d3d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.1;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,4vw,38px);margin-bottom:8px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+.lead{color:var(--soft);margin:0 0 22px;max-width:62ch}
+button{font:inherit;cursor:pointer;min-height:48px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--leaf);color:#fff}
+.hero h1{font-size:clamp(38px,6vw,58px);color:#fff}
+.hero p{font-size:21px;margin:12px 0 0;max-width:56ch;color:#f1fbe9}
+.rule{display:inline-block;margin-top:18px;background:#fff;color:#1f4a27;font-family:Fredoka,sans-serif;font-weight:500;font-size:22px;padding:10px 18px;border-radius:14px}
+</style>
+<header class="band hero"><div class="wrap">
+<h1>Living or non-living?</h1>
+<p>Plants, animals and people are alive. A chair is not. Let's find out how we can tell!</p>
+<div class="rule"><i class="ti ti-bulb" aria-hidden="true"></i> Living things grow, eat, and make babies.</div>
+</div></header>
+
+<style>
+.det{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px;align-items:start}
+.picks{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pick{display:flex;flex-direction:column;align-items:center;gap:6px;padding:18px 10px;font-family:Fredoka,sans-serif;font-size:22px;font-weight:500}
+.pick i{font-size:52px;color:var(--sky)}
+.pick.on{border-color:var(--sky);background:var(--skybg)}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:20px;overflow:hidden}
+.row{display:grid;grid-template-columns:40px minmax(0,1fr) 40px;gap:10px;align-items:center;padding:10px 16px;border-bottom:2px solid var(--line)}
+.row:last-child{border-bottom:0}
+.L{font-family:Fredoka,sans-serif;font-size:32px;font-weight:600;color:var(--sky)}
+.row .ic{font-size:32px;color:var(--sky)}
+.row b{display:block;font-size:20px}.row small{font-size:16px;color:var(--soft)}
+.mark{font-size:30px;text-align:center}
+.yes{color:var(--leaf)}.no{color:var(--tom)}
+.verdict{margin-top:14px;padding:16px;border-radius:18px;text-align:center;font-family:Fredoka,sans-serif;font-size:30px;font-weight:600;background:var(--card);border:2px solid var(--line)}
+.verdict.alive{background:var(--leafbg);border-color:var(--leaf);color:var(--leaf)}
+.verdict.dead{background:var(--tombg);border-color:var(--tom);color:var(--tom)}
+.empty{padding:40px 20px;text-align:center;color:var(--soft);font-size:20px}
+@media(max-width:720px){.det{grid-template-columns:1fr}.picks{grid-template-columns:repeat(4,minmax(0,1fr))}.pick{font-size:17px;padding:12px 4px}.pick i{font-size:38px}}
+</style>
+<section class="band"><div class="wrap">
+<h2>The life detector</h2>
+<p class="lead">Tap an object. Go down the list together and ask: "Can it do this?"</p>
+<div class="det">
+<div>
+<div class="picks" id="picks">
+<button class="pick" data-k="chair"><i class="ti ti-armchair" aria-hidden="true"></i>Chair</button>
+<button class="pick" data-k="plant"><i class="ti ti-plant-2" aria-hidden="true"></i>Plant</button>
+<button class="pick" data-k="dog"><i class="ti ti-dog" aria-hidden="true"></i>Dog</button>
+<button class="pick" data-k="kid"><i class="ti ti-mood-kid" aria-hidden="true"></i>Child</button>
+</div>
+<div class="verdict" id="verdict">Pick something to test</div>
+</div>
+<div class="panel" id="list"><div class="empty">Tap an object to start</div></div>
+</div>
+</div></section>
+
+<style>
+.alt{background:var(--card);border-block:2px solid var(--line)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.card{background:var(--bg);border-radius:18px;padding:16px 18px;border:2px solid var(--line)}
+.card .top{display:flex;align-items:center;gap:12px}
+.card .big{font-family:Fredoka,sans-serif;font-size:48px;font-weight:600;color:var(--sky);line-height:1}
+.card .top i{font-size:44px;color:var(--leaf)}
+.card h3{font-size:22px;margin:8px 0 2px}
+.card .gw{font-size:15px;color:var(--soft)}
+.card p{margin:6px 0 0;font-size:18px}
+</style>
+<section class="band alt"><div class="wrap">
+<h2>Five things living things do</h2>
+<p class="lead">Act them out: run, pretend to eat, take a big breath, stretch up tall!</p>
+<div class="cards" id="cards"></div>
+</div></section>
+
+<style>
+.game{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:24px;text-align:center}
+.thing{display:flex;flex-direction:column;align-items:center;gap:6px;font-family:Fredoka,sans-serif;font-size:34px;font-weight:600;margin:6px 0 18px}
+.thing i{font-size:90px;color:var(--sky)}
+.btns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.btns button{font-family:Fredoka,sans-serif;font-size:22px;font-weight:500;padding:10px 24px}
+.btns .lv{border-color:var(--leaf);color:var(--leaf)}
+.btns .nl{border-color:var(--tom);color:var(--tom)}
+.fb{min-height:62px;margin-top:16px;font-size:20px}
+.score{font-family:Fredoka,sans-serif;font-size:20px;color:var(--soft);margin-top:6px}
+</style>
+<section class="band"><div class="wrap">
+<h2>Sorting game</h2>
+<p class="lead">Is it living or non-living? Tap your answer.</p>
+<div class="game">
+<div class="thing" id="thing"></div>
+<div class="btns">
+<button class="lv" id="bl"><i class="ti ti-heart" aria-hidden="true"></i> Living</button>
+<button class="nl" id="bn"><i class="ti ti-cube" aria-hidden="true"></i> Non-living</button>
+</div>
+<div class="fb" id="fb"></div>
+<div class="btns"><button id="next">Next one <i class="ti ti-arrow-right" aria-hidden="true"></i></button></div>
+<div class="score" id="score">Score: 0 of 0</div>
+</div>
+</div></section>
+
+<style>
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.tip{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px 18px}
+.tip h3{font-size:21px;display:flex;gap:8px;align-items:center}
+.tip h3 i{color:var(--tom)}
+.tip p{margin:6px 0 0;font-size:18px}
+</style>
+<section class="band alt"><div class="wrap">
+<h2>Notes for the teacher</h2>
+<p class="lead">Quick ideas to make the lesson stick.</p>
+<div class="tips">
+<div class="tip"><h3><i class="ti ti-armchair" aria-hidden="true"></i>Start with the chair</h3><p>Ask "Does the chair eat? Will it be bigger next year?" Kids love shouting "Nooo!"</p></div>
+<div class="tip"><h3><i class="ti ti-sun" aria-hidden="true"></i>The plant puzzle</h3><p>Many kids think plants aren't alive because they don't walk. Show a plant leaning toward a window: it moves, just very slowly.</p></div>
+<div class="tip"><h3><i class="ti ti-flame" aria-hidden="true"></i>Tricky ones</h3><p>Fire, cars and robots move, but they don't grow or have babies. Keep the simple rule: living things grow and make babies.</p></div>
+<div class="tip"><h3><i class="ti ti-arrows-up-down" aria-hidden="true"></i>Stand up, sit down</h3><p>Call out things around the room. Stand up for living, sit down for non-living.</p></div>
+</div>
+</div></section>
+
+<script>
+{
+const L=[["","ti-run","It moves","","A dog runs. A flower turns to the sun."],
+["","ti-apple","It eats","","You eat lunch. Plants drink water."],
+["","ti-wind","It breathes","","You breathe air in and out."],
+["","ti-trending-up","It grows","","You were a baby. Now you are big!"],
+["","ti-baby-carriage","It has babies","","Cats have kittens. Plants make seeds."]];
+const notes={chair:["Only if you push it","Can't eat","No air","Never gets bigger","No baby chairs"],
+plant:["Turns to the sun","Drinks water","Breathes with its leaves","Seed to big plant","Makes seeds"],
+dog:["Runs and jumps","Eats dog food","Breathes air","Puppy to big dog","Has puppies"],
+kid:["Runs and jumps","Eats and drinks","Breathes air","Gets taller","Grown-ups have babies"]};
+const list=document.getElementById('list'),ver=document.getElementById('verdict');
+document.getElementById('picks').addEventListener('click',e=>{const b=e.target.closest('.pick');if(!b)return;const k=b.dataset.k,alive=k!=='chair';
+document.querySelectorAll('.pick').forEach(x=>x.classList.toggle('on',x===b));
+list.innerHTML=L.map((l,i)=>`<div class="row"><i class="ti ${l[1]} ic" aria-hidden="true"></i><div><b>${l[2]}</b><small>${notes[k][i]}</small></div><i class="ti ${alive?'ti-check yes':'ti-x no'} mark" aria-label="${alive?'yes':'no'}"></i></div>`).join('');
+ver.className='verdict '+(alive?'alive':'dead');ver.textContent=alive?'Living!':'Non-living';});
+document.getElementById('cards').innerHTML=L.map(l=>`<div class="card"><div class="top"><i class="ti ${l[1]}" aria-hidden="true"></i></div><h3>${l[2]}</h3><p>${l[4]}</p></div>`).join('');
+const T=[["Rock","ti-diamond",0,"A rock never grows or eats."],["Cat","ti-cat",1,"A cat eats, breathes and has kittens."],["Teddy bear","ti-horse-toy",0,"A teddy looks like an animal, but it can't eat or grow."],["Tree","ti-tree",1,"A tree grows from a seed and drinks water."],["Ball","ti-ball-football",0,"A ball only moves when you kick it."],["Fish","ti-fish",1,"A fish swims, eats and breathes in water."],["Car","ti-car",0,"A car moves, but it can't grow or have baby cars."],["Bird","ti-feather",1,"A bird eats, flies and lays eggs."],["Flower","ti-flower",1,"A flower grows and makes seeds."],["Book","ti-book",0,"A book doesn't eat, breathe or grow."],["Butterfly","ti-butterfly",1,"A butterfly eats, flies and lays eggs."],["Pencil","ti-pencil",0,"A pencil gets smaller, not bigger!"]];
+let order=T.map((_,i)=>i).sort(()=>Math.random()-.5),at=0,right=0,done=0,answered=false;
+const th=document.getElementById('thing'),fb=document.getElementById('fb'),sc=document.getElementById('score');
+function show(){const t=T[order[at]];th.innerHTML=`<i class="ti ${t[1]}" aria-hidden="true"></i>${t[0]}`;fb.textContent='';answered=false;}
+function ans(v){if(answered)return;answered=true;done++;const t=T[order[at]],ok=v===t[2];if(ok)right++;
+fb.innerHTML=`<span class="${ok?'yes':'no'}" style="font-family:Fredoka,sans-serif;font-weight:600;font-size:24px">${ok?'Yes, well done!':'Not quite.'}</span><br>${t[3]}`;sc.textContent=`Score: ${right} of ${done}`;}
+document.getElementById('bl').onclick=()=>ans(1);document.getElementById('bn').onclick=()=>ans(0);
+document.getElementById('next').onclick=()=>{at=(at+1)%T.length;if(at===0)order.sort(()=>Math.random()-.5);show();};
+show();
+}
+</script>
+</body>
+</html>
