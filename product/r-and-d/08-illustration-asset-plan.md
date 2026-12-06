@@ -52,13 +52,16 @@ per-use approval given its cost, and the image quota above suggests the same
 credit pool is already under pressure.
 
 Instead, the Investigate stage (now "The Secret Life of Plants", a five-question
-plant-focused discovery) uses a hand-built tap-through "flipbook" — 2–3 emoji
-frames with a caption, advanced by the child tapping "Next ▶" at her own pace —
-for questions 1–3 (see `PLANT_QUESTIONS[].show.frames` in the lesson's script).
-This is a genuine small animation the child drives herself, not a static picture
-standing in for motion. Question 4 ("Do plants move?") uses the owner-supplied
-plant movement video (https://youtu.be/yTzSIXUU_ds) directly. If real video/
-time-lapse footage becomes available for questions 1–3 later (licensed stock
+plant-focused discovery) opens with the owner-supplied plant movement video
+(https://youtu.be/yTzSIXUU_ds) as its own standalone "watch" screen, before any
+question is asked — she watches it once, up front, and the questions that follow
+draw on what she noticed in it (question 4, "Do plants move?", explicitly refers
+back to it). Questions 1–3 each use a hand-built tap-through "flipbook" — 2–3
+emoji frames with a caption, advanced by the child tapping "Next ▶" at her own
+pace (see `PLANT_QUESTIONS[].show.frames` in the lesson's script). This is a
+genuine small animation the child drives herself, not a static picture standing
+in for motion. If real video/time-lapse footage becomes available for questions
+1–3 later (licensed stock
 footage is probably the better source for authentic nature time-lapses, rather
 than AI generation), it should replace that question's flipbook, not supplement
 it.

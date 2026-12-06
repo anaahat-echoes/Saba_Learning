@@ -394,7 +394,20 @@ h2 { font-size: 1.3rem; font-weight: 800; margin-bottom: 10px; }
   </div>
   <div class="stage-label">2 · Investigate — The Secret Life of Plants</div>
   <div class="content">
-    <div id="invest-question">
+    <div id="invest-watch">
+      <h2>Watch: a plant's secret life</h2>
+      <p class="lead">Watch closely — you'll need what you notice for the questions next.</p>
+      <div class="video-embed-wrap">
+        <div class="video-embed">
+          <iframe src="https://www.youtube-nocookie.com/embed/yTzSIXUU_ds" title="A plant's secret life"
+            frameborder="0" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen loading="lazy"></iframe>
+        </div>
+      </div>
+      <button class="btn-primary" onclick="beginQuestions()">Let's investigate! →</button>
+    </div>
+
+    <div id="invest-question" style="display:none;">
       <div class="round-label" id="invest-round"></div>
       <h2 id="invest-heading"></h2>
 
@@ -730,13 +743,17 @@ const PLANT_QUESTIONS = [
   },
   {
     heading: '4. Do plants move?',
-    show: { video: { id: 'yTzSIXUU_ds', title: 'Watch the plant' } },
+    show: { frames: [
+      { emoji: '🌱', note: 'Day 1: facing away from the window.' },
+      { emoji: '🌿', note: 'Day 3: starting to lean a little.' },
+      { emoji: '🌻', note: 'Day 6: leaning right towards the sunny window!' },
+    ] },
     ask: { q: "Does a plant move, even though it can't walk?",
       choices: [
         { text: 'Yes — it moves slowly, towards the light', correct: true },
         { text: 'No, it never moves at all', correct: false },
       ],
-      hint: 'Watch the video again — did anything change?' },
+      hint: 'Think back to the video — did anything about the plant change?' },
     explain: 'Yes! Plants move very slowly — like growing towards the sunlight.',
   },
   {
@@ -754,13 +771,24 @@ const PLANT_QUESTIONS = [
 
 let investigateStarted = false, clueAt = 0, questionAnswered = false;
 
+let investigateWatchDone = false;
+
 function startInvestigate() {
   investigateStarted = true;
+  investigateWatchDone = false;
   clueAt = 0;
   evidence.investigate = {};
-  document.getElementById('invest-question').style.display = '';
+  document.getElementById('invest-watch').style.display = '';
+  document.getElementById('invest-question').style.display = 'none';
   document.getElementById('invest-transition').style.display = 'none';
+}
+
+function beginQuestions() {
+  investigateWatchDone = true;
+  document.getElementById('invest-watch').style.display = 'none';
+  document.getElementById('invest-question').style.display = '';
   renderQuestion();
+  saveResumeState();
 }
 
 function renderQuestion() {
@@ -1153,6 +1181,7 @@ function finishLesson() {
 
 function restartLesson() {
   investigateStarted = false;
+  investigateWatchDone = false;
   sortStarted = false;
   explainStarted = false;
   document.getElementById('explain-complete').style.display = 'none';
@@ -1187,6 +1216,7 @@ function saveResumeState() {
   try {
     localStorage.setItem(RESUME_KEY, JSON.stringify({
       stage: currentStage,
+      watchDone: investigateWatchDone,
       clueAt, sortAt, explainAt,
       sortOrder, explainOrder,
       evidence,
@@ -1209,6 +1239,7 @@ function restoreResumeState() {
   discoverRevealed = true;
 
   investigateStarted = true;
+  investigateWatchDone = !!saved.watchDone;
   clueAt = Math.min(saved.clueAt || 0, PLANT_QUESTIONS.length);
 
   if (saved.stage === 'play' || saved.stage === 'explain') {
@@ -1228,11 +1259,17 @@ function restoreResumeState() {
   showScreen('screen-' + saved.stage);
 
   if (saved.stage === 'investigate') {
-    document.getElementById('invest-question').style.display = '';
     document.getElementById('invest-transition').style.display = 'none';
-    if (clueAt >= PLANT_QUESTIONS.length) {
+    if (!investigateWatchDone) {
+      document.getElementById('invest-watch').style.display = '';
+      document.getElementById('invest-question').style.display = 'none';
+    } else if (clueAt >= PLANT_QUESTIONS.length) {
+      document.getElementById('invest-watch').style.display = 'none';
+      document.getElementById('invest-question').style.display = 'none';
       showInvestigateTransition();
     } else {
+      document.getElementById('invest-watch').style.display = 'none';
+      document.getElementById('invest-question').style.display = '';
       renderQuestion();
     }
   } else if (saved.stage === 'play') {
