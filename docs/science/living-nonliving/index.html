@@ -400,15 +400,32 @@ h2 { font-size: 1.3rem; font-weight: 800; margin-bottom: 10px; }
   </div>
   <div class="stage-label">2 · Investigate</div>
   <div class="content">
-    <div class="round-label" id="invest-round"></div>
-    <h2 id="invest-heading"></h2>
 
-    <div id="invest-flipbook"></div>
-    <div id="invest-observe"></div>
-    <div id="invest-ask" style="display:none;"></div>
-    <div id="invest-explore" style="display:none;"></div>
-    <div id="invest-feedback"></div>
-    <button class="btn-primary" id="invest-next-btn" style="display:none;" onclick="nextInvestigate()">Next clue →</button>
+    <div id="invest-intro">
+      <h2>Watch: how a seed becomes a plant</h2>
+      <p class="lead">Before we investigate, let's watch something grow and change.</p>
+      <div class="video-embed-wrap">
+        <div class="video-embed">
+          <iframe src="https://www.youtube-nocookie.com/embed/yTzSIXUU_ds" title="How a seed grows into a plant"
+            frameborder="0" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen loading="lazy"></iframe>
+        </div>
+      </div>
+      <div id="invest-intro-observe"></div>
+      <button class="btn-primary" id="invest-intro-next-btn" style="display:none;" onclick="beginClues()">Let's investigate! →</button>
+    </div>
+
+    <div id="invest-clue-body" style="display:none;">
+      <div class="round-label" id="invest-round"></div>
+      <h2 id="invest-heading"></h2>
+
+      <div id="invest-flipbook"></div>
+      <div id="invest-observe"></div>
+      <div id="invest-ask" style="display:none;"></div>
+      <div id="invest-explore" style="display:none;"></div>
+      <div id="invest-feedback"></div>
+      <button class="btn-primary" id="invest-next-btn" style="display:none;" onclick="nextInvestigate()">Next clue →</button>
+    </div>
   </div>
 </div>
 
@@ -745,10 +762,7 @@ const CLUES = [
   {
     key: 'reproduction',
     heading: '5. Does it make young?',
-    video: { id: 'yTzSIXUU_ds', title: 'How a seed grows into a plant' },
-    observe: { q: 'What happened to the seed in the video?',
-      options: ['It grows into a new tree', 'It always stays exactly the same'] },
-    ask: { q: 'What can grow from this seed?',
+    ask: { q: 'Remember the video — what can grow from a seed?',
       choices: [
         { text: 'A brand new apple tree', correct: true },
         { text: 'Nothing, ever', correct: false },
@@ -761,10 +775,32 @@ const CLUES = [
 
 let investigateStarted = false, clueAt = 0, clueSubstep = 0, clueFrameAt = 0;
 
+const INTRO_OBSERVE = {
+  q: 'What did you notice happening to the seed?',
+  options: ['It grew into a plant', 'Nothing happened'],
+};
+
 function startInvestigate() {
   investigateStarted = true;
   clueAt = 0;
   evidence.investigate = {};
+  document.getElementById('invest-intro').style.display = '';
+  document.getElementById('invest-clue-body').style.display = 'none';
+  document.getElementById('invest-intro-next-btn').style.display = 'none';
+  document.getElementById('invest-intro-observe').innerHTML =
+    '<p style="font-weight:700; margin: 14px 0 10px;">' + INTRO_OBSERVE.q + '</p>' +
+    INTRO_OBSERVE.options.map((opt, i) => `<button class="choice-btn" onclick="chooseIntroObserve(${i}, this)">${opt}</button>`).join('');
+}
+
+function chooseIntroObserve(i, btn) {
+  document.querySelectorAll('#invest-intro-observe .choice-btn').forEach(b => b.disabled = true);
+  btn.classList.add('selected');
+  document.getElementById('invest-intro-next-btn').style.display = '';
+}
+
+function beginClues() {
+  document.getElementById('invest-intro').style.display = 'none';
+  document.getElementById('invest-clue-body').style.display = '';
   renderClue();
 }
 
