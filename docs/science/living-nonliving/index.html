@@ -66,6 +66,9 @@ button:focus-visible, a:focus-visible { outline: 3px solid #4dabf7; outline-offs
   height: 8px;
   border-radius: 4px;
   background: rgba(255,255,255,0.1);
+  border: none;
+  padding: 0;
+  cursor: pointer;
 }
 .stage-dot.done { background: #2f9e44; }
 .stage-dot.current { background: #74c69d; }
@@ -375,7 +378,7 @@ h2 { font-size: 1.3rem; font-weight: 800; margin-bottom: 10px; }
     <span class="page-title">🌱 Living or Non-living?</span>
   </div>
   <div class="stage-progress">
-    <div class="stage-dot current"></div><div class="stage-dot"></div><div class="stage-dot"></div><div class="stage-dot"></div>
+    <button type="button" class="stage-dot current" onclick="jumpToStage('discover')" aria-label="Go to Discover"></button><button type="button" class="stage-dot" onclick="jumpToStage('investigate')" aria-label="Go to Investigate"></button><button type="button" class="stage-dot" onclick="jumpToStage('play')" aria-label="Go to Play"></button><button type="button" class="stage-dot" onclick="jumpToStage('explain')" aria-label="Go to Explain"></button>
   </div>
   <div class="stage-label">1 · Discover</div>
   <div class="content">
@@ -396,7 +399,7 @@ h2 { font-size: 1.3rem; font-weight: 800; margin-bottom: 10px; }
     <span class="page-title">🌱 Living or Non-living?</span>
   </div>
   <div class="stage-progress">
-    <div class="stage-dot done"></div><div class="stage-dot current"></div><div class="stage-dot"></div><div class="stage-dot"></div>
+    <button type="button" class="stage-dot done" onclick="jumpToStage('discover')" aria-label="Go to Discover"></button><button type="button" class="stage-dot current" onclick="jumpToStage('investigate')" aria-label="Go to Investigate"></button><button type="button" class="stage-dot" onclick="jumpToStage('play')" aria-label="Go to Play"></button><button type="button" class="stage-dot" onclick="jumpToStage('explain')" aria-label="Go to Explain"></button>
   </div>
   <div class="stage-label">2 · Investigate</div>
   <div class="content">
@@ -438,7 +441,7 @@ h2 { font-size: 1.3rem; font-weight: 800; margin-bottom: 10px; }
     <span class="page-title">🌱 Living or Non-living?</span>
   </div>
   <div class="stage-progress">
-    <div class="stage-dot done"></div><div class="stage-dot done"></div><div class="stage-dot current"></div><div class="stage-dot"></div>
+    <button type="button" class="stage-dot done" onclick="jumpToStage('discover')" aria-label="Go to Discover"></button><button type="button" class="stage-dot done" onclick="jumpToStage('investigate')" aria-label="Go to Investigate"></button><button type="button" class="stage-dot current" onclick="jumpToStage('play')" aria-label="Go to Play"></button><button type="button" class="stage-dot" onclick="jumpToStage('explain')" aria-label="Go to Explain"></button>
   </div>
   <div class="stage-label">3 · Play</div>
   <div class="content">
@@ -468,7 +471,7 @@ h2 { font-size: 1.3rem; font-weight: 800; margin-bottom: 10px; }
     <span class="page-title">🌱 Living or Non-living?</span>
   </div>
   <div class="stage-progress">
-    <div class="stage-dot done"></div><div class="stage-dot done"></div><div class="stage-dot done"></div><div class="stage-dot current"></div>
+    <button type="button" class="stage-dot done" onclick="jumpToStage('discover')" aria-label="Go to Discover"></button><button type="button" class="stage-dot done" onclick="jumpToStage('investigate')" aria-label="Go to Investigate"></button><button type="button" class="stage-dot done" onclick="jumpToStage('play')" aria-label="Go to Play"></button><button type="button" class="stage-dot current" onclick="jumpToStage('explain')" aria-label="Go to Explain"></button>
   </div>
   <div class="stage-label">4 · Explain</div>
   <div class="content">
@@ -588,11 +591,24 @@ function showScreen(id) {
   window.scrollTo(0, 0);
 }
 
+let currentStage = 'discover';
+
 function goToStage(stage) {
+  currentStage = stage;
   showScreen('screen-' + stage);
   if (stage === 'investigate' && !investigateStarted) startInvestigate();
   if (stage === 'play' && !sortStarted) startSortGame();
   if (stage === 'explain' && !explainStarted) startExplain();
+  saveResumeState();
+}
+
+// Lets her jump straight to any phase — from the stage dots, or by
+// reopening the page after an interruption. Reuses goToStage, which
+// already only (re)starts a phase the first time it's visited, so
+// jumping into a phase she was already partway through resumes it
+// instead of restarting it.
+function jumpToStage(stage) {
+  goToStage(stage);
 }
 
 // ══════════════════════════════════════════════════════════
@@ -669,6 +685,7 @@ function submitDiscover() {
   document.getElementById('discover-next-btn').style.display = '';
 
   evidence.discover = { right, total: DISCOVER_ITEMS.length };
+  saveResumeState();
 }
 
 // ══════════════════════════════════════════════════════════
@@ -773,7 +790,7 @@ const CLUES = [
   },
 ];
 
-let investigateStarted = false, clueAt = 0, clueSubstep = 0, clueFrameAt = 0;
+let investigateStarted = false, investigateIntroDone = false, clueAt = 0, clueSubstep = 0, clueFrameAt = 0;
 
 const INTRO_OBSERVE = {
   q: 'What did you notice happening to the seed?',
@@ -799,9 +816,11 @@ function chooseIntroObserve(i, btn) {
 }
 
 function beginClues() {
+  investigateIntroDone = true;
   document.getElementById('invest-intro').style.display = 'none';
   document.getElementById('invest-clue-body').style.display = '';
   renderClue();
+  saveResumeState();
 }
 
 function renderClue() {
@@ -899,6 +918,7 @@ function answerClue(i, btn) {
   });
 
   evidence.investigate[c.key] = correct ? 'independent' : 'prompted';
+  saveResumeState();
   setTimeout(() => goToExplore(c), 700);
 }
 
@@ -959,6 +979,7 @@ function nextInvestigate() {
     return;
   }
   renderClue();
+  saveResumeState();
 }
 
 // ══════════════════════════════════════════════════════════
@@ -1028,6 +1049,7 @@ function startSortGame() {
   sortAt = 0;
   evidence.play = {};
   renderSortItem();
+  saveResumeState();
 }
 
 function renderSortItem() {
@@ -1069,6 +1091,7 @@ function sortAnswer(guessLiving) {
     reasons.map((r, i) => `<button class="choice-btn" onclick="sortReason(${r.ok}, this)">${r.t}</button>`).join('');
 
   evidence.play[item.name] = sortTries === 1 ? 'independent' : 'prompted';
+  saveResumeState();
 }
 
 function sortReason(isCorrect, btn) {
@@ -1090,6 +1113,7 @@ function nextSortItem() {
     return;
   }
   renderSortItem();
+  saveResumeState();
 }
 
 // ══════════════════════════════════════════════════════════
@@ -1122,6 +1146,7 @@ function startExplain() {
   explainAt = 0;
   explainResults = [];
   renderExplainItem();
+  saveResumeState();
 }
 
 function renderExplainItem() {
@@ -1167,6 +1192,7 @@ function explainReason(isCorrect, btn) {
   }
   explainResults.push({ name: item.name, misconception: item.misconception, classifyCorrect: explainClassifyCorrect, reasonCorrect: isCorrect });
   document.getElementById('explain-next-btn').style.display = '';
+  saveResumeState();
 }
 
 function nextExplainItem() {
@@ -1176,6 +1202,7 @@ function nextExplainItem() {
     return;
   }
   renderExplainItem();
+  saveResumeState();
 }
 
 function finishExplain() {
@@ -1219,6 +1246,7 @@ function recordEvidence(q, level, btn) {
 
 function finishLesson() {
   saveEvidence();
+  clearResumeState();
   const nextUrl = urlParams.get('next');
   document.getElementById('done-continue-btn').style.display = nextUrl ? '' : 'none';
 
@@ -1232,12 +1260,14 @@ function finishLesson() {
 
 function restartLesson() {
   investigateStarted = false;
+  investigateIntroDone = false;
   sortStarted = false;
   explainStarted = false;
   document.getElementById('explain-complete').style.display = 'none';
   document.getElementById('explain-game-card').style.display = '';
   document.getElementById('evidence-panel').open = false;
   Object.keys(evidence).forEach(k => delete evidence[k]);
+  clearResumeState();
   renderDiscover();
   goToStage('discover');
 }
@@ -1253,8 +1283,77 @@ function saveEvidence() {
   } catch (e) { /* storage unavailable — not fatal */ }
 }
 
+// ══════════════════════════════════════════════════════════
+// Resume — so an interrupted session (closed tab, reload, lost
+// connection) picks back up where she left off instead of forcing a
+// restart from Discover. Saved continuously as she progresses.
+// ══════════════════════════════════════════════════════════
+
+const RESUME_KEY = 'science_ch1_resume';
+
+function saveResumeState() {
+  try {
+    localStorage.setItem(RESUME_KEY, JSON.stringify({
+      stage: currentStage,
+      introDone: investigateIntroDone,
+      clueAt, sortAt, explainAt,
+      sortOrder, explainOrder,
+      evidence,
+    }));
+  } catch (e) { /* storage unavailable — not fatal */ }
+}
+
+function clearResumeState() {
+  try { localStorage.removeItem(RESUME_KEY); } catch (e) { /* not fatal */ }
+}
+
+function restoreResumeState() {
+  let saved = null;
+  try { saved = JSON.parse(localStorage.getItem(RESUME_KEY) || 'null'); } catch (e) { saved = null; }
+
+  renderDiscover();
+  if (!saved || !saved.stage || saved.stage === 'discover') return;
+
+  Object.assign(evidence, saved.evidence || {});
+  discoverRevealed = true;
+
+  investigateStarted = true;
+  investigateIntroDone = !!saved.introDone;
+  clueAt = saved.clueAt || 0;
+
+  if (saved.stage === 'play' || saved.stage === 'explain') {
+    sortStarted = true;
+    sortOrder = (saved.sortOrder && saved.sortOrder.length === SORT_ITEMS.length)
+      ? saved.sortOrder : SORT_ITEMS.map((_, i) => i);
+    sortAt = saved.sortAt || 0;
+  }
+  if (saved.stage === 'explain') {
+    explainStarted = true;
+    explainOrder = (saved.explainOrder && saved.explainOrder.length === EXPLAIN_ITEMS.length)
+      ? saved.explainOrder : EXPLAIN_ITEMS.map((_, i) => i);
+    explainAt = saved.explainAt || 0;
+  }
+
+  currentStage = saved.stage;
+  showScreen('screen-' + saved.stage);
+
+  if (saved.stage === 'investigate') {
+    if (investigateIntroDone) {
+      document.getElementById('invest-intro').style.display = 'none';
+      document.getElementById('invest-clue-body').style.display = '';
+      renderClue();
+    } else {
+      startInvestigate();
+    }
+  } else if (saved.stage === 'play') {
+    renderSortItem();
+  } else if (saved.stage === 'explain') {
+    renderExplainItem();
+  }
+}
+
 // ── Init ────────────────────────────────────────────────
-renderDiscover();
+restoreResumeState();
 </script>
 
 </body>
