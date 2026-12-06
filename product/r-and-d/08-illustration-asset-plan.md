@@ -17,6 +17,10 @@ Produced (in `docs/science/living-nonliving/images/`):
 - `apple-seed.png` — apple, cut apple and seed together.
 - `walnut-tree.png` — walnut tree with walnuts.
 - `river.png` — river in a mountain landscape.
+- `toy-car.png` — wired into `ASSET_SRC` as `toyCar`, used by Discover and Play.
+  **Not yet present on disk** — the owner is sourcing this one directly rather
+  than through generation; drop the file in at that path (unlabelled, same
+  style as the rest) and it will render with no further code changes.
 
 Still missing (identify and source before swapping out the placeholders):
 - Local bird.
@@ -25,9 +29,6 @@ Still missing (identify and source before swapping out the placeholders):
 - Mushroom.
 - Stone.
 - Wooden chair.
-- Toy car.
-- Seed germination sequence (four stages: dry seed, root, shoot, seedling).
-- A plant turning towards light (for the Investigate stage's movement clue).
 
 To source the rest: re-run the same generation approach once the account's image
 quota resets (the prompts used for the first batch are a reasonable template — warm
@@ -50,14 +51,17 @@ unboxings), not a natural fit for a nature time-lapse, it requires explicit
 per-use approval given its cost, and the image quota above suggests the same
 credit pool is already under pressure.
 
-Instead, the Investigate stage now uses a hand-built tap-through "flipbook" —
-2–3 emoji frames with a caption, advanced by the child tapping "Next ▶" at her
-own pace — for the four moments above (see `CLUES[].frames` in the lesson's
-script). This is a genuine small animation the child drives herself, not a static
-picture standing in for motion, and it doubles as part of the "Explore" step. If
-real video/time-lapse footage becomes available later (licensed stock footage is
-probably the better source for authentic nature time-lapses, rather than AI
-generation), it should replace the flipbook for that clue, not supplement it.
+Instead, the Investigate stage (now "The Secret Life of Plants", a five-question
+plant-focused discovery) uses a hand-built tap-through "flipbook" — 2–3 emoji
+frames with a caption, advanced by the child tapping "Next ▶" at her own pace —
+for questions 1–3 (see `PLANT_QUESTIONS[].show.frames` in the lesson's script).
+This is a genuine small animation the child drives herself, not a static picture
+standing in for motion. Question 4 ("Do plants move?") uses the owner-supplied
+plant movement video (https://youtu.be/yTzSIXUU_ds) directly. If real video/
+time-lapse footage becomes available for questions 1–3 later (licensed stock
+footage is probably the better source for authentic nature time-lapses, rather
+than AI generation), it should replace that question's flipbook, not supplement
+it.
 
 ## Production requirements
 - Generate each illustration as an independent image, not a cropped panel from the contact sheet.

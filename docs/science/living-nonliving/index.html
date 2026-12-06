@@ -556,6 +556,7 @@ const ASSET_SRC = {
   appleSeed:    'images/apple-seed.png',
   walnutTree:   'images/walnut-tree.png',
   river:        'images/river.png',
+  toyCar:       'images/toy-car.png',
 };
 
 function art(key, alt) {
@@ -602,7 +603,7 @@ const DISCOVER_ITEMS = [
     note: "It's alive! A horse eats, breathes, grows and has foals." },
   { key: 'tree',   name: 'Tree',    art: 'appleTree', living: true,
     note: "It's alive too! A tree grows and makes seeds, even though it can't walk anywhere." },
-  { key: 'toycar', name: 'Toy car', art: null,        living: false,
+  { key: 'toycar', name: 'Toy car', art: 'toyCar',     living: false,
     note: "It's not alive. It can move if you push it, but it can't eat, breathe or grow." },
   { key: 'river',  name: 'River',   art: 'river',     living: false,
     note: "It's not alive. Water flows, but flowing isn't the same as being alive." },
@@ -923,7 +924,7 @@ const SORT_ITEMS = [
     hint: "It came from a tree once — but does it still do what the tree did?",
     reasonCorrect: 'It came from a tree, but once it became a chair it stopped growing or making new chairs.',
     reasonWrong: 'It is made of wood.' },
-  { name: 'Toy car', art: null, living: false,
+  { name: 'Toy car', art: 'toyCar', living: false,
     hint: 'It can move when you push it — but is moving the only clue?',
     reasonCorrect: "It moves when you push it, but it can't eat, breathe, grow or make baby toy cars.",
     reasonWrong: 'It has four wheels.' },
