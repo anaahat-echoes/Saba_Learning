@@ -80,7 +80,7 @@ details{background:#202035;border:1px solid var(--line);border-radius:16px;paddi
 <h2>Now sort the mystery objects!</h2>
 <p>Some are easy. Some are sneaky. Look carefully.</p>
 <div class="mission">
-<div class="eyebrow" id="sort-count">Mystery 1 of 6</div>
+<div class="eyebrow" id="sort-count">Mystery 1 of 7</div>
 <img class="picture" style="max-height:210px" id="sort-image" src="images/toy-car.png" alt="Toy car">
 <h2 id="sort-name">Toy car</h2>
 <div class="choices" id="sort-choices"></div>
@@ -162,6 +162,7 @@ const detectorItems=[
 function showDetector(i){let d=detectorItems[i];document.querySelectorAll('#detector button').forEach((b,j)=>b.classList.toggle('active',i===j));document.getElementById('detector-detail').innerHTML='<b>'+d.name+'</b><div class="clue-list">'+d.clues.map(c=>'<div class="clue">'+c+' <span>✓</span></div>').join('')+'</div><b>'+ (d.alive?'Living thing 🌱':'Non-living thing 🪑')+'</b>';}
 document.getElementById('detector').innerHTML=detectorItems.map((d,i)=>'<button onclick="showDetector('+i+')">'+(d.src?'<img src="'+d.src+'" alt="">':'<div style="font-size:3rem;padding:14px">🪑</div>')+d.name+'</button>').join('');
 const sortPool=[
+ {name:'Cooked fish',src:A+'cooked-fish.svg',alt:'Cooked fish on a plate',alive:false,why:'The fish was once a living animal. Cooking it means it is no longer alive.'},
  {name:'Teddy bear',src:null,alt:'Teddy bear',alive:false,why:'It looks like an animal, but it cannot grow or carry out life processes.'},
  {name:'Flower',src:A+'apple-tree.png',alt:'Flowering apple tree',alive:true,why:'A flower is part of a living plant.'},
  {name:'Toy car',src:A+'toy-car.png',alt:'Toy car',alive:false,why:'It moves when pushed, but it is not alive.'},
