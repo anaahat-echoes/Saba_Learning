@@ -154,18 +154,19 @@ function startPlantClues(){document.getElementById('plant-area').hidden=false;do
 function renderPlant(){let q=plants[plantAt];document.getElementById('plant-count').textContent='Discovery '+(plantAt+1)+' of 5';let im=document.getElementById('plant-picture');if(q.src){im.src=q.src;im.alt=q.alt;im.hidden=false;}else{im.hidden=true;}document.getElementById('plant-question').textContent=q.q;document.getElementById('plant-feedback').innerHTML='';document.getElementById('plant-next').hidden=true;document.getElementById('plant-choices').innerHTML=q.opts.map((o,i)=>'<button class="choice" onclick="answerPlant('+i+',this)">'+o+'</button>').join('');}
 function answerPlant(i,b){let q=plants[plantAt];document.querySelectorAll('#plant-choices button').forEach(x=>x.disabled=true);if(i===q.a){b.classList.add('right');document.getElementById('plant-feedback').innerHTML='<div class="note good">'+q.why+'</div>';document.getElementById('plant-next').hidden=false;}else{b.classList.add('wrong');document.getElementById('plant-feedback').innerHTML='<div class="note gold">Not quite! Have another look and try again. 💡</div>';let retry=document.createElement('button');retry.className='secondary';retry.textContent='Try again';retry.onclick=()=>{document.querySelectorAll('#plant-choices button').forEach(x=>{x.disabled=false;x.classList.remove('wrong')});document.getElementById('plant-feedback').innerHTML='';};document.getElementById('plant-feedback').appendChild(retry);}}
 function nextPlant(){plantAt++;if(plantAt>=plants.length){document.getElementById('plant-area').hidden=true;document.getElementById('plant-finish').hidden=false;}else renderPlant();}
+const sharedClues=['It grows','It needs food','It can move'];
 const detectorItems=[
- {name:'Chair',src:null,clues:['It does not grow','It does not need food','It cannot make another chair'],alive:false},
- {name:'Plant',src:A+'apple-tree.png',clues:['It grows','It makes its own food','It takes in water through roots'],alive:true},
- {name:'Horse',src:A+'horse-running.png',clues:['He grows','He eats food','He breathes and moves by himself'],alive:true},
- {name:'Cooked fish',src:A+'cooked-fish.svg',clues:['The fish was once alive','It has been cooked','It is no longer a living thing'],alive:false}
+ {name:'Chair',src:null,clues:[false,false,false],alive:false},
+ {name:'Tree',src:A+'apple-tree.png',clues:[true,true,true],alive:true},
+ {name:'Horse',src:A+'horse-running.png',clues:[true,true,true],alive:true},
+ {name:'Cooked fish',src:A+'cooked-fish.svg',clues:null,alive:false,explanation:'The fish was once alive, but it is no longer living after being cooked.'}
 ];
-function showDetector(i){let d=detectorItems[i];document.querySelectorAll('#detector button').forEach((b,j)=>b.classList.toggle('active',i===j));document.getElementById('detector-detail').innerHTML='<b>'+d.name+'</b><div class="clue-list">'+d.clues.map(c=>'<div class="clue">'+c+' <span>✓</span></div>').join('')+'</div><b>'+ (d.alive?'Living thing 🌱':'Non-living thing 🪑')+'</b>';}
+function showDetector(i){let d=detectorItems[i];document.querySelectorAll('#detector button').forEach((b,j)=>b.classList.toggle('active',i===j));let evidence=d.clues?'<div class="clue-list">'+d.clues.map((yes,j)=>'<div class="clue">'+sharedClues[j]+' <span aria-label="'+(yes?'Yes':'No')+'">'+(yes?'✓':'✕')+'</span></div>').join('')+'</div>':'<div class="note gold">'+d.explanation+'</div>';document.getElementById('detector-detail').innerHTML='<b>'+d.name+'</b>'+evidence+'<b>'+ (d.alive?'Living thing 🌱':'Non-living thing 🪑')+'</b>';}
 document.getElementById('detector').innerHTML=detectorItems.map((d,i)=>'<button onclick="showDetector('+i+')">'+(d.src?'<img src="'+d.src+'" alt="">':'<div style="font-size:3rem;padding:14px">🪑</div>')+d.name+'</button>').join('');
 const sortPool=[
  {name:'Cooked fish',src:A+'cooked-fish.svg',alt:'Cooked fish on a plate',alive:false,why:'The fish was once a living animal. Cooking it means it is no longer alive.'},
  {name:'Teddy bear',src:A+'teddy-bear.svg',alt:'Teddy bear toy',alive:false,why:'It looks like an animal, but it cannot grow or carry out life processes.'},
- {name:'Flower',src:A+'apple-tree.png',alt:'Flowering apple tree',alive:true,why:'A flower is part of a living plant.'},
+ {name:'Tree',src:A+'apple-tree.png',alt:'Apple tree',alive:true,why:'A tree is a living thing. It grows, makes its own food and can move slowly as it grows.'},
  {name:'Toy car',src:A+'toy-car.png',alt:'Toy car',alive:false,why:'It moves when pushed, but it is not alive.'},
  {name:'Sleeping horse',src:A+'horse-sleeping.png',alt:'Sleeping horse',alive:true,why:'A sleeping horse is still alive. It is just resting.'},
  {name:'Stone',src:A+'stone.svg',alt:'Grey stone',alive:false,why:'A stone does not grow or carry out life processes.'},
