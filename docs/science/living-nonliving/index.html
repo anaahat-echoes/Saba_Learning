@@ -163,11 +163,11 @@ function showDetector(i){let d=detectorItems[i];document.querySelectorAll('#dete
 document.getElementById('detector').innerHTML=detectorItems.map((d,i)=>'<button onclick="showDetector('+i+')">'+(d.src?'<img src="'+d.src+'" alt="">':'<div style="font-size:3rem;padding:14px">🪑</div>')+d.name+'</button>').join('');
 const sortPool=[
  {name:'Cooked fish',src:A+'cooked-fish.svg',alt:'Cooked fish on a plate',alive:false,why:'The fish was once a living animal. Cooking it means it is no longer alive.'},
- {name:'Teddy bear',src:null,alt:'Teddy bear',alive:false,why:'It looks like an animal, but it cannot grow or carry out life processes.'},
+ {name:'Teddy bear',src:A+'teddy-bear.svg',alt:'Teddy bear toy',alive:false,why:'It looks like an animal, but it cannot grow or carry out life processes.'},
  {name:'Flower',src:A+'apple-tree.png',alt:'Flowering apple tree',alive:true,why:'A flower is part of a living plant.'},
  {name:'Toy car',src:A+'toy-car.png',alt:'Toy car',alive:false,why:'It moves when pushed, but it is not alive.'},
  {name:'Sleeping horse',src:A+'horse-sleeping.png',alt:'Sleeping horse',alive:true,why:'A sleeping horse is still alive. It is just resting.'},
- {name:'Stone',src:null,alt:'Stone',alive:false,why:'A stone does not grow or carry out life processes.'},
+ {name:'Stone',src:A+'stone.svg',alt:'Grey stone',alive:false,why:'A stone does not grow or carry out life processes.'},
  {name:'Apple seed',src:A+'apple-seed.png',alt:'Apple seed',alive:true,why:'A healthy seed is alive, even when it looks still.'}
 ];
 function renderSort(){let t=sortPool[sortAt];document.getElementById('sort-count').textContent='Mystery '+(sortAt+1)+' of '+sortPool.length;let im=document.getElementById('sort-image');if(t.src){im.src=t.src;im.alt=t.alt;im.hidden=false;}else{im.hidden=true;}document.getElementById('sort-name').textContent=t.name;document.getElementById('sort-feedback').innerHTML='';document.getElementById('sort-next').hidden=true;document.getElementById('sort-choices').innerHTML='<button class="choice" onclick="answerSort(true)">Living</button><button class="choice" onclick="answerSort(false)">Non-living</button>';}
