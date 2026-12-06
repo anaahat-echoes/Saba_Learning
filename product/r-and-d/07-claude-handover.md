@@ -17,7 +17,7 @@ Read first:
 - `Ag_brainstorms/science/living-nonliving/index.html`
 - R&D documents in `product/r-and-d/`
 
-The `Ag_brainstorms/` area is reserved for Agastya's proposals and original experiments. R&D specifications live in `product/r-and-d/`; formal Science curriculum lives in `curriculum/science/`. Do not edit or relocate Agastya's original source files.
+The `Ag_brainstorms/science/` area is Agastya's working space for his ideas and experiments. It is not the production home for Our World and must not be used as the place to run the main website. When an idea is reviewed and formally approved, copy/adapt the approved contribution into the appropriate formal product or curriculum location on the main branch. Keep his original working files in his area; do not overwrite them. R&D specifications live in `product/r-and-d/`; approved Science curriculum lives in `curriculum/science/`; production website code belongs in the existing website structure under `docs/`.
 
 ## Product constraints
 
@@ -81,7 +81,7 @@ For the immediate Chapter 1 post-lesson test, the tutor-facing labels may be Ind
 2. Confirm scope/learner identity with the owner before finalising learner-specific assumptions.
 3. Inspect existing site navigation and class launch/return behaviour. The intended user-facing addition is an **Our World** entry alongside the existing English/Word World and Numbers World destinations.
 4. Propose the smallest integration plan.
-5. Build the Our World landing page and Science Chapter 1 as a separate module, preserving Agastya's original prototype.
+5. Review Agastya's prototype as a contribution. Once the relevant ideas are approved, copy/adapt the approved interaction into the formal Our World implementation under the existing website structure. Build the Our World landing page and Science Chapter 1 as a separate module; preserve his original prototype in his working area.
 6. Add Our World to the existing home/navigation. Give it a Science destination; connect Today's Class to the same Science lesson and return the learner to the class. Do not duplicate the lesson content in each dated class.
 7. Test mobile, keyboard and learner flow.
 8. Report changed files, tests run, known gaps and any owner decisions required.
