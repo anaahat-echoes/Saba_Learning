@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Living or Non-living? — Recap</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1a1a2e;--panel:#26263b;--ink:#fff;--muted:#c0bfd0;--green:#2f9e44;--mint:#74c69d;--cream:#fdf6e3;--gold:#f5c56b;--line:#49495e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,sans-serif;min-height:100vh;-webkit-tap-highlight-color:transparent}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #8cc4f5;outline-offset:3px}
+header{max-width:640px;margin:auto;padding:18px 20px 10px;display:flex;align-items:center;gap:12px}
+.back{width:44px;height:44px;border:0;border-radius:50%;background:#303047;color:white;font-size:22px;text-decoration:none;display:grid;place-items:center;flex-shrink:0}
+.brand{font-weight:900;font-size:1.05rem}
+main{max-width:640px;margin:auto;padding:10px 20px 56px}
+.eyebrow{color:var(--mint);font-size:.8rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase;margin:10px 0}
+h1{font-size:1.6rem;margin:6px 0 10px}
+p{color:var(--muted);line-height:1.5;margin:6px 0 16px}
+.mission{background:var(--panel);border-radius:20px;padding:18px;margin:14px 0}
+.picture{width:100%;max-height:220px;object-fit:contain;background:var(--cream);border-radius:16px;margin:4px 0 12px}
+.choices{display:grid;gap:10px;margin:14px 0}
+.choice{border:2px solid var(--line);border-radius:16px;background:var(--panel2,#303047);color:white;text-align:left;padding:15px;font-weight:800;font-size:1rem}
+.choice:active{transform:scale(.99)}
+.note{background:#202035;padding:14px;border-radius:16px;margin:12px 0;color:#eee;line-height:1.5}
+.note.good{background:#1e3c32;border:1px solid #32694f}
+.note.gold{background:#3c3425;border:1px solid #76613b}
+.primary,.secondary{width:100%;border:0;border-radius:18px;padding:16px 18px;font-size:1.05rem;font-weight:900}
+.primary{background:var(--green);color:white;box-shadow:0 4px 0 #1b7430}
+.primary:active{transform:translateY(2px);box-shadow:0 2px 0 #1b7430}
+.secondary{background:transparent;border:2px solid var(--line);color:#eee;margin-top:10px}
+.feedback:empty{display:none}
+.finish{text-align:center;padding:24px 10px}
+.finish .emoji{font-size:3.5rem}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<header><a class="back" href="javascript:void(0)" id="back-link" aria-label="Back">←</a><div class="brand">🌱 Living or Non-living? Recap</div></header>
+
+<main>
+<div id="quiz-area">
+  <div class="eyebrow">Quick recap</div>
+  <h1>Remember these?</h1>
+  <p>Before we meet something new, let's remember what makes something alive.</p>
+  <div class="mission">
+    <div class="eyebrow" id="count">Mystery 1 of 7</div>
+    <img class="picture" id="pic" src="" alt="">
+    <h1 id="name" style="font-size:1.3rem;"></h1>
+    <div class="choices" id="choices"></div>
+    <div id="feedback" class="feedback" aria-live="polite"></div>
+    <button class="primary" id="next-btn" hidden>Next one →</button>
+  </div>
+</div>
+
+<div id="finish-area" hidden class="finish">
+  <div class="emoji">🌟</div>
+  <h1>Great recap!</h1>
+  <p>You remembered your clues — grows, needs food or nutrients, moves in some way, carries out life processes.</p>
+  <div class="note gold">A brand new Science topic is coming in a future class!</div>
+  <button class="primary" id="done-btn">Back to today's activities</button>
+</div>
+</main>
+
+<script>
+const params = new URLSearchParams(location.search);
+const backUrl = params.get('back') || '../../';
+document.getElementById('back-link').onclick = () => location.href = backUrl;
+document.getElementById('done-btn').onclick = () => location.href = backUrl;
+
+const A = '../living-nonliving/images/';
+const pool = [
+  { name: 'Cooked fish', src: A + 'cooked-fish.svg', alive: false, why: 'The fish was once a living animal. Cooking it means it is no longer alive.' },
+  { name: 'Teddy bear', src: A + 'teddy-bear.svg', alive: false, why: 'It looks like an animal, but it cannot grow or carry out life processes.' },
+  { name: 'Apple tree', src: A + 'apple-tree.png', alive: true, why: 'A tree is a living thing. It grows, makes its own food and can move slowly as it grows.' },
+  { name: 'Toy car', src: A + 'toy-car.png', alive: false, why: 'It moves when pushed, but it is not alive.' },
+  { name: 'Sleeping horse', src: A + 'horse-sleeping.png', alive: true, why: 'A sleeping horse is still alive. It is just resting.' },
+  { name: 'River', src: A + 'river.png', alive: false, why: 'A river flows, but flowing water is not alive.' },
+  { name: 'Apple seed', src: A + 'apple-seed.png', alive: true, why: 'A healthy seed is alive, even when it looks still.' },
+];
+
+let order = pool.map((_, i) => i).sort(() => Math.random() - 0.5);
+let at = 0;
+
+function render() {
+  const t = pool[order[at]];
+  document.getElementById('count').textContent = 'Mystery ' + (at + 1) + ' of ' + pool.length;
+  document.getElementById('pic').src = t.src;
+  document.getElementById('pic').alt = t.name;
+  document.getElementById('name').textContent = t.name;
+  document.getElementById('feedback').innerHTML = '';
+  document.getElementById('next-btn').hidden = true;
+  document.getElementById('choices').innerHTML =
+    '<button class="choice" onclick="answer(true)">Living</button><button class="choice" onclick="answer(false)">Non-living</button>';
+}
+
+function answer(v) {
+  const t = pool[order[at]];
+  const box = document.getElementById('feedback');
+  if (v === t.alive) {
+    document.querySelectorAll('#choices button').forEach(b => b.disabled = true);
+    box.innerHTML = '<div class="note good">Yes! ' + t.why + '</div>';
+    document.getElementById('next-btn').hidden = false;
+  } else {
+    box.innerHTML = '<div class="note gold">Not quite. Think about what living things do. Have another try!</div>';
+  }
+}
+
+document.getElementById('next-btn').onclick = () => {
+  at++;
+  if (at >= pool.length) {
+    document.getElementById('quiz-area').hidden = true;
+    document.getElementById('finish-area').hidden = false;
+  } else {
+    render();
+  }
+};
+
+render();
+</script>
+</body>
+</html>

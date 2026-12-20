@@ -501,6 +501,35 @@ body {
   color: rgba(255,255,255,0.3);
 }
 
+.vehicle-display {
+  text-align: center;
+  padding: 20px 20px 0;
+}
+
+.vehicle-label {
+  font-size: 2.2rem;
+  margin-bottom: 10px;
+}
+
+.vehicle-seats {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-width: 360px;
+  margin: 0 auto;
+}
+
+.seat {
+  font-size: 1.6rem;
+  width: 36px; height: 36px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.06);
+}
+
+.seat.filled { background: rgba(224,49,49,0.15); }
+
 .bond-display {
   display: flex;
   align-items: center;
@@ -735,7 +764,7 @@ body {
       <div class="act-num n4">3</div>
       <div class="act-card-info">
         <span class="act-card-name">📶 Skip the Steps!</span>
-        <span class="act-card-desc">3 skip by 2s, 2 skip by 3s</span>
+        <span class="act-card-desc">Skip by 2 — starting on odd and even numbers</span>
       </div>
       <span class="act-card-status" id="status4">▶</span>
     </div>
@@ -743,7 +772,7 @@ body {
       <div class="act-num n5">4</div>
       <div class="act-card-info">
         <span class="act-card-name">🔗 Number Bonds</span>
-        <span class="act-card-desc">Find the missing number to make 5 or 10</span>
+        <span class="act-card-desc">How many more to fill the car (5) or bus (10)?</span>
       </div>
       <span class="act-card-status" id="status5">▶</span>
     </div>
@@ -751,15 +780,15 @@ body {
       <div class="act-num n-read">📖</div>
       <div class="act-card-info">
         <span class="act-card-name">Read a Story</span>
-        <span class="act-card-desc">The Trip — read it together (blends)</span>
+        <span class="act-card-desc">The Ship Trip — more sh, ch, tr, dr practice</span>
       </div>
       <span class="act-card-status" id="status-read">▶</span>
     </div>
     <div class="act-card" id="plan-science" onclick="goToScience()">
       <div class="act-num n-read">🌱</div>
       <div class="act-card-info">
-        <span class="act-card-name">Our World: Living or Non-living?</span>
-        <span class="act-card-desc">Science Chapter 1 — new this week</span>
+        <span class="act-card-name">Our World: Recap quiz</span>
+        <span class="act-card-desc">Living or non-living — quick recap before something new</span>
       </div>
       <span class="act-card-status" id="status-science">▶</span>
     </div>
@@ -909,6 +938,11 @@ body {
   <div class="game-progress">
     <div class="progress-track"><div class="progress-fill" id="a5-progress" style="background:#e03131"></div></div>
     <div class="round-label" id="a5-round">1 / 10</div>
+  </div>
+
+  <div class="vehicle-display" id="a5-vehicle">
+    <div class="vehicle-label" id="a5-vehicle-label"></div>
+    <div class="vehicle-seats" id="a5-seats"></div>
   </div>
 
   <div class="bond-display">
@@ -1083,13 +1117,13 @@ function refreshPlan() {
 
 function goToReadStory() {
   var classUrl = '../../classes/upcoming/';
-  window.location.href = '../../english/read/?book=blends-ip'
+  window.location.href = '../../english/read/?book=blends-ip-2'
     + '&back=' + encodeURIComponent(classUrl);
 }
 
 function goToScience() {
   var classUrl = '../../classes/upcoming/';
-  window.location.href = '../../science/living-nonliving/'
+  window.location.href = '../../science/recap/'
     + '?back=' + encodeURIComponent(classUrl);
 }
 
@@ -1494,15 +1528,18 @@ function a3Tap(letter, btn) {
 }
 
 // ════════════════════════════════════════════════════════════
-// ACT 4 — Skip the Steps! (3 skip by 2s, 2 skip by 3s)
+// ACT 4 — Skip the Steps! (all skip by 2, mixed odd/even starts)
 // ════════════════════════════════════════════════════════════
 
+// Sticking to skip-by-2 only this class (needs repetition), but mixing
+// whether the starting number is even or odd so she can't just always
+// expect an even sequence.
 var A4_QUESTIONS = [
-  { skip: 2, dir: 'up', start: 2,  steps: 4 },
-  { skip: 2, dir: 'up', start: 10, steps: 4 },
-  { skip: 2, dir: 'up', start: 18, steps: 4 },
-  { skip: 3, dir: 'up', start: 3,  steps: 4 },
-  { skip: 3, dir: 'up', start: 15, steps: 4 },
+  { skip: 2, dir: 'up', start: 2,  steps: 4 }, // even start
+  { skip: 2, dir: 'up', start: 7,  steps: 4 }, // odd start
+  { skip: 2, dir: 'up', start: 10, steps: 4 }, // even start
+  { skip: 2, dir: 'up', start: 15, steps: 4 }, // odd start
+  { skip: 2, dir: 'up', start: 20, steps: 4 }, // even start
 ];
 
 var a4Qs, a4Idx, a4Stars, a4Dia, a4Seq, a4BlankIdx, a4Waiting, a4TriedWrong;
@@ -1697,6 +1734,17 @@ function renderA5() {
   document.getElementById('a5-blank').textContent  = '?';
   document.getElementById('a5-blank').classList.remove('correct-flash');
 
+  document.getElementById('a5-vehicle-label').textContent = q.target === 5 ? '🚗 A car has 5 seats' : '🚌 A bus has 10 seats';
+  var seatsEl = document.getElementById('a5-seats');
+  seatsEl.innerHTML = '';
+  for (var s = 0; s < q.target; s++) {
+    var seat = document.createElement('span');
+    seat.className = 'seat' + (s < q.shown ? ' filled' : '');
+    seat.id = 'a5-seat-' + s;
+    seat.textContent = s < q.shown ? '🧒' : '';
+    seatsEl.appendChild(seat);
+  }
+
   var correct = q.target - q.shown;
   var candidates = [correct - 2, correct - 1, correct + 1, correct + 2]
     .filter(function(n) { return n >= 0 && n <= q.target && n !== correct; });
@@ -1733,6 +1781,12 @@ function a5Tap(n, correct, btn) {
 
   var fb = document.getElementById('a5-fb');
   document.getElementById('a5-blank').textContent = correct;
+
+  var q = a5Qs[a5Idx];
+  for (var s = q.shown; s < q.target; s++) {
+    var seat = document.getElementById('a5-seat-' + s);
+    if (seat) { seat.textContent = '🧒'; seat.classList.add('filled'); }
+  }
 
   if (n === correct) {
     a5Stars++;
